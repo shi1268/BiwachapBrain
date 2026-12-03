@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>琵琶ちゃぷ 🧠クリッカー＆脳の生物図鑑</title>
-<meta name="description" content="琵琶ちゃぷの非公式ファンサイト。脳を育てるクリッカーゲームと、全70形態の脳の生物図鑑。">
+<meta name="description" content="琵琶ちゃぷの非公式ファンサイト。脳を育てるクリッカーゲームと、全77形態の脳の生物図鑑。">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;background:linear-gradient(180deg,#0e2a33,#123a44 55%,#0e2a33);color:#17323a;min-height:100vh}
@@ -12,10 +12,15 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-site-head h1{margin:0;font-size:1.55rem;line-height:1.35}
 .bc-site-head p{margin:8px 0 0;font-size:.85rem;color:#bfe3ea;line-height:1.6}
 .bc-site-head a{color:#ffd166;font-weight:700}
+.bc-tabs{display:flex;gap:8px;max-width:560px;margin:16px auto 0;padding:0 14px}
+.bc-tab{flex:1;border:1px solid rgba(234,252,255,.35);background:rgba(234,252,255,.10);color:#eafcff;border-radius:12px;padding:11px 8px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit}
+.bc-tab.on{background:#eafcff;color:#17323a;border-color:#eafcff}
 .bc-wrap{max-width:592px;margin:0 auto;padding:10px 6px 30px}
+.bc-tabpanel{display:none}
+.bc-tabpanel.on{display:block}
 #bcModal{position:static !important;display:block !important;background:none !important;padding:0 !important;overflow:visible !important}
 #bcCloseBtn{display:none}
-#bcZukan{position:static !important;display:block !important;background:none !important;padding:26px 0 0 !important;overflow:visible !important}
+#bcZukan{position:static !important;display:block !important;background:none !important;padding:0 !important;overflow:visible !important}
 #bcZukanClose{display:none}
 .bc-site-foot{max-width:560px;margin:0 auto;padding:0 14px 34px;text-align:center;color:#9fc6cf;font-size:.78rem;line-height:1.7}
 .bc-site-foot a{color:#ffd166;font-weight:700}
@@ -96,11 +101,20 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-zdetail h4{margin:0 0 4px;font-size:1rem}
 .bc-zdetail p{margin:5px 0;font-size:.83rem;line-height:1.55}
 .bc-zdetail .bc-zlab{font-weight:800;color:#2a7d8c;font-size:.72rem}
+.bc-zsec{background:#fff;border-radius:12px;padding:12px 14px;margin-top:12px}
+.bc-zsec h3{margin:0 0 8px;font-size:.98rem}
+.bc-zsec p{margin:6px 0;font-size:.83rem;line-height:1.65}
+.bc-zsec .bc-ztree{margin:6px 0;font-size:.83rem;line-height:1.65}
+.bc-zsec .bc-zchap{font-weight:800;color:#2a7d8c}
+.bc-zsec .bc-zrel{margin:8px 0;font-size:.83rem;line-height:1.65}
+.bc-zsec .bc-zrel b{color:#17323a}
 </style>
 </head>
 <body>
 <header class="bc-site-head"><h1>琵琶ちゃぷ 🧠クリッカー<br>＆脳の生物図鑑</h1><p>脳をタップして「ちゃぷ」を集め、育て方で姿が変わる分岐進化を楽しむ非公式ファンゲーム。<br>動画ガチャサイトとはコインもセーブもつながっているよ。</p><p><a href="https://shi1268.github.io/Biwachap15gacha/">🎰 今日の琵琶ちゃぷおすすめ動画ガチャへ</a></p></header>
+<nav class="bc-tabs"><button class="bc-tab on" id="bcTabClicker" type="button">🧠 クリッカー</button><button class="bc-tab" id="bcTabZukan" type="button">📖 生物図鑑</button></nav>
 <div class="bc-wrap">
+<div class="bc-tabpanel on" id="bcPanelClicker">
 <div id="bcModal" aria-hidden="true">
   <div class="bc-panel">
     <div class="bc-head">
@@ -164,6 +178,8 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
     </div>
   </div>
 </div>
+</div>
+<div class="bc-tabpanel" id="bcPanelZukan">
 <div id="bcZukan" aria-hidden="true">
   <div class="bc-panel">
     <div class="bc-head">
@@ -171,13 +187,41 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
       <button class="bc-close" id="bcZukanClose" type="button">✕</button>
     </div>
     <div class="bc-muted" id="bcZukanSummary"></div>
+<div class="bc-zsec">
+<h3>🌍 世界観 ― ちゃぷ大陸と分岐の仕組み</h3>
+<p>ちゃぷ大陸に棲む「脳類（のうるい）」の観察記録。共通の祖先から分かれた彼らは、暮らす環境によって姿を大きく変え、蜂のような姿にも、鉢植えに実る姿にも、やがて神と呼ばれる姿にまでなる。本図鑑では全77形態を収録する。</p>
+<p><b>脳類とは何か</b><br>ちゃぷ大陸では、考えることがそのまま生き物になった。すべての脳類は共通祖先たね脳の子孫であり、生まれてしばらくは皆おなじ姿（幹の10形態）をたどる。だが育つ環境——何を見て、何を叩き、何を溜め込み、どれだけ放っておかれたか——によって、第11形態で姿が激変する。これを研究者たちは「枝変わり」と呼ぶ。</p>
+<p>脳類に骨はない。あるのは柔らかな体と、環境に合わせて変わった姿だけである。その姿は飾りではない。蜂の体を得た脳は本当に飛ぶし、鉢植えに実った脳は本当に水を欲しがる。姿が変わることは、彼らにとって生き方そのものが変わることなのだ。</p>
+<p>姿や色合いには地域差があり、同じ形態でも、湖の近くで見つかった個体と森で見つかった個体とでは印象が少し異なる。本図鑑では、各地の記録に共通する、最も標準的な姿を載せている。</p>
+<p><b>進化系統樹</b></p>
+<p class="bc-ztree">🌱 幹（共通）：たね脳 → わくわく脳（第1〜10形態）<br>🎬 琵琶ちゃぷルート（観る派）：動画と音楽に浸って育つと、音を奏でる体になる。最終形態：琵琶ちゃぷ脳<br>💪 職人ルート（叩く派）：叩かれ続けて育つと、熱と力の体になる。最終形態：破壊神脳<br>🏢 オフィスNルート（経営派）：設備と数字に囲まれて育つと、組織そのものになる。最終形態：オフィスN脳<br>🪲 むしむしルート（放置派）：長く放っておかれると、虫が湧く。理由は誰にも分からない。最終形態：蟲神脳</p>
+</div>
+<div class="bc-zsec">
+<h3>📜 物語 ― ちゃぷ大陸の脳史</h3>
+<p><span class="bc-zchap">第0章「最初の雨」</span><br>ちゃぷ大陸に最初の雨が降った日、空からたね脳が1粒落ちてきた。考える者がいなかったので、誰も疑問に思わなかった。疑問は、たね脳が芽を出してから始まった。</p>
+<p><span class="bc-zchap">第1章「『なんで？』の時代」</span><br>めばえ脳の「なんで？」が大陸中に広がり、あらゆるものに理由がつき始めた。この頃の脳たちは素朴で、ふつう脳の忘れ物の中に、後の大発明の種が3つ転がっていた。</p>
+<p><span class="bc-zchap">第2章「四つの道」</span><br>わくわく脳たちが育ち方で分かれ始めた。観る者は湖へ、叩く者は工房へ、溜める者は丘の上に事務所を建て、放っておかれた者は——葉の裏で、虫と目が合った。</p>
+<p><span class="bc-zchap">第3章「姿の分かれた日」</span><br>ある日、蜂のような姿をした脳が初めて記録された。初めは珍しい変わり者として騒がれたが、やがて各地で似た姿の脳が次々に見つかり、「姿は暮らしに合わせて変わる」という考えが広まっていった。</p>
+<p><span class="bc-zchap">第4章「湖の演奏会と帝国の夕方」</span><br>琵琶ちゃぷ脳の初演奏会が開かれた同じ夕方、オフィスN脳は「定時退社」の制度を作った。理由は今も極秘だが、湖の方から聞こえる音を聞けば、だいたい察しがつく。</p>
+<p><span class="bc-zchap">第5章「蟲神の第一声」</span><br>長く放置された区画の夢の中で、蟲神脳が初めて言葉を発した。「放っておかれた者たちにも、帰る場所を」。その日から、むしむしルートは「ナゾ枠」ではなく「もう一つの故郷」と呼ばれるようになった。</p>
+</div>
+<div class="bc-zsec">
+<h3>💞 関係性 ― 脳と脳のあいだ</h3>
+<p>脳類は単独では生きられない。食う・食われる・貸す・借りる・冬だけ仲良し——主な関係を抜粋する。個別の関係は各形態の詳細にも記した。</p>
+<p class="bc-zrel"><b>蜂脳 × 脳の実る鉢植え【共生】</b><br>蜂脳が花から花へ「受粉」を運ぶと、鉢植えに脳の実がなる。お礼に鉢植えはひらめき蜜の原料を出す。どちらが先に依存したのかは、両者とも覚えていない。</p>
+<p class="bc-zrel"><b>蜘蛛脳 × てんとう虫脳【捕食】</b><br>蜘蛛脳はてんとう虫脳の斑点（ちび脳）が好物。だが斑点は全部で7つ、食べるたびに数が減って本体が弱るため、蜘蛛脳は「週に1つまで」と自分に課している。優しいのか、長く楽しみたいのかは不明。</p>
+<p class="bc-zrel"><b>カタツムリ脳 × キノコ脳【賃貸】</b><br>雨の多い季節、カタツムリ脳はキノコ脳の傘の下に引っ越す。家賃は粘液（キノコ側は肥料として重宝）。退去時の清掃トラブルは今のところゼロ。</p>
+<p class="bc-zrel"><b>燃える脳 × タコ脳【季節限定の友情】</b><br>冬、タコ脳は燃える脳の近くで足を温める。春になると何も言わずに湖へ帰る。燃える脳は毎年「今年は挨拶くらい」と思い、毎年言えない。</p>
+<p class="bc-zrel"><b>タコ脳 × 琵琶ちゃぷ脳【共演】</b><br>湖の演奏会で、タコ脳は琵琶4丁を同時に弾く。8本の足のうち2本は拍手を担当する。本人曰く「弾くより拍手の方が難しい」。</p>
+<p class="bc-zrel"><b>蟲神脳 × すべての虫脳【神と欠片】</b><br>すべての虫脳は蟲神脳の欠片であり、蟲神脳は放置された脳の夢に住む。だからむしむしルートの脳たちは、離れていても夢の中で会議をしている。議題はだいたい「今日の湿気について」。</p>
+</div>
     <div class="bc-ztabs" id="bcZukanTabs"></div>
     <div class="bc-zgrid" id="bcZukanGrid"></div>
     <div class="bc-zdetail" id="bcZukanDetail"></div>
   </div>
 </div>
+</div>
 <div class="bc-toast" id="bcToast"></div>
-
 </div>
 <footer class="bc-site-foot">このサイトは〖琵琶ちゃぷ〗なな湖（@nanaco775）の非公式ファンサイトです。<br><a href="https://shi1268.github.io/Biwachap15gacha/">動画ガチャ</a> ／ <a href="https://shi1268.github.io/Nanaco18Chronicle/">なな湖 活動年表</a> ／ <a href="https://shi1268.github.io/Nanatter/">Nanatter</a></footer>
 <script>
@@ -200,6 +244,12 @@ async function bcLoadVideos(){
   if(all.length){const key=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const sorted=[...all].sort((a,b)=>a.id.localeCompare(b.id));let hash=2166136261;const str=key+'|'+sorted.map(v=>v.id).join('|');for(let i=0;i<str.length;i++){hash^=str.charCodeAt(i);hash=Math.imul(hash,16777619);}window.BC_OSUSUME_ID=sorted[(hash>>>0)%sorted.length].id;}
 }
 bcLoadVideos();
+
+</script>
+<script>
+window.bcShowTab=(t)=>{const tabs={clicker:document.getElementById('bcTabClicker'),zukan:document.getElementById('bcTabZukan')},panels={clicker:document.getElementById('bcPanelClicker'),zukan:document.getElementById('bcPanelZukan')};for(const k in tabs){tabs[k].classList.toggle('on',k===t);panels[k].classList.toggle('on',k===t);}window.scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('bcTabClicker').addEventListener('click',()=>window.bcShowTab('clicker'));
+document.getElementById('bcTabZukan').addEventListener('click',()=>window.bcShowTab('zukan'));
 </script>
 <script>
 (()=>{ 'use strict';
@@ -209,13 +259,22 @@ const ROUTES={biwa:{name:'琵琶ちゃぷ',icon:'🎬',hue:320,fam:'🎵'},craft
 const TRUNK_T=[0,50,150,450,1350,4000,12000,36000,110000,330000];
 const TRUNK_SIZE=[48,60,72,84,98,112,126,142,158,176];
 const BRANCH_AT=1000000;
-const NEED=[0,700000,1600000,3500000,7500000,16000000,34000000,73000000,160000000,340000000,730000000,1570000000,3400000000,7300000000,15700000000];
+const OLD_NEED=[0,700000,1600000,3500000,7500000,16000000,34000000,73000000,160000000,340000000,730000000,1570000000,3400000000,7300000000,15700000000];
+const NEEDS={biwa:[0,700000,1430000,2930000,5990000,12300000,25100000,51300000,105000000,214000000,439000000,897000000,1830000000,3750000000,7680000000,15700000000],craft:[0,700000,1430000,2930000,5990000,12300000,25100000,51300000,105000000,214000000,439000000,897000000,1830000000,3750000000,7680000000,15700000000],corp:[0,700000,1600000,3500000,7500000,16000000,34000000,73000000,160000000,340000000,730000000,1570000000,3400000000,7300000000,15700000000],bug:[0,700000,1220000,2130000,3720000,6490000,11300000,19700000,34400000,60100000,105000000,183000000,319000000,557000000,971000000,1690000000,2960000000,5160000000,9000000000,15700000000]};
 const FU_FIRE=[['🔥',110,-5,-5,0],['🧠',80,10,16,0],['🔥',20,28,46,-15],['🔥',20,56,46,15]];
 const FU_GODFIRE=[['🔥',110,-5,-5,0],['🧠',78,11,14,0],['🔥',20,28,44,-15],['🔥',20,56,44,15],['💥',26,37,-6,0],['💪',28,66,64,0]];
 const FU_SPIDER=[['🕷️',98,1,1,0],['🧠',56,22,22,0]];
 const FU_LADY=[['🐞',96,2,2,0],['🧠',17,24,30,-10],['🧠',17,59,30,10],['🧠',20,41,38,0],['🧠',16,28,52,8],['🧠',16,56,52,-8],['🧠',18,33,64,0],['🧠',18,49,64,0]];
 const FU_BEE=[['🐝',96,2,2,0],['🧠',54,0,6,-8]];
 const FU_GODBUG=[['🕷️',100,0,0,0],['🧠',58,21,18,0],['🐛',26,0,58,-10],['🪲',26,74,56,10],['🦋',24,38,74,0],['🕸️',20,80,0,0]];
+const FU_FIRE2=[['🔥',100,0,0,0],['🧠',74,13,20,0],['🔥',18,30,50,-12],['🔥',18,54,50,12]];
+const FU_BEE2=[['🐝',96,2,2,0],['🧠',54,0,6,-8],['🍯',30,60,60,0]];
+const FU_SPIDER2=[['🕸️',104,-2,-2,0],['🕷️',86,7,8,0],['🧠',50,25,26,0]];
+const FU_SPIDER3=[['🕸️',112,-6,-6,0],['🕷️',94,3,3,0],['🧠',56,22,22,0]];
+const FU_PLANT=[['🪴',96,2,6,0],['🧠',20,16,-2,-8],['🧠',22,41,-6,0],['🧠',20,64,0,8]];
+const FU_SNAIL=[['🐌',96,2,2,0],['🧠',52,5,8,0]];
+const FU_MUSHROOM=[['🍄',96,2,2,0],['🧠',60,20,-2,0]];
+const FU_OCTOPUS=[['🐙',96,2,2,0],['🧠',56,22,1,0]];
 const FORMS={
 trunk:[
 {n:'たね脳',d:{t:'🌱'},x:['すべての脳の始まり','まだ何者でもない小さな脳。芽だけは立派。','日当たりの良い場所でじっとしている。揺れる芽は考えている証拠らしい。','全ての脳の共通祖先。','ちゃぷ大陸の最初の雨の日、湖のほとりに落ちていたとされる。本人は覚えていない。']},
@@ -233,6 +292,7 @@ biwa:[
 {n:'メロディ脳',d:{t:'🎵'},x:['音が漏れる脳','考えるたびに鼻歌のような音がする。','静かな場所では小さな演奏会が始まる。','リズム脳と組むと即席バンドになる。','湖のほとりで歌いながら生まれたとされる。']},
 {n:'リズム脳',d:{a:'🎶'},x:['刻む脳','一定のリズムで脈打つ。聞くと体が勝手に動く。','演奏会の縁の下の力持ち。','メロディ脳の相方。','生まれた時から拍を取り続け、一度も乱れたことがない。']},
 {n:'湖面脳',d:{f:'🌊'},x:['湖を映す脳','表面に湖面のようなゆらぎがある。','水辺に住み、波の音で眠る。','タコ脳の演奏会の常連客。','琵琶湖の水を飲みすぎてこうなった、というのが通説。']},
+{n:'タコ脳',u:FU_OCTOPUS,x:['頭が脳のタコ','丸い頭部が脳になり、8本の足がそれぞれ考えている。','8本の足で同時に8つのことを考えられるが、全部バラバラの結論になる。考えが1つにまとまるのは演奏の時だけ。','燃える脳とは冬だけ仲良し。琵琶ちゃぷ脳の演奏会の常連メンバー。','湖の演奏会では琵琶を4丁同時に弾く名手。8本の足のうち2本は拍手を担当する。本人曰く「弾くより拍手の方が難しい」。']},
 {n:'歌姫脳',d:{r:'🎤'},x:['歌う脳','声がよく通る。歌うと周りの脳が静かになる。','湖の音楽祭ではトリを任される。','バンド脳のボーカル担当。','初舞台で観客全員を眠らせた伝説がある。褒め言葉である。']},
 {n:'バンド脳',d:{r:'🎸'},x:['合奏する脳','複数の楽器を同時に鳴らす器用さ。','仲間と合わせるのが何より好き。','歌姫脳と名コンビ。','一人バンドとして旅をしていた時期がある。']},
 {n:'琵琶脳',d:{t:'🎵',r:'🪕'},x:['琵琶を抱えた脳','弦をはじくような思考回路。音色は深い。','演奏を聴いた脳は少し育つという。','琵琶ちゃぷ脳への大切な通過点。','湖の主から琵琶を受け継いだ由緒ある形態。']},
@@ -249,7 +309,8 @@ biwa:[
 craft:[
 {n:'こぶし脳',d:{r:'✊'},x:['握る脳','考えるより先に拳が出る…と思いきや意外と冷静。','訓練を欠かさない努力家。','筋肉脳の弟分。','道場の片隅で生まれ、拳と共に育った。']},
 {n:'筋肉脳',d:{l:'💪',r:'💪'},x:['両腕の脳','思考のたびに両側が盛り上がる。','重い荷物は任せて安心。','豪腕脳への第一歩。','「考える力も筋力」と信じて疑わない。']},
-{n:'ほのお脳',u:FU_FIRE,x:['燃える脳','やる気が炎になって噴き出す。目も炎。','寒い場所でしか落ち着けない。本人は常にやる気に満ちている。','マグマ脳の前段階。タコ脳とは冬だけ仲良し。','職人の里で「一番熱い考え」を持った脳として生まれた。近づくと自分のやる気まで燃え移る。']},
+{n:'燃える脳',u:FU_FIRE,x:['炎の目をした脳','背の炎と、目もとで揺れる小さな炎が目印。','炎は怒りではなく「やる気」の可視化。冬になるとタコ脳が暖を取りに来るため、本人は少し誇らしい。','タコ脳とは冬だけ仲良し。春の別れ際は毎年少しだけ寂しそうに燃える。','ほのお脳〜修羅脳の野生種とされる。職人の里の炉辺で古くから目撃されてきた。']},
+{n:'ほのお脳',u:FU_FIRE2,x:['燃える脳','やる気が炎になって噴き出す。目も炎。','寒い場所でしか落ち着けない。本人は常にやる気に満ちている。','マグマ脳の前段階。タコ脳とは冬だけ仲良し。','職人の里で「一番熱い考え」を持った脳として生まれた。近づくと自分のやる気まで燃え移る。']},
 {n:'マグマ脳',d:{t:'🔥',f:'🌋'},x:['噴火寸前の脳','内側がぐつぐつ煮えている。','一度決めると止まらない。','ほのお脳が熟成した姿。','噴火のたびに少し大きくなると記録される。']},
 {n:'雷脳',d:{t:'⚡'},x:['稲妻の脳','ひらめきが速すぎて音が置いてきぼり。','瞬時の判断が得意。','疾風脳と速さ自慢で張り合う。','嵐の夜に生まれ、雷と共に育った。']},
 {n:'疾風脳',d:{a:'💨'},x:['風の脳','移動が速く、思考も速い。','じっとしていられない。','雷脳のライバル。','風の谷を駆け抜ける姿が目撃されている。']},
@@ -284,7 +345,10 @@ bug:[
 {n:'むずむず脳',d:{t:'🐛'},x:['むずむずする脳','頭の上で何かが動く気配。放置された脳にだけ現れる。','むずむずしたら進化の合図。もう後戻りはできない。','全ての虫脳の入口。','研究者の間では「サボりの神の使い」と呼ばれる。出たら止まらない。']},
 {n:'虫食い脳',d:{r:'🐛',f:'🍃'},x:['齧られた脳','葉っぱと一緒に少し齧られている。','食欲旺盛。考えるより食べる。','幼虫脳の前段階。','齧った跡が模様になる不思議な体質。']},
 {n:'幼虫脳',d:{f:'🐛',a:'🍃'},x:['幼い虫の脳','まだ柔らかく、これから何にでもなれる。','葉の上で一日を過ごす。','さなぎ脳への通過点。','何になるかは本人にも分からない。それが楽しみ。']},
-{n:'巣食い脳',u:FU_SPIDER,x:['巣を張る脳','お腹が考える専用になり、巣の設計に没頭する。','獲物を待つ間ずっと巣の改善案を考えている。','てんとう虫脳を狙うが毎回おとりに引っかかる。','巣は芸術として他の虫にも評判が高い。']},
+{n:'カタツムリ脳',u:FU_SNAIL,x:['殻が脳のカタツムリ','渦を巻いた殻そのものが脳になっている。','渦の中心に近づくほど古い記憶が眠っており、中心までたどり着いた者はいない（たどる前に外側の記憶で泣くため）。雨の日はキノコ脳の傘の下に引っ越す。','キノコ脳とは「傘の下の賃貸」契約中。家賃は粘液で払う。むちむち脳とは傘の下の昼寝場所を奪い合う仲。','キモいのに可愛い、の代表格として古くから観察されてきた。']},
+{n:'キノコ脳',u:FU_MUSHROOM,x:['傘が脳のキノコ','平たく広がった傘が脳になり、白い斑点が残る。','傘の下は小さな生き物たちの雨宿りスポットとして有名で、賃貸業も営んでいる。胞子の代わりに小さな思いつきを飛ばす。','カタツムリ脳の大家さん。腐食脳の土壌とは相性が良く、近所に生えがち。','朽ち木のそばに生えた最初の1本が、やがて小さな生き物たちの宿になった。']},
+{n:'脳の実る鉢植え',u:FU_PLANT,x:['実が脳の鉢植え','葉のあいだに実る3つの小さな脳が目印。','実は秋に熟すが、摘むと「いたい」ではなく「なるほど」と言う。言われた方は何もならない。','蜂脳の受粉で実がなる。水やり担当は代々ちびぷる脳の家系。','たね脳の栽培変種。どこかの窓辺で観葉植物として育てられていたものが意思を持ったとされる。']},
+{n:'巣食い脳',u:FU_SPIDER2,x:['巣を張る脳','お腹が考える専用になり、巣の設計に没頭する。','獲物を待つ間ずっと巣の改善案を考えている。','てんとう虫脳を狙うが毎回おとりに引っかかる。','巣は芸術として他の虫にも評判が高い。']},
 {n:'さなぎ脳',d:{t:'🐛',f:'🕸️'},x:['眠る脳','糸に包まれて静かに変化を待つ。','中では大改革が進行中らしい。','羽化脳の前段階。','目覚めた時に何になっているかは、誰にも分からない。']},
 {n:'寄生脳',d:{r:'🪱'},x:['寄り添う脳','他の脳のそばでひっそり育つ。','存在感は薄いが確実にいる。','群生する者たちと気が合う。','気づいたらいた。それが寄生脳。']},
 {n:'てんとう虫脳',u:FU_LADY,x:['斑点が全部脳','7つの斑点は全部ちび脳。1つ1つに別の考えがある。','斑点同士で会議をするため、飛ぶタイミングが毎回遅れる。','蜘蛛の巣脳に狙われるが、斑点は全部おとり。','斑点を増やせば賢くなると信じて増やし続けた結果、本体がどれか分からなくなった。']},
@@ -292,8 +356,10 @@ bug:[
 {n:'毒脳',d:{t:'🦂'},x:['毒を持つ脳','尾の毒は考えすぎの成分。','近づく者は少し痺れる。','甲虫脳とは毒と硬さで張り合う。','毒は身を守るため。根は臆病なのだ。']},
 {n:'腐食脳',d:{f:'🦠',a:'🪰'},x:['腐らせる脳','周りのものがゆっくり溶けていく。','本人は無自覚。悪気はない。','蜂巣脳の天敵でもある。','朽ちた大木から生まれたとされる。']},
 {n:'甲虫脳',d:{t:'🪲'},x:['硬い脳','艶のある硬い殻に守られている。','多少のことではへこたれない。','毒脳と張り合う。','殻の艶は手入れの賜物。磨くのが日課。']},
-{n:'蜂巣脳',u:FU_BEE,x:['巣の脳','頭が脳なので群れの誰より物知り。でも刺す前に30分悩む。','花の蜜ではなく「ひらめき蜜」を集める働き者。','脳の実る鉢植えとは受粉の仲。腐食脳には巣を狙われる。','もともと普通の蜂だったが、図鑑を読みすぎて頭がこうなった。巣では女王より博識な相談役。']},
-{n:'蜘蛛の巣脳',u:FU_SPIDER,x:['巣の主','巨大な巣の中心で全てを見渡す。','巣にかかるのは獲物と運命。','巣食い脳の完成形。てんとう虫脳の天敵。','その巣は大陸一大きく、芸術点も高い。']},
+{n:'蜂脳',u:FU_BEE,x:['頭が脳の蜂','縞模様の体と、頭部の大きな脳が目印。','花の蜜より「ひらめき」を集めるのが好きで、集めたひらめきは巣で発酵して「ひらめき蜜」になる。刺すと考え力が少し上がるが、痛い。','脳の実る鉢植えとは共生関係。蜂脳が受粉し、鉢植えは蜜の原料を出す。','花から花へ受粉を運ぶ働き者。鉢植えに脳の実がなるのは、この脳のおかげでもある。']},
+{n:'蜂巣脳',u:FU_BEE2,x:['巣の脳','頭が脳なので群れの誰より物知り。でも刺す前に30分悩む。','花の蜜ではなく「ひらめき蜜」を集める働き者。','脳の実る鉢植えとは受粉の仲。腐食脳には巣を狙われる。','もともと普通の蜂だったが、図鑑を読みすぎて頭がこうなった。巣では女王より博識な相談役。']},
+{n:'蜘蛛脳',u:FU_SPIDER,x:['お腹が脳の蜘蛛','8つの目と、大きく膨らんだ腹部の脳が目印。目は8つあるが、考えるのはお腹。','巣に引っかかった獲物の「最後の考え」を読むことができるため、巣はいつも少し物悲しい。','巣食い脳の管理人蜘蛛の遠縁。てんとう虫脳とは捕食関係だが、斑点を全部食べると本体に怒られるので自制している。','てんとう虫脳の斑点は週に1つまで、と自分に課している。優しいのか、長く楽しみたいのかは不明。']},
+{n:'蜘蛛の巣脳',u:FU_SPIDER3,x:['巣の主','巨大な巣の中心で全てを見渡す。','巣にかかるのは獲物と運命。','巣食い脳の完成形。てんとう虫脳の天敵。','その巣は大陸一大きく、芸術点も高い。']},
 {n:'昆虫王脳',d:{t:'👑',l:'🪲',r:'🦂'},x:['虫の王','王冠を戴く虫脳の頂点。','臣下の虫は数知れず。','蟲神脳の直前の姿。','王になった日、本人は「面倒くさい」と言ったという。']},
 {n:'蟲神脳',u:FU_GODBUG,x:['蟲の神','蜘蛛・虫・蝶・巣の全てを併せ持つ、放置の到達点。','放置された全ての脳の夢の中に住む。','全ての虫脳はこの欠片。','太古、世界一放置された脳が神になったという伝説。本人は今も放置されているので幸せらしい。']}
 ]};
@@ -301,23 +367,24 @@ const ALL_FORMS=[];['trunk','biwa','craft','corp','bug'].forEach(rk=>{FORMS[rk].
 const FACILITIES=[['sashiire','🍙 先輩の差し入れ',100,0.5],['kaigi','🗒️ 企画会議室',600,2],['henshu','🎬 編集ブース',3500,9],['haishin','📡 配信機材セット',20000,40],['office','🪑 オフィスNの机',120000,180],['soukai','🏛️ 株主総会ホール',700000,850]];
 const MD=[['d_click','脳を100回クリック','clicks',100,200],['d_earn','ちゃぷを500ためる','earned',500,200],['d_video','動画ボーナスを1回受ける','videoBonus',1,300]];
 const MW=[['w_click','脳を1,000回クリック','clicks',1000,800],['w_video','動画ボーナスを5回受ける','videoBonus',5,1000],['w_buy','設備を3つ買う','buys',3,800]];
-const TITLES=[['t_p0','はじめのちゃぷ','脳を育て始めた','prog',0,100],['t_p4','脳の飼い主','ふつう脳に成長','prog',4,300],['t_p7','むちむちの友','むちむち脳に成長','prog',7,500],['t_p8','ひらめき上手','キラキラ脳に成長','prog',8,600],['t_p9','分岐の旅人','わくわく脳に成長','prog',9,800],['t_p14','ルートの開拓者','第15形態に成長','prog',14,1200],['t_p19','深みの住人','第20形態に成長','prog',19,2000],['t_final_biwa','琵琶ちゃぷ脳の持ち主','琵琶ちゃぷルートを極めた','final','biwa',10000],['t_final_craft','破壊神の器','職人ルートを極めた','final','craft',10000],['t_final_corp','オフィスNの頂点','オフィスNルートを極めた','final','corp',10000],['t_final_bug','蟲神の眷属','むしむしルートを極めた','final','bug',10000],['t_dex35','脳類研究家','図鑑35形態に到達','dex',35,3000],['t_dex70','脳類博士','図鑑70形態コンプリート','dex',70,8000],['t_click100','ちゃぷ入門','通算100回クリック','clicks',100,100],['t_click1000','クリック職人','通算1,000回クリック','clicks',1000,300],['t_click5000','指の化身','通算5,000回クリック','clicks',5000,600],['t_click20000','ちゃぷの申し子','通算20,000回クリック','clicks',20000,1200],['t_vid1','はじめての栄養','動画ボーナス1回','videos',1,150],['t_vid5','動画で脳育ち','動画ボーナス5回','videos',5,300],['t_vid15','琵琶ちゃぷ通','動画ボーナス15回','videos',15,600],['t_vid30','アーカイブの旅人','動画ボーナス30回','videos',30,1000],['t_vid60','生ける年表','動画ボーナス60回','videos',60,1500],['t_fac1','オフィス開き','設備を初めて買う','facilities',1,150],['t_fac10','設備投資家','設備を合計10個買う','facilities',10,500],['t_fac20','オフィスN支店長','設備を合計20個買う','facilities',20,800],['t_chapu1m','百万ちゃぷ','累計100万ちゃぷ','totalChapu',1000000,800],['t_chapu10m','脳の実業家','累計1,000万ちゃぷ','totalChapu',10000000,1500]];
+const TITLES=[['t_p0','はじめのちゃぷ','脳を育て始めた','prog',0,100],['t_p4','脳の飼い主','ふつう脳に成長','prog',4,300],['t_p7','むちむちの友','むちむち脳に成長','prog',7,500],['t_p8','ひらめき上手','キラキラ脳に成長','prog',8,600],['t_p9','分岐の旅人','わくわく脳に成長','prog',9,800],['t_p14','ルートの開拓者','第15形態に成長','prog',14,1200],['t_p19','深みの住人','第20形態に成長','prog',19,2000],['t_final_biwa','琵琶ちゃぷ脳の持ち主','琵琶ちゃぷルートを極めた','final','biwa',10000],['t_final_craft','破壊神の器','職人ルートを極めた','final','craft',10000],['t_final_corp','オフィスNの頂点','オフィスNルートを極めた','final','corp',10000],['t_final_bug','蟲神の眷属','むしむしルートを極めた','final','bug',10000],['t_dex35','脳類研究家','図鑑35形態に到達','dex',35,3000],['t_dex70','脳類博士','図鑑70形態に到達','dex',70,8000],['t_dex77','脳類大博士','図鑑77形態コンプリート','dex',77,12000],['t_click100','ちゃぷ入門','通算100回クリック','clicks',100,100],['t_click1000','クリック職人','通算1,000回クリック','clicks',1000,300],['t_click5000','指の化身','通算5,000回クリック','clicks',5000,600],['t_click20000','ちゃぷの申し子','通算20,000回クリック','clicks',20000,1200],['t_vid1','はじめての栄養','動画ボーナス1回','videos',1,150],['t_vid5','動画で脳育ち','動画ボーナス5回','videos',5,300],['t_vid15','琵琶ちゃぷ通','動画ボーナス15回','videos',15,600],['t_vid30','アーカイブの旅人','動画ボーナス30回','videos',30,1000],['t_vid60','生ける年表','動画ボーナス60回','videos',60,1500],['t_fac1','オフィス開き','設備を初めて買う','facilities',1,150],['t_fac10','設備投資家','設備を合計10個買う','facilities',10,500],['t_fac20','オフィスN支店長','設備を合計20個買う','facilities',20,800],['t_chapu1m','百万ちゃぷ','累計100万ちゃぷ','totalChapu',1000000,800],['t_chapu10m','脳の実業家','累計1,000万ちゃぷ','totalChapu',10000000,1500]];
 const AURAS=[['sakura','🌸 さくらオーラ',500,330],['sunset','🌇 ゆうやけオーラ',800,25],['mori','🌲 もりオーラ',800,130],['hoshi','🌌 ほしぞらオーラ',1500,250]];
 const jstDate=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});
 const weekKey=()=>{const d=new Date(jstDate()+'T00:00:00');const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toLocaleDateString('sv-SE');};
 const fmt=n=>{n=Math.floor(n);if(n>=1e8)return (n/1e8).toFixed(2).replace(/\.?0+$/,'')+'億';if(n>=1e4)return (n/1e4).toFixed(1).replace(/\.0$/,'')+'万';return n.toLocaleString('ja-JP');};
-const def=()=>({v:2,chapu:0,totalChapu:0,totalCoins:0,clicks:0,videosWatched:0,facilities:{},clickLevel:0,watched:[],titles:[],muted:false,drawnId:'',daily:{date:jstDate(),clicks:0,earned:0,videoBonus:0,claims:[]},weekly:{week:weekKey(),clicks:0,videoBonus:0,buys:0,claims:[]},lastTime:Date.now(),offlineGain:0,boostUntil:0,aura:'',ownedAuras:[],route:null,routeBase:0,reachedForms:[],offlineReturns:0,branched:false});
+const def=()=>({v:3,chapu:0,totalChapu:0,totalCoins:0,clicks:0,videosWatched:0,facilities:{},clickLevel:0,watched:[],titles:[],muted:false,drawnId:'',daily:{date:jstDate(),clicks:0,earned:0,videoBonus:0,claims:[]},weekly:{week:weekKey(),clicks:0,videoBonus:0,buys:0,claims:[]},lastTime:Date.now(),offlineGain:0,boostUntil:0,aura:'',ownedAuras:[],route:null,routeBase:0,reachedForms:[],offlineReturns:0,branched:false});
 let s;try{s=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(_){s=def();}
 if(!s.daily||typeof s.daily!=='object')s.daily=def().daily;
 if(!s.weekly||typeof s.weekly!=='object')s.weekly=def().weekly;
 if(!Array.isArray(s.reachedForms))s.reachedForms=[];
+if((s.v||2)<3){const mapIdx=(rk,oi)=>rk==='biwa'?(oi>=3?oi+1:oi):rk==='craft'?(oi>=2?oi+1:oi):rk==='bug'?(oi<=2?oi:oi<=10?oi+3:oi===11?15:oi===12?17:oi===13?18:19):oi;const nr=new Set();s.reachedForms.forEach(k=>{const m=/^(trunk|biwa|craft|corp|bug)-(\d+)$/.exec(k);if(!m||m[1]==='trunk'){nr.add(k);return;}nr.add(m[1]+'-'+mapIdx(m[1],Number(m[2])));});s.reachedForms=[...nr];if(s.route&&NEEDS[s.route]){const NN=NEEDS[s.route];const oldLocal=s.totalChapu-(s.routeBase||BRANCH_AT);let oi=0;while(oi<14&&oldLocal>=OLD_NEED[oi+1])oi++;const ni=mapIdx(s.route,oi);let nl=NN[ni];if(oi<14&&ni<NN.length-1){const fr=Math.min(1,Math.max(0,(oldLocal-OLD_NEED[oi])/(OLD_NEED[oi+1]-OLD_NEED[oi])));nl+=fr*(NN[ni+1]-NN[ni]);}s.routeBase=Math.round(s.totalChapu-nl);}s.v=3;}
 const save=()=>{s.lastTime=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s));}catch(_){}};
 const roll=()=>{if(s.daily.date!==jstDate())s.daily={date:jstDate(),clicks:0,earned:0,videoBonus:0,claims:[]};if(s.weekly.week!==weekKey())s.weekly={week:weekKey(),clicks:0,videoBonus:0,buys:0,claims:[]};};
 const facTotal=()=>Object.values(s.facilities).reduce((a,b)=>a+b,0);
 const branchScores=()=>({biwa:s.videosWatched*100,craft:s.clicks,corp:facTotal()*150,bug:(s.offlineReturns||0)*300});
 const predictRoute=()=>{const sc=branchScores();const arr=Object.entries(sc).sort((a,b)=>b[1]-a[1]);if(arr[0][0]==='bug')return 'bug';if(arr[0][1]<arr[1][1]*1.3)return 'bug';return arr[0][0];};
 const decideRoute=()=>{s.route=predictRoute();s.routeBase=BRANCH_AT;s.branched=true;};
-const curForm=()=>{if(s.totalChapu<BRANCH_AT){let i=0;while(i<9&&s.totalChapu>=TRUNK_T[i+1])i++;return{route:'trunk',idx:i,prog:i,no:i+1,key:'trunk-'+i,form:FORMS.trunk[i],final:false};}if(!s.route)decideRoute();const local=s.totalChapu-(s.routeBase||BRANCH_AT);let r=0;while(r<14&&local>=NEED[r+1])r++;return{route:s.route,idx:r,prog:10+r,no:11+r,key:s.route+'-'+r,form:FORMS[s.route][r],final:r===14};};
+const curForm=()=>{if(s.totalChapu<BRANCH_AT){let i=0;while(i<9&&s.totalChapu>=TRUNK_T[i+1])i++;return{route:'trunk',idx:i,prog:i,no:i+1,key:'trunk-'+i,form:FORMS.trunk[i],final:false};}if(!s.route)decideRoute();const NN=NEEDS[s.route];const local=s.totalChapu-(s.routeBase||BRANCH_AT);let r=0;while(r<NN.length-1&&local>=NN[r+1])r++;return{route:s.route,idx:r,prog:10+r,no:11+r,key:s.route+'-'+r,form:FORMS[s.route][r],final:r===NN.length-1};};
 const markReached=()=>{const cf=curForm();const set=new Set(s.reachedForms);if(cf.route==='trunk'){for(let i=0;i<=cf.idx;i++)set.add('trunk-'+i);}else{for(let i=0;i<10;i++)set.add('trunk-'+i);for(let i=0;i<=cf.idx;i++)set.add(cf.route+'-'+i);}s.reachedForms=[...set];};
 const formSize=cf=>cf.route==='trunk'?TRUNK_SIZE[cf.idx]:Math.min(288,184+cf.idx*7);
 const artHTML=(form,size)=>{const ov=(window.BC_CUSTOM_ART&&window.BC_CUSTOM_ART[form.n])||null;if(ov)return '<span style="left:0;top:0;font-size:'+size+'px">🧠</span>';let h='';if(form.u){h=form.u.map(L=>'<span style="font-size:'+Math.round(size*L[1]/100)+'px;left:'+L[2]+'%;top:'+L[3]+'%;transform:rotate('+L[4]+'deg)">'+L[0]+'</span>').join('');return h;}const d=form.d||{};h+='<span style="font-size:'+Math.round(size*.94)+'px;left:3%;top:3%">🧠</span>';if(d.a){h+='<span style="font-size:'+Math.round(size*.18)+'px;left:0;top:0">'+d.a+'</span><span style="font-size:'+Math.round(size*.18)+'px;left:82%;top:0">'+d.a+'</span>';}if(d.l)h+='<span style="font-size:'+Math.round(size*.3)+'px;left:0;top:36%">'+d.l+'</span>';if(d.r)h+='<span style="font-size:'+Math.round(size*.3)+'px;left:70%;top:36%">'+d.r+'</span>';if(d.t)h+='<span style="font-size:'+Math.round(size*.34)+'px;left:33%;top:-5%">'+d.t+'</span>';if(d.f)h+='<span style="font-size:'+Math.round(size*.32)+'px;left:34%;top:66%">'+d.f+'</span>';return h;};
@@ -350,11 +417,11 @@ $('bcStageName').textContent='第'+cf.no+'形態：'+cf.form.n;
 $('bcRouteName').textContent=cf.route==='trunk'?'🌱 共通の幹':ROUTES[cf.route].icon+' '+ROUTES[cf.route].name+'ルート';
 if(cf.route==='trunk'&&cf.idx<9){const prev=TRUNK_T[cf.idx],nx=TRUNK_T[cf.idx+1];$('bcProgressBar').style.width=Math.min(100,(s.totalChapu-prev)/(nx-prev)*100)+'%';$('bcNextText').textContent='次の進化「'+FORMS.trunk[cf.idx+1].n+'」まで あと '+fmt(nx-s.totalChapu)+' ちゃぷ';}
 else if(cf.route==='trunk'){$('bcProgressBar').style.width=Math.min(100,s.totalChapu/BRANCH_AT*100)+'%';$('bcNextText').textContent='もうすぐ分岐進化… あと '+fmt(BRANCH_AT-s.totalChapu)+' ちゃぷ';}
-else if(!cf.final){const local=s.totalChapu-(s.routeBase||BRANCH_AT);const prev=NEED[cf.idx],nx=NEED[cf.idx+1];$('bcProgressBar').style.width=Math.min(100,(local-prev)/(nx-prev)*100)+'%';$('bcNextText').textContent='次の進化「'+FORMS[cf.route][cf.idx+1].n+'」まで あと '+fmt(nx-local)+' ちゃぷ';}
+else if(!cf.final){const NN=NEEDS[cf.route];const local=s.totalChapu-(s.routeBase||BRANCH_AT);const prev=NN[cf.idx],nx=NN[cf.idx+1];$('bcProgressBar').style.width=Math.min(100,(local-prev)/(nx-prev)*100)+'%';$('bcNextText').textContent='次の進化「'+FORMS[cf.route][cf.idx+1].n+'」まで あと '+fmt(nx-local)+' ちゃぷ';}
 else{$('bcProgressBar').style.width='100%';$('bcNextText').textContent='このルートの最終形態に到達！';}
 const fc=$('bcForecast');if(cf.route==='trunk'&&cf.idx>=6){const pr=predictRoute();fc.textContent=pr==='bug'?'なんだか脳がむずむずしてる…（分岐の予感）':'このまま育つと「'+ROUTES[pr].name+'ルート」に進みそう';}else fc.textContent='';
 const br=$('bcBranch');if(cf.final){br.classList.add('show');br.innerHTML='<div class="bc-muted">🌿 枝変わり：別のルートの第11形態から育て直せる（図鑑コンプを目指そう）</div>'+Object.keys(ROUTES).filter(rk=>rk!==cf.route).map(rk=>'<button class="bc-buy" data-bc-branch="'+rk+'" type="button">'+ROUTES[rk].icon+' '+ROUTES[rk].name+'ルートへ</button>').join('');}else{br.classList.remove('show');br.innerHTML='';}
-$('bcDexCount').textContent='図鑑 '+s.reachedForms.length+' / 70 形態に到達';
+$('bcDexCount').textContent='図鑑 '+s.reachedForms.length+' / 77 形態に到達';
 $('bcFacilities').innerHTML=FACILITIES.map(f=>{const own=s.facilities[f[0]]||0,cost=facCost(f);return '<div class="bc-row"><div class="bc-grow"><b>'+f[1]+'</b> <span class="bc-muted">×'+own+'</span><div class="bc-muted">毎秒 +'+f[3]+' ちゃぷ</div></div><button class="bc-buy" data-bc-fac="'+f[0]+'" '+(s.chapu<cost?'disabled':'')+'>'+fmt(cost)+' ちゃぷ</button></div>';}).join('');
 $('bcClickLv').textContent='Lv.'+s.clickLevel;$('bcClickBuy').textContent='強化 '+fmt(clickCost())+' ちゃぷ';$('bcClickBuy').disabled=s.chapu<clickCost();
 const mrow=(m,prog,claimed,scope)=>{const done=prog>=m[3];return '<div class="bc-row"><div class="bc-grow"><b>'+m[1]+'</b><div class="bc-muted">'+fmt(Math.min(prog,m[3]))+' / '+fmt(m[3])+' ・ 報酬：ガチャコイン '+m[4]+'</div></div>'+(claimed?'<span class="bc-muted">受取済み</span>':'<button class="bc-claim" data-bc-claim="'+scope+':'+m[0]+'" '+(done?'':'disabled')+'>受け取る</button>')+'</div>';};
@@ -371,7 +438,7 @@ let bcShopKey='';
 const applyAura=()=>{const a=AURAS.find(x=>x[0]===s.aura);const art=$('bcArt'),btn=$('bcBrain');if(!art||!btn)return;if(a){art.style.filter='hue-rotate('+a[3]+'deg)';btn.style.boxShadow='0 10px 34px hsla('+a[3]+',95%,62%,.6)';}else{art.style.filter='';btn.style.boxShadow='';}};
 const renderShop=()=>{const bal=Number(localStorage.getItem('biwachapGachaCoins_v1')||0)||0;const cb=$('bcCoinBal');if(cb)cb.textContent=fmt(bal);const left=Math.max(0,(s.boostUntil||0)-Date.now());const bs=$('bcBoostState');if(bs)bs.textContent=left>0?'⚡ ブースト中！ 残り約 '+(left>=3600000?Math.floor(left/3600000)+'時間'+Math.round(left%3600000/60000)+'分':Math.ceil(left/60000)+'分'):'ブーストは切れている';document.querySelectorAll('[data-bc-boost]').forEach(b=>{b.disabled=bal<Number(b.dataset.bcBoost.split(':')[1]);});const key=s.aura+'|'+s.ownedAuras.join(',')+'|'+AURAS.map(a=>bal>=a[2]?1:0).join('');if(key!==bcShopKey){bcShopKey=key;const rows=AURAS.map(a=>{const owned=s.ownedAuras.includes(a[0]);const active=s.aura===a[0];return '<div class="bc-row"><div class="bc-grow"><b>'+a[1]+'</b><div class="bc-muted">脳のオーラの色が変わる（見た目だけ）</div></div>'+(active?'<span class="bc-muted">装備中</span>':owned?'<button class="bc-buy" data-bc-aura="'+a[0]+'" type="button">装備する</button>':'<button class="bc-buy" data-bc-aura="'+a[0]+'" type="button" '+(bal<a[2]?'disabled':'')+'>'+fmt(a[2])+'コインで解放</button>')+'</div>';}).join('');const au=$('bcAuras');if(au)au.innerHTML=(s.aura?'<div class="bc-row"><div class="bc-grow"><b>🌈 ノーマル</b><div class="bc-muted">オーラを外す</div></div><button class="bc-buy" data-bc-aura="" type="button">外す</button></div>':'')+rows;}applyAura();};
 let zTab='all',zSel=curForm().key;
-const renderZukan=()=>{const cf=curForm();$('bcZukanSummary').textContent='到達した形態：'+s.reachedForms.length+' / 70（現在の形態：第'+cf.no+'形態 '+cf.form.n+'）';const tabs=[['all','🌿 すべて'],['trunk','🌱 幹'],['biwa','🎬 琵琶ちゃぷ'],['craft','💪 職人'],['corp','🏢 オフィスN'],['bug','🪲 むしむし']];$('bcZukanTabs').innerHTML=tabs.map(t=>'<button class="bc-ztab'+(zTab===t[0]?' on':'')+'" data-bc-ztab="'+t[0]+'" type="button">'+t[1]+'</button>').join('');const list=ALL_FORMS.filter(e=>zTab==='all'||e.route===zTab);$('bcZukanGrid').innerHTML=list.map(e=>{const reached=s.reachedForms.includes(e.key);const cur=e.key===cf.key;return '<div class="bc-zcell'+(cur?' cur':'')+'" data-bc-zcell="'+e.key+'"><div class="bc-art" style="width:62px;height:62px">'+artHTML(e.form,62)+'</div><div class="bc-zno">第'+e.no+'形態</div><div class="bc-zname">'+e.form.n+'</div>'+(cur?'<div class="bc-zmark">現在の形態</div>':reached?'<div class="bc-zmark">✓ 到達済み</div>':'')+'</div>';}).join('');const sel=ALL_FORMS.find(e=>e.key===zSel)||ALL_FORMS[0];const f=sel.form;const reached=s.reachedForms.includes(sel.key);$('bcZukanDetail').innerHTML='<div class="bc-art" style="width:110px;height:110px">'+artHTML(f,110)+'</div><h4>第'+sel.no+'形態：'+f.n+'</h4><div class="bc-muted">'+(sel.route==='trunk'?'🌱 共通の幹':ROUTES[sel.route].icon+' '+ROUTES[sel.route].name+'ルート')+(reached?' ・ ✓ 到達済み':' ・ まだ到達していない')+'</div><p><span class="bc-zlab">紹介</span> '+f.x[0]+'</p><p><span class="bc-zlab">特徴</span> '+f.x[1]+'</p><p><span class="bc-zlab">生態</span> '+f.x[2]+'</p><p><span class="bc-zlab">関係性</span> '+f.x[3]+'</p><p><span class="bc-zlab">来歴</span> '+f.x[4]+'</p>';};
+const renderZukan=()=>{const cf=curForm();$('bcZukanSummary').textContent='到達した形態：'+s.reachedForms.length+' / 77（現在の形態：第'+cf.no+'形態 '+cf.form.n+'）';const tabs=[['all','🌿 すべて'],['trunk','🌱 幹'],['biwa','🎬 琵琶ちゃぷ'],['craft','💪 職人'],['corp','🏢 オフィスN'],['bug','🪲 むしむし']];$('bcZukanTabs').innerHTML=tabs.map(t=>'<button class="bc-ztab'+(zTab===t[0]?' on':'')+'" data-bc-ztab="'+t[0]+'" type="button">'+t[1]+'</button>').join('');const list=ALL_FORMS.filter(e=>zTab==='all'||e.route===zTab);$('bcZukanGrid').innerHTML=list.map(e=>{const reached=s.reachedForms.includes(e.key);const cur=e.key===cf.key;return '<div class="bc-zcell'+(cur?' cur':'')+'" data-bc-zcell="'+e.key+'"><div class="bc-art" style="width:62px;height:62px">'+artHTML(e.form,62)+'</div><div class="bc-zno">第'+e.no+'形態</div><div class="bc-zname">'+e.form.n+'</div>'+(cur?'<div class="bc-zmark">現在の形態</div>':reached?'<div class="bc-zmark">✓ 到達済み</div>':'')+'</div>';}).join('');const sel=ALL_FORMS.find(e=>e.key===zSel)||ALL_FORMS[0];const f=sel.form;const reached=s.reachedForms.includes(sel.key);$('bcZukanDetail').innerHTML='<div class="bc-art" style="width:110px;height:110px">'+artHTML(f,110)+'</div><h4>第'+sel.no+'形態：'+f.n+'</h4><div class="bc-muted">'+(sel.route==='trunk'?'🌱 共通の幹':ROUTES[sel.route].icon+' '+ROUTES[sel.route].name+'ルート')+(reached?' ・ ✓ 到達済み':' ・ まだ到達していない')+'</div><p><span class="bc-zlab">紹介</span> '+f.x[0]+'</p><p><span class="bc-zlab">特徴</span> '+f.x[1]+'</p><p><span class="bc-zlab">生態</span> '+f.x[2]+'</p><p><span class="bc-zlab">関係性</span> '+f.x[3]+'</p><p><span class="bc-zlab">来歴</span> '+f.x[4]+'</p>';};
 const earn=n=>{const wasRouted=!!s.route;const before=lastFormKey;s.chapu+=n;s.totalChapu+=n;s.daily.earned+=n;const cf=curForm();if(cf.key!==before){lastFormKey=cf.key;markReached();if(!wasRouted&&s.route){toast('🌿 脳が「'+ROUTES[s.route].name+'ルート」に分岐した！');}else{toast('🎉 脳が「'+cf.form.n+'」に進化！');}seStage();burst();}checkTitles();};
 roll();const elapsed=Math.floor((Date.now()-(s.lastTime||Date.now()))/1000);if(elapsed>60&&perSecBase()>0){let gain=Math.floor(perSecBase()*Math.min(elapsed,8*3600));const boostLeft=Math.floor(((s.boostUntil||0)-(s.lastTime||Date.now()))/1000);if(boostLeft>0)gain+=Math.floor(perSecBase()*Math.min(elapsed,boostLeft,8*3600));if(gain>0){s.chapu+=gain;s.totalChapu+=gain;s.offlineGain=gain;s.offlineReturns=(s.offlineReturns||0)+1;}}
 markReached();lastFormKey=curForm().key;save();
@@ -382,8 +449,7 @@ $('bcCloseBtn')?.addEventListener('click',closeModal);
 $('bcModal')?.addEventListener('click',e=>{if(e.target.id==='bcModal')closeModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('bcZukan')?.classList.remove('show');}});
 $('bcMuteBtn')?.addEventListener('click',()=>{s.muted=!s.muted;save();render();});
-$('bcZukanBtn')?.addEventListener('click',()=>{zSel=curForm().key;renderZukan();document.getElementById('bcZukan').scrollIntoView({behavior:'smooth'});});
-try{renderZukan();}catch(_){}
+$('bcZukanBtn')?.addEventListener('click',()=>{zSel=curForm().key;renderZukan();if(window.bcShowTab)window.bcShowTab('zukan');});
 $('bcZukanClose')?.addEventListener('click',()=>$('bcZukan').classList.remove('show'));
 $('bcZukan')?.addEventListener('click',e=>{if(e.target.id==='bcZukan')$('bcZukan').classList.remove('show');});
 $('bcZukanTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-bc-ztab]');if(b){zTab=b.dataset.bcZtab;renderZukan();}});
@@ -403,7 +469,7 @@ $('bcDrawBtn')?.addEventListener('click',()=>{const pool=videoPool();if(!pool.le
 setInterval(()=>{roll();if(perSec()>0){earn(perSec()/4);}render();},250);
 setInterval(save,5000);
 window.addEventListener('beforeunload',save);
-render();
+render();renderZukan();
 })();
 </script>
 </body>
