@@ -162,7 +162,8 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
     <div class="bc-offline" id="bcOffline"></div>
     <div class="bc-stats">
       <div class="bc-stat"><small>ちゃぷ</small><span id="bcChapu">0</span></div>
-      <div class="bc-stat"><small>毎秒</small><span id="bcPerSec">0</span></div>
+      <div class="bc-stat"><small>生産/秒（開いてる間）</small><span id="bcPerSec">0</span></div>
+      <div class="bc-stat"><small>放置/秒（閉じてる間）</small><span id="bcOffPerSec">0</span></div>
       <div class="bc-stat"><small>1タップ</small><span id="bcClickPower">1</span></div>
     </div>
     <div class="bc-brain-area" id="bcBrainArea">
@@ -186,8 +187,31 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 
     <div class="bc-sec">
       <h3>🏢 設備（ちゃぷで購入）</h3>
+      <div class="bc-muted">画面を開いている間の生産を担う、オフィスNの設備。買うほどオフィスNルートに育ちやすくなる。</div>
+      <div class="bc-muted" id="bcFacSummary"></div>
       <div id="bcFacilities"></div>
+    </div>
+
+    <div class="bc-sec">
+      <h3>🎬 琵琶ちゃぷグッズ（ちゃぷで購入）</h3>
+      <div class="bc-muted">集めるほど動画ボーナスが増える。買うほど琵琶ちゃぷルートに育ちやすくなる。</div>
+      <div class="bc-muted" id="bcGoodsSummary"></div>
+      <div id="bcGoods"></div>
+    </div>
+
+    <div class="bc-sec">
+      <h3>💪 ツッコミ道具（ちゃぷで購入）</h3>
+      <div class="bc-muted">集めるほど なな湖のツッコミ がキレキレになって、クリック力が増える。買うほど職人ルートに育ちやすくなる。</div>
+      <div class="bc-muted" id="bcToolsSummary"></div>
+      <div id="bcTools"></div>
       <div class="bc-row"><div class="bc-grow"><b>🗣️ なな湖のツッコミ</b><div class="bc-muted">1クリックの ちゃぷ が増える（ちゃぷで強化）</div></div><span class="bc-muted" id="bcClickLv"></span><button class="bc-buy" id="bcClickBuy" type="button"></button></div>
+    </div>
+
+    <div class="bc-sec">
+      <h3>🪲 瞑想・悟り（ちゃぷで購入）</h3>
+      <div class="bc-muted">画面を閉じている間の「放置生産」を担う。設備は放置生産に加算されない。買うほど むしむしルートに育ちやすくなる。</div>
+      <div class="bc-muted" id="bcMedSummary"></div>
+      <div id="bcMeds"></div>
     </div>
 
     <div class="bc-sec">
@@ -428,14 +452,17 @@ bug:[
 };
 const ALL_FORMS=[];['trunk','biwa','craft','corp','bug'].forEach(rk=>{FORMS[rk].forEach((f,i)=>{ALL_FORMS.push({key:rk+'-'+i,route:rk,idx:i,no:rk==='trunk'?i+1:3+i,form:f});});});
 const FACILITIES=[['sashiire','🍙 先輩の差し入れ',100,0.5],['kaigi','🗒️ 企画会議室',600,2],['henshu','🎬 編集ブース',3500,9],['haishin','📡 配信機材セット',20000,40],['office','🪑 オフィスNの机',120000,180],['soukai','🏛️ 株主総会ホール',700000,850]];
+const GOODS=[['ema','⛩️ 琵琶ちゃぷ絵馬',100],['badge','🎖️ 缶バッジセット',600],['akey','🔑 アクリルキーホルダー',3500],['asta','🧍 アクリルスタンド',20000],['gset','🎁 株主総会グッズセット',120000],['wani','🐊 スーパーなな湖ガチャ歯ワニ',700000]];
+const TOOLS=[['harisen','👋 紙ハリセン',100],['uchiwa','🪭 ツッコミ用うちわ',600],['bigharisen','💥 特大ハリセン',3500],['megane','👓 ボケ感知メガネ',20000],['drink','🥤 キレキレドリンク',120000],['golden','🌟 黄金のハリセン',700000]];
+const MEDS=[['mat','🧘 瞑想マット',100,0.5],['kou','🕯️ お香',600,2],['cushion','🪷 座禅クッション',3500,9],['mokugyo','🐟 木魚',20000,40],['kane','🔔 悟りの鐘',120000,180],['niwa','🪴 苔庭セット',700000,850]];
 const MD=[['d_click','脳を100回クリック','clicks',100,200],['d_earn','ちゃぷを500ためる','earned',500,200],['d_video','動画ボーナスを1回受ける','videoBonus',1,300]];
-const MW=[['w_click','脳を1,000回クリック','clicks',1000,800],['w_video','動画ボーナスを5回受ける','videoBonus',5,1000],['w_buy','設備を3つ買う','buys',3,800]];
+const MW=[['w_click','脳を1,000回クリック','clicks',1000,800],['w_video','動画ボーナスを5回受ける','videoBonus',5,1000],['w_buy','設備・アイテムを3つ買う','buys',3,800]];
 const TITLES=[['t_p0','はじめのちゃぷ','脳を育て始めた','prog',0,100],['t_p9','分岐の旅人','ルートに分岐した','prog',2,800],['t_p4','脳の飼い主','第5形態に成長','prog',4,300],['t_p7','ルートの歩き手','第8形態に成長','prog',7,500],['t_p8','ひらめき上手','第12形態に成長','prog',11,600],['t_p14','ルートの開拓者','第15形態に成長','prog',14,1200],['t_p19','深みの住人','第20形態に成長','prog',19,2000],['t_final_biwa','琵琶ちゃぷ脳の持ち主','琵琶ちゃぷルートを極めた','final','biwa',10000],['t_final_craft','破壊神の器','職人ルートを極めた','final','craft',10000],['t_final_corp','オフィスNの頂点','オフィスNルートを極めた','final','corp',10000],['t_final_bug','蟲神の眷属','むしむしルートを極めた','final','bug',10000],['t_dex35','脳類研究家','図鑑35形態に到達','dex',35,3000],['t_dex70','脳類博士','図鑑70形態に到達','dex',70,8000],['t_dex77','脳類大博士','図鑑83形態コンプリート','dex',83,12000],['t_click100','ちゃぷ入門','通算100回クリック','clicks',100,100],['t_click1000','クリック職人','通算1,000回クリック','clicks',1000,300],['t_click5000','指の化身','通算5,000回クリック','clicks',5000,600],['t_click20000','ちゃぷの申し子','通算20,000回クリック','clicks',20000,1200],['t_vid1','はじめての栄養','動画ボーナス1回','videos',1,150],['t_vid5','動画で脳育ち','動画ボーナス5回','videos',5,300],['t_vid15','琵琶ちゃぷ通','動画ボーナス15回','videos',15,600],['t_vid30','アーカイブの旅人','動画ボーナス30回','videos',30,1000],['t_vid60','生ける年表','動画ボーナス60回','videos',60,1500],['t_fac1','オフィス開き','設備を初めて買う','facilities',1,150],['t_fac10','設備投資家','設備を合計10個買う','facilities',10,500],['t_fac20','オフィスN支店長','設備を合計20個買う','facilities',20,800],['t_chapu1m','百万ちゃぷ','累計100万ちゃぷ','totalChapu',1000000,800],['t_chapu10m','脳の実業家','累計1,000万ちゃぷ','totalChapu',10000000,1500]];
 const AURAS=[['sakura','🌸 さくらオーラ',500,330],['sunset','🌇 ゆうやけオーラ',800,25],['mori','🌲 もりオーラ',800,130],['hoshi','🌌 ほしぞらオーラ',1500,250]];
 const jstDate=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});
 const weekKey=()=>{const d=new Date(jstDate()+'T00:00:00');const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toLocaleDateString('sv-SE');};
 const fmt=n=>{n=Math.floor(n);if(n>=1e8)return (n/1e8).toFixed(2).replace(/\.?0+$/,'')+'億';if(n>=1e4)return (n/1e4).toFixed(1).replace(/\.0$/,'')+'万';return n.toLocaleString('ja-JP');};
-const def=()=>({v:7,pbase:0,chapu:0,totalChapu:0,totalCoins:0,clicks:0,videosWatched:0,runClicks:0,runVideos:0,runOffline:0,facilities:{},clickLevel:0,watched:[],titles:[],muted:false,drawnId:'',daily:{date:jstDate(),clicks:0,earned:0,videoBonus:0,claims:[]},weekly:{week:weekKey(),clicks:0,videoBonus:0,buys:0,claims:[]},lastTime:Date.now(),offlineGain:0,boostUntil:0,aura:'',ownedAuras:[],route:null,routeBase:0,reachedForms:[],offlineReturns:0,branched:false,pPoints:0,pTotal:0,pCount:0,skills:{},runFinals:[],finalSeen:[],postFinal:0});
+const def=()=>({v:8,pbase:0,chapu:0,totalChapu:0,totalCoins:0,clicks:0,videosWatched:0,runClicks:0,runVideos:0,runOffline:0,facilities:{},goods:{},tools:{},meds:{},clickLevel:0,watched:[],titles:[],muted:false,drawnId:'',daily:{date:jstDate(),clicks:0,earned:0,videoBonus:0,claims:[]},weekly:{week:weekKey(),clicks:0,videoBonus:0,buys:0,claims:[]},lastTime:Date.now(),offlineGain:0,boostUntil:0,aura:'',ownedAuras:[],route:null,routeBase:0,reachedForms:[],offlineReturns:0,branched:false,pPoints:0,pTotal:0,pCount:0,skills:{},runFinals:[],finalSeen:[],postFinal:0});
 let s;try{s=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(_){s=def();}
 if(!s.daily||typeof s.daily!=='object')s.daily=def().daily;
 if(!s.weekly||typeof s.weekly!=='object')s.weekly=def().weekly;
@@ -473,12 +500,16 @@ if((s.v||5)<6){
   s.pbase=Math.round(s.totalChapu-P6);s.v=6;
 }
 if((s.v||6)<7){if(!Array.isArray(s.finalSeen))s.finalSeen=[];if(typeof s.postFinal!=='number')s.postFinal=0;s.v=7;}
+if((s.v||7)<8){if(!s.goods||typeof s.goods!=='object')s.goods={};if(!s.tools||typeof s.tools!=='object')s.tools={};if(!s.meds||typeof s.meds!=='object')s.meds={};s.v=8;}
+if(!s.goods||typeof s.goods!=='object')s.goods={};
+if(!s.tools||typeof s.tools!=='object')s.tools={};
+if(!s.meds||typeof s.meds!=='object')s.meds={};
 if(typeof s.pbase!=='number')s.pbase=0;
 if(typeof s.runClicks!=='number')s.runClicks=0;
 if(typeof s.runVideos!=='number')s.runVideos=0;
 if(typeof s.runOffline!=='number')s.runOffline=0;
 const save=()=>{s.lastTime=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s));}catch(_){}};
-const SKILLS=[['prod','生産の心得','毎秒生産 +25%/Lv',5,4,2],['fac','まとめ買いの術','設備コスト −8%/Lv',3,6,3],['auto','長持ちの加護','オフライン収益の上限 +4時間/Lv',3,8,4],['guard','大陸の加護','全生産 +10%/Lv（乗算）',3,6,3],['click','連打の極意','1タップで (1+Lv) 回分のクリックになる',5,4,2],['crit','会心の心得','クリック時 8%/Lv の確率で5倍',3,6,3],['combo','連打の呼吸','1クリックに毎秒生産の5%/Lvを上乗せ',3,8,4],['start','好スタート','転生直後の初期ちゃぷ +500×Lv²',3,3,2],['vid','栄養学の知識','動画ボーナス +30%/Lv',3,5,3],['off','放置の美学','オフライン収益 +30%/Lv',3,5,3],['boost','ブースト延長の術','ブースト持続時間 +50%/Lv',2,8,5],['luck','おすすめの星','今日のおすすめ倍率 +0.25/Lv',2,7,4]];
+const SKILLS=[['prod','生産の心得','毎秒生産 +25%/Lv',5,4,2],['fac','まとめ買いの術','買い物コスト −8%/Lv',3,6,3],['auto','長持ちの加護','オフライン収益の上限 +4時間/Lv',3,8,4],['guard','大陸の加護','全生産 +10%/Lv（乗算）',3,6,3],['click','連打の極意','1タップで (1+Lv) 回分のクリックになる',5,4,2],['crit','会心の心得','クリック時 8%/Lv の確率で5倍',3,6,3],['combo','連打の呼吸','1クリックに毎秒生産の5%/Lvを上乗せ',3,8,4],['start','好スタート','転生直後の初期ちゃぷ +500×Lv²',3,3,2],['vid','栄養学の知識','動画ボーナス +30%/Lv',3,5,3],['off','放置の美学','オフライン収益 +30%/Lv',3,5,3],['boost','ブースト延長の術','ブースト持続時間 +50%/Lv',2,8,5],['luck','おすすめの星','今日のおすすめ倍率 +0.25/Lv',2,7,4]];
 const SKILL_LINES=[['🌾 生産系',['prod','fac','auto','guard']],['👆 クリック系',['click','crit','combo','start']],['🎬 動画・放置系',['vid','off','boost','luck']]];
 const skillLv=id=>s.skills[id]||0;
 const skillCost=sk=>sk[4]+sk[5]*skillLv(sk[0]);
@@ -493,12 +524,16 @@ const FINAL_STORY={biwa:'湖のほとりで、二つの声がぴたりと重な�
 const seFinal=()=>{[523,659,784,1046,1318,1568].forEach((f,i)=>tone(f,i*.11,.3,'triangle',.15));};
 const showFinalFx=()=>{const fx=$('bcFinalFx');if(!fx)return;const ems=['✨','⭐','🌟','💫','🎉','✨','⭐','🌟','💖','✨','🎊','⭐'];fx.innerHTML='<div class="bc-fx-glow"></div>'+ems.map((em,i)=>'<span style="left:'+((i*83+5)%94)+'%;top:-6vh;font-size:'+(18+((i*29)%22))+'px;animation-duration:'+(2.1+((i*37)%13)/10)+'s;animation-delay:'+(((i*41)%10)/10)+'s">'+em+'</span>').join('');fx.classList.add('show');setTimeout(()=>{fx.classList.remove('show');fx.innerHTML='';},4600);};
 const closeFinalModal=()=>{const m=$('bcFinalModal');if(m){m.classList.remove('show');m.setAttribute('aria-hidden','true');}};
-const openFinalModal=()=>{const cf=curForm();if(!cf.final)return;const body=$('bcFinalModalBody');if(!body)return;const rb=10*Math.max(0,(s.runFinals||[]).length-1);const fb=finalBonusPts();const total=prestigeGain();body.innerHTML='<div class="bc-art" style="width:132px;height:132px">'+artHTML(cf.form,132)+'</div><h4 class="bc-fm-title">🎉 最終形態「'+cf.form.n+'」に到達！</h4><div class="bc-zm-chips"><span class="bc-zm-chip">第'+cf.no+'形態</span><span class="bc-zm-chip">'+ROUTES[cf.route].icon+' '+ROUTES[cf.route].name+'ルート</span><span class="bc-zm-chip cur">最終形態</span></div><p class="bc-fm-text">「'+cf.form.n+'」は、'+ROUTES[cf.route].name+'ルートの<b>最終形態</b>。このルートでたどり着ける、いちばん大きく、いちばん完成した姿だよ。ここから先、このルートでの進化はおしまい。でも、育てるのをやめる必要はないよ。そのまま育て続けることもできるし、頃合いを見て「転生」することもできる。</p><section class="bc-zm-sec"><h5>📖 物語</h5><p>'+FINAL_STORY[cf.route]+'</p></section><section class="bc-zm-sec"><h5>🌟 転生のご案内</h5><p>転生すると、脳は たね脳 に戻って育て直しになる。その代わり、<b>転生ポイント '+fmt(total)+' pt</b> がもらえて、スキルツリーで永続の強化が買えるよ。</p><p>'+prestigeBreakdownText()+'</p><p>残るもの：ガチャコイン・称号・脳図鑑の到達記録・オーラ等の解放状態・視聴済み記録・ミッションの状態・スキルと転生ポイント<br>リセットされるもの：ちゃぷ残高・累計ちゃぷ・設備・クリック強化レベル・ルートと分岐状態・ちゃぷブーストの残り時間・最終形態で育てた分の蓄積</p></section><div class="bc-fm-btns"><button class="bc-buy" id="bcFinalGo" type="button">🌟 転生する</button><button class="bc-buy" id="bcFinalStay" type="button">まだ育てる</button></div>';const m=$('bcFinalModal');m.classList.add('show');m.setAttribute('aria-hidden','false');const stay=$('bcFinalStay');if(stay)stay.addEventListener('click',closeFinalModal);const go=$('bcFinalGo');if(go)go.addEventListener('click',()=>{closeFinalModal();pConfirm=true;render();const el=$('bcPrestigeInfo');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});});};
+const openFinalModal=()=>{const cf=curForm();if(!cf.final)return;const body=$('bcFinalModalBody');if(!body)return;const rb=10*Math.max(0,(s.runFinals||[]).length-1);const fb=finalBonusPts();const total=prestigeGain();body.innerHTML='<div class="bc-art" style="width:132px;height:132px">'+artHTML(cf.form,132)+'</div><h4 class="bc-fm-title">🎉 最終形態「'+cf.form.n+'」に到達！</h4><div class="bc-zm-chips"><span class="bc-zm-chip">第'+cf.no+'形態</span><span class="bc-zm-chip">'+ROUTES[cf.route].icon+' '+ROUTES[cf.route].name+'ルート</span><span class="bc-zm-chip cur">最終形態</span></div><p class="bc-fm-text">「'+cf.form.n+'」は、'+ROUTES[cf.route].name+'ルートの<b>最終形態</b>。このルートでたどり着ける、いちばん大きく、いちばん完成した姿だよ。ここから先、このルートでの進化はおしまい。でも、育てるのをやめる必要はないよ。そのまま育て続けることもできるし、頃合いを見て「転生」することもできる。</p><section class="bc-zm-sec"><h5>📖 物語</h5><p>'+FINAL_STORY[cf.route]+'</p></section><section class="bc-zm-sec"><h5>🌟 転生のご案内</h5><p>転生すると、脳は たね脳 に戻って育て直しになる。その代わり、<b>転生ポイント '+fmt(total)+' pt</b> がもらえて、スキルツリーで永続の強化が買えるよ。</p><p>'+prestigeBreakdownText()+'</p><p>残るもの：ガチャコイン・称号・脳図鑑の到達記録・オーラ等の解放状態・視聴済み記録・ミッションの状態・スキルと転生ポイント<br>リセットされるもの：ちゃぷ残高・累計ちゃぷ・設備・グッズ・ツッコミ道具・瞑想アイテム・クリック強化レベル・ルートと分岐状態・ちゃぷブーストの残り時間・最終形態で育てた分の蓄積</p></section><div class="bc-fm-btns"><button class="bc-buy" id="bcFinalGo" type="button">🌟 転生する</button><button class="bc-buy" id="bcFinalStay" type="button">まだ育てる</button></div>';const m=$('bcFinalModal');m.classList.add('show');m.setAttribute('aria-hidden','false');const stay=$('bcFinalStay');if(stay)stay.addEventListener('click',closeFinalModal);const go=$('bcFinalGo');if(go)go.addEventListener('click',()=>{closeFinalModal();pConfirm=true;render();const el=$('bcPrestigeInfo');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});});};
 const celebrateFinal=()=>{showFinalFx();seFinal();burst();setTimeout(()=>{openFinalModal();},750);};
 const maybeCelebrateFinal=()=>{const cf=curForm();if(!cf.final)return;if(!Array.isArray(s.finalSeen))s.finalSeen=[];const key=cf.route+'@'+(s.pCount||0);if(s.finalSeen.includes(key))return;s.finalSeen.push(key);save();celebrateFinal();};
 const roll=()=>{if(s.daily.date!==jstDate())s.daily={date:jstDate(),clicks:0,earned:0,videoBonus:0,claims:[]};if(s.weekly.week!==weekKey())s.weekly={week:weekKey(),clicks:0,videoBonus:0,buys:0,claims:[]};};
 const facTotal=()=>Object.values(s.facilities).reduce((a,b)=>a+b,0);
-const branchScores=()=>({biwa:(s.runVideos||0)*100,craft:s.runClicks||0,corp:facTotal()*150,bug:(s.runOffline||0)*300});
+const lineTotal=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
+const goodsTotal=()=>lineTotal(s.goods);
+const toolsTotal=()=>lineTotal(s.tools);
+const medsTotal=()=>lineTotal(s.meds);
+const branchScores=()=>({biwa:(s.runVideos||0)*100+goodsTotal()*150,craft:(s.runClicks||0)+toolsTotal()*150,corp:facTotal()*150,bug:(s.runOffline||0)*300+medsTotal()*150});
 const predictRoute=()=>{const sc=branchScores();const arr=Object.entries(sc).sort((a,b)=>b[1]-a[1]);if(arr[0][1]<=0)return 'bug';if(arr[0][0]==='bug')return 'bug';if(arr[0][1]<arr[1][1]*1.3)return 'bug';return arr[0][0];};
 const progChapu=()=>s.totalChapu-(s.pbase||0);
 const stageOf=()=>{const P=progChapu();let st=0;while(st<MAX_STAGE&&P>=STAGE_T[st+1])st++;return st;};
@@ -508,9 +543,12 @@ const markReached=()=>{const cf=curForm();const set=new Set(s.reachedForms);for(
 const formSize=cf=>cf.route==='trunk'?TRUNK_SIZE[cf.idx]:Math.min(288,184+cf.idx*7);
 const artHTML=(form,size)=>{const ov=(window.BC_CUSTOM_ART&&window.BC_CUSTOM_ART[form.n])||null;if(ov)return '<span style="left:0;top:0;font-size:'+size+'px">🧠</span>';let h='';if(form.u){h=form.u.map(L=>'<span style="font-size:'+Math.round(size*L[1]/100)+'px;left:'+L[2]+'%;top:'+L[3]+'%;transform:rotate('+L[4]+'deg)">'+L[0]+'</span>').join('');return h;}const d=form.d||{};h+='<span style="font-size:'+Math.round(size*.94)+'px;left:3%;top:3%">🧠</span>';if(d.a){h+='<span style="font-size:'+Math.round(size*.18)+'px;left:0;top:0">'+d.a+'</span><span style="font-size:'+Math.round(size*.18)+'px;left:82%;top:0">'+d.a+'</span>';}if(d.l)h+='<span style="font-size:'+Math.round(size*.3)+'px;left:0;top:36%">'+d.l+'</span>';if(d.r)h+='<span style="font-size:'+Math.round(size*.3)+'px;left:70%;top:36%">'+d.r+'</span>';if(d.t)h+='<span style="font-size:'+Math.round(size*.34)+'px;left:33%;top:-5%">'+d.t+'</span>';if(d.f)h+='<span style="font-size:'+Math.round(size*.32)+'px;left:34%;top:66%">'+d.f+'</span>';return h;};
 const perSecBase=()=>FACILITIES.reduce((a,f)=>a+(s.facilities[f[0]]||0)*f[3],0);
+const medRateBase=()=>MEDS.reduce((a,m)=>a+(s.meds[m[0]]||0)*m[3],0);
+const offRate=()=>medRateBase()*(1+0.10*skillLv('guard'));
+const offRateDisp=()=>offRate()*(1+0.3*skillLv('off'));
 const perSec=()=>effRate()*(Date.now()<(s.boostUntil||0)?2:1);
-const clickPower=()=>(1+s.clickLevel)+effRate()*0.05*skillLv('combo');
-const facCost=f=>Math.ceil(f[2]*Math.pow(1.15,s.facilities[f[0]]||0)*(1-0.08*skillLv('fac')));
+const clickPower=()=>((1+s.clickLevel)+effRate()*0.05*skillLv('combo'))*(1+0.15*toolsTotal());
+const buyCost=(store,it)=>Math.ceil(it[2]*Math.pow(1.15,store[it[0]]||0)*(1-0.08*skillLv('fac')));
 const clickCost=()=>Math.floor(80*Math.pow(3.2,s.clickLevel));
 let AC=null;const tone=(fr,t0,dur,type='sine',vol=.16)=>{if(s.muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=fr;g.gain.setValueAtTime(vol,AC.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+dur);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+dur);}catch(_){}};
 const seClick=()=>tone(520+Math.random()*160,0,.09,'triangle',.12);
@@ -523,13 +561,13 @@ const awardCoins=(n,reason)=>{try{window.biwachapAwardCoins?.(n,reason);}catch(_
 const checkTitles=()=>{const cf=curForm();const vals={prog:cf.prog,clicks:s.clicks,videos:s.videosWatched,facilities:facTotal(),totalChapu:s.totalChapu,dex:s.reachedForms.length};TITLES.forEach(t=>{if(s.titles.includes(t[0]))return;let ok=false;if(t[3]==='final')ok=cf.final&&cf.route===t[4];else ok=vals[t[3]]>=t[4];if(ok){s.titles.push(t[0]);s.totalCoins=(s.totalCoins||0)+t[5];awardCoins(t[5],'脳クリッカー称号「'+t[1]+'」');toast('🏆 称号「'+t[1]+'」獲得！ ガチャコイン +'+t[5]);seClaim();}});};
 const videoPool=()=>{let a=[];try{a=window.biwachapGetAllVideos?.()||[];}catch(_){}if(!Array.isArray(a)||!a.length){const map=new Map();document.querySelectorAll('.video-card').forEach(c=>{const l=c.querySelector('.watch');if(!l||!l.dataset.videoId)return;map.set(l.dataset.videoId,{id:l.dataset.videoId,title:c.querySelector('.video-title')?.textContent||'動画',url:l.href,genre:c.querySelector('.genre-tag')?.textContent||'',platform:l.href.includes('nicovideo')?'niconico':'youtube'});});a=[...map.values()];}return a.filter(v=>v.platform==='youtube'||/youtube\.com|youtu\.be/.test(v.url||''));};
 const osusumeId=()=>window.BC_OSUSUME_ID||'';
-const bonusFor=v=>{let b=50+curForm().prog*25+perSec()*30;let tags='';if(!s.watched.includes(v.id)){b*=3;tags='未視聴3倍！';}if(v.id&&v.id===osusumeId()){b*=(1.5+0.25*skillLv('luck'));tags+=' おすすめ1.5倍！';}return{amount:Math.floor(b*(1+0.3*skillLv('vid'))),tags};};
+const bonusFor=v=>{let b=50+curForm().prog*25+perSec()*30;let tags='';if(!s.watched.includes(v.id)){b*=3;tags='未視聴3倍！';}if(v.id&&v.id===osusumeId()){b*=(1.5+0.25*skillLv('luck'));tags+=' おすすめ1.5倍！';}return{amount:Math.floor(b*(1+0.3*skillLv('vid'))*(1+0.1*goodsTotal())),tags};};
 const vcard=(v,btnLabel)=>{const unwatched=!s.watched.includes(v.id);const isO=v.id===osusumeId();return '<div class="bc-vcard"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><div class="bc-grow"><div class="bc-vtitle">'+(isO?'<span class="bc-badge osusume">今日のおすすめ</span>':'')+(unwatched?'<span class="bc-badge">未視聴</span>':'')+v.title.replace(/</g,'&lt;')+'</div><div class="bc-muted">'+(v.genre||'')+'</div><a class="bc-watch" href="'+v.url+'" target="_blank" rel="noopener" data-bc-watch="'+v.id+'">'+btnLabel+'</a></div></div>';};
 let lastFormKey=curForm().key;
 let bcOsusumeKey=null,bcDrawnKey=null,bcArtKey='',bcDecoKey='';
 const decoFor=cf=>{const fam=cf.route==='trunk'?'✨':ROUTES[cf.route].fam;const n=Math.min(2+Math.floor(cf.prog/3),8);const pos=[[8,6],[82,4],[4,44],[88,40],[12,78],[80,76],[46,0],[50,88]];let h='';for(let k=0;k<n;k++){const p=pos[k%pos.length];h+='<span style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(k*0.35)+'s">'+(k%3===2?'✨':fam)+'</span>';}if(cf.final)h+='<span class="bc-crown" style="left:calc(50% - 15px);top:-16px">👑</span>';if(cf.prog>=15)h+='<i class="bc-ring"></i>';if(cf.final)h+='<i class="bc-ring r2"></i>';return h;};
 const burst=()=>{const area=$('bcBrainArea');if(!area)return;['✨','⭐','🎉','💖','✨','⭐','🎉','💖','✨','⭐'].forEach(em=>{const sp=document.createElement('span');sp.className='bc-burst';sp.textContent=em;sp.style.left='50%';sp.style.top='42%';sp.style.setProperty('--dx',Math.round(Math.random()*220-110)+'px');sp.style.setProperty('--dy',Math.round(Math.random()*-160-20)+'px');area.appendChild(sp);setTimeout(()=>sp.remove(),1150);});};
-const render=()=>{roll();const cf=curForm();markReached();trackFinal();checkTitles();$('bcChapu').textContent=fmt(s.chapu);$('bcPerSec').textContent=(perSec()<10?(Math.round(perSec()*10)/10).toString():fmt(perSec()))+'/秒';$('bcClickPower').textContent=fmt(clickPower()*(1+skillLv('click')));
+const render=()=>{roll();const cf=curForm();markReached();trackFinal();checkTitles();$('bcChapu').textContent=fmt(s.chapu);$('bcPerSec').textContent=(perSec()<10?(Math.round(perSec()*10)/10).toString():fmt(perSec()))+'/秒';$('bcClickPower').textContent=fmt(clickPower()*(1+skillLv('click')));const opEl=$('bcOffPerSec');if(opEl)opEl.textContent=(offRateDisp()<10?(Math.round(offRateDisp()*10)/10).toString():fmt(offRateDisp()))+'/秒';
 const size=formSize(cf);const ak=cf.key+'|'+size;if(ak!==bcArtKey){bcArtKey=ak;const art=$('bcArt');art.style.width=size+'px';art.style.height=size+'px';art.innerHTML=artHTML(cf.form,size);art.style.animation=cf.prog>=10?'bcPulse 2.6s ease-in-out infinite':'none';}
 const hue=cf.route==='trunk'?340:ROUTES[cf.route].hue;const dk=cf.key;if(dk!==bcDecoKey){bcDecoKey=dk;const dc=$('bcDeco');dc.innerHTML=decoFor(cf);dc.style.setProperty('--bch',hue);}
 $('bcStageName').textContent='第'+cf.no+'形態：'+cf.form.n;
@@ -539,7 +577,15 @@ else{$('bcProgressBar').style.width='100%';$('bcNextText').textContent='🌟 最
 const fc=$('bcForecast');if(cf.stage<2){if(cf.stage>=1){const pr=predictRoute();fc.textContent=pr==='bug'?'なんだか脳がむずむずしてる…（分岐の予感）':'このまま育つと「'+ROUTES[pr].name+'ルート」に進みそう';}else fc.textContent='';}else{const nr=nextRoute();fc.textContent=nr!==cf.route?(nr==='bug'?'なんだか脳がむずむずしてる…（次の進化で むしむしルートに移りそう）':'このまま育つと、次の進化で「'+ROUTES[nr].name+'ルート」に移りそう'):'';}
 
 $('bcDexCount').textContent='図鑑 '+s.reachedForms.length+' / '+ALL_FORMS.length+' 形態に到達';
-$('bcFacilities').innerHTML=FACILITIES.map(f=>{const own=s.facilities[f[0]]||0,cost=facCost(f);return '<div class="bc-row"><div class="bc-grow"><b>'+f[1]+'</b> <span class="bc-muted">×'+own+'</span><div class="bc-muted">毎秒 +'+f[3]+' ちゃぷ</div></div><button class="bc-buy" data-bc-fac="'+f[0]+'" '+(s.chapu<cost?'disabled':'')+'>'+fmt(cost)+' ちゃぷ</button></div>';}).join('');
+const buyRow=(lk,store,it,per)=>{const own=store[it[0]]||0,cost=buyCost(store,it);return '<div class="bc-row"><div class="bc-grow"><b>'+it[1]+'</b> <span class="bc-muted">×'+own+'</span><div class="bc-muted">'+per+'</div></div><button class="bc-buy" data-bc-buy="'+lk+':'+it[0]+'" '+(s.chapu<cost?'disabled':'')+'>'+fmt(cost)+' ちゃぷ</button></div>';};
+$('bcFacilities').innerHTML=FACILITIES.map(f=>buyRow('fac',s.facilities,f,'毎秒 +'+f[3]+' ちゃぷ（開いている間）')).join('');
+const gEl=$('bcGoods');if(gEl)gEl.innerHTML=GOODS.map(g=>buyRow('goods',s.goods,g,'動画ボーナス +10%')).join('');
+const tEl=$('bcTools');if(tEl)tEl.innerHTML=TOOLS.map(t=>buyRow('tools',s.tools,t,'クリック力 +15%')).join('');
+const mdEl=$('bcMeds');if(mdEl)mdEl.innerHTML=MEDS.map(m=>buyRow('med',s.meds,m,'放置生産 +'+m[3]+' ちゃぷ/秒')).join('');
+const fsEl=$('bcFacSummary');if(fsEl)fsEl.textContent='設備の生産 合計 +'+(perSecBase()<10?(Math.round(perSecBase()*10)/10).toString():fmt(perSecBase()))+' ちゃぷ/秒（スキル・ブーストでさらに増加）';
+const gsEl=$('bcGoodsSummary');if(gsEl)gsEl.textContent='グッズ合計 '+goodsTotal()+' 個 → 動画ボーナス +'+(goodsTotal()*10)+'%';
+const tsEl=$('bcToolsSummary');if(tsEl)tsEl.textContent='道具合計 '+toolsTotal()+' 個 → クリック力 +'+(toolsTotal()*15)+'%';
+const msEl=$('bcMedSummary');if(msEl)msEl.textContent='瞑想レート合計 '+(medRateBase()<10?(Math.round(medRateBase()*10)/10).toString():fmt(medRateBase()))+' ちゃぷ/秒（大陸の加護・放置の美学でさらに増加）';
 $('bcClickLv').textContent='Lv.'+s.clickLevel;$('bcClickBuy').textContent='強化 '+fmt(clickCost())+' ちゃぷ';$('bcClickBuy').disabled=s.chapu<clickCost();
 const mrow=(m,prog,claimed,scope)=>{const done=prog>=m[3];return '<div class="bc-row"><div class="bc-grow"><b>'+m[1]+'</b><div class="bc-muted">'+fmt(Math.min(prog,m[3]))+' / '+fmt(m[3])+' ・ 報酬：ガチャコイン '+m[4]+'</div></div>'+(claimed?'<span class="bc-muted">受取済み</span>':'<button class="bc-claim" data-bc-claim="'+scope+':'+m[0]+'" '+(done?'':'disabled')+'>受け取る</button>')+'</div>';};
 $('bcMissionsD').innerHTML=MD.map(m=>mrow(m,s.daily[m[2]],s.daily.claims.includes(m[0]),'d')).join('');
@@ -549,7 +595,7 @@ renderPrestige(cf);const pool=videoPool();const oid=osusumeId();const ov=pool.fi
 const dv=pool.find(v=>v.id===s.drawnId);const dk2=dv?dv.id+'|'+(s.watched.includes(dv.id)?1:0)+'|'+(dv.id===oid?1:0):'';if(dk2!==bcDrawnKey){bcDrawnKey=dk2;$('bcDrawn').innerHTML=dv?vcard(dv,'▶ 観てボーナスGET'):'';}
 $('bcMuteBtn').textContent=s.muted?'🔇':'🔊';renderShop();
 const claimable=MD.filter(m=>s.daily[m[2]]>=m[3]&&!s.daily.claims.includes(m[0])).length+MW.filter(m=>s.weekly[m[2]]>=m[3]&&!s.weekly.claims.includes(m[0])).length;const btn=$('bcOpenBtn');if(btn){let d=btn.querySelector('.bc-dot');if(claimable){if(!d){d=document.createElement('span');d.className='bc-dot';btn.appendChild(d);}d.textContent=String(claimable);}else d?.remove();}
-if(s.offlineGain>0){const o=$('bcOffline');o.style.display='block';o.textContent='おかえりなさい！ いない間に脳が '+fmt(s.offlineGain)+' ちゃぷ 集めてたよ。';}
+if(s.offlineGain>0){const o=$('bcOffline');o.style.display='block';o.textContent='おかえりなさい！ いない間に脳が瞑想して '+fmt(s.offlineGain)+' ちゃぷ 集めてたよ。（放置生産は「瞑想・悟り」のアイテムが担当）';}else if(offlineMsg){const o=$('bcOffline');o.style.display='block';o.textContent=offlineMsg;}
 };
 let bcShopKey='';
 const applyAura=()=>{const a=AURAS.find(x=>x[0]===s.aura);const art=$('bcArt'),btn=$('bcBrain');if(!art||!btn)return;if(a){art.style.filter='hue-rotate('+a[3]+'deg)';btn.style.boxShadow='0 10px 34px hsla('+a[3]+',95%,62%,.6)';}else{art.style.filter='';btn.style.boxShadow='';}};
@@ -557,8 +603,8 @@ const renderShop=()=>{const bal=Number(localStorage.getItem('biwachapGachaCoins_
 let pConfirm=false;
 const renderPrestige=cf=>{const info=$('bcPrestigeInfo'),tree=$('bcSkillTree'),conf=$('bcPrestigeConfirm');if(!info||!tree||!conf)return;const gain=prestigeGain();info.innerHTML='<div class="bc-row"><div class="bc-grow"><b>転生ポイント：'+fmt(s.pPoints)+'</b><div class="bc-muted">転生回数：'+s.pCount+'回 ／ 累計獲得：'+fmt(s.pTotal)+' ポイント</div></div>'+(cf.final?'<button class="bc-buy" data-bc-prestige="open" type="button">🌟 転生する</button>':'<button class="bc-buy" type="button" disabled>最終形態で転生が解放</button>')+'</div>'+(cf.final?'<div class="bc-muted">いま転生すると <b>'+fmt(gain)+' ポイント</b> 獲得できるよ。</div>':'<div class="bc-muted">最終形態まで育てると転生できる（現在 '+fmt(gain)+' ポイント相当）。</div>')+((s.postFinal||0)>0?'<div class="bc-muted">'+prestigeBreakdownText()+'</div>':'');
 tree.innerHTML=SKILL_LINES.map(line=>'<div class="bc-pline"><h4>'+line[0]+'</h4>'+line[1].map(id=>{const sk=SKILLS.find(x=>x[0]===id);const lv=skillLv(id);const maxed=lv>=sk[3];const cost=maxed?null:skillCost(sk);return '<div class="bc-row"><div class="bc-grow"><b>'+sk[1]+'</b> <span class="bc-muted">Lv.'+lv+' / '+sk[3]+'</span><div class="bc-muted">'+sk[2]+'</div></div>'+(maxed?'<span class="bc-muted">MAX</span>':'<button class="bc-buy" data-bc-pbuy="'+id+'" type="button" '+(s.pPoints<cost?'disabled':'')+'>'+cost+' ptで強化</button>')+'</div>';}).join('')+'</div>').join('');
-if(pConfirm){const sb=500*skillLv('start')*skillLv('start');conf.innerHTML='<div class="bc-pconfirm"><b>🌟 転生の確認</b><div class="bc-muted" style="margin-top:6px">失うもの：ちゃぷ残高・累計ちゃぷ・設備・クリック強化レベル・ルートと分岐状態・ちゃぷブーストの残り時間・最終形態で育てた分の蓄積<br>残るもの：ガチャコイン・称号・脳図鑑の到達記録・オーラ等の解放状態・視聴済み記録・ミッションの状態・スキルと転生ポイント<br>※分岐の判定に使う記録（クリック・動画・放置）は、新しい周回で数え直します（称号用の通算記録は残ります）<br>獲得：転生ポイント <b>'+fmt(gain)+'</b>（'+prestigeBreakdownText()+'）'+(sb?' ／ 転生直後の初期ちゃぷ '+fmt(sb):'')+'</div><div style="display:flex;gap:8px;margin-top:8px"><button class="bc-buy" data-bc-prestige="exec" type="button">転生する</button><button class="bc-buy" data-bc-prestige="cancel" type="button">やめておく</button></div></div>';}else conf.innerHTML='';};
-const doPrestige=()=>{const cf=curForm();if(!cf.final)return;const gain=prestigeGain();s.pPoints+=gain;s.pTotal+=gain;s.pCount++;s.chapu=500*skillLv('start')*skillLv('start');s.totalChapu=0;s.pbase=0;s.facilities={};s.clickLevel=0;s.route=null;s.routeBase=0;s.branched=false;s.boostUntil=0;s.drawnId='';s.offlineGain=0;s.runClicks=0;s.runVideos=0;s.runOffline=0;s.runFinals=[];s.postFinal=0;pConfirm=false;lastFormKey=curForm().key;markReached();toast('🌟 転生した！ 転生ポイント +'+fmt(gain));seStage();burst();render();save();};
+if(pConfirm){const sb=500*skillLv('start')*skillLv('start');conf.innerHTML='<div class="bc-pconfirm"><b>🌟 転生の確認</b><div class="bc-muted" style="margin-top:6px">失うもの：ちゃぷ残高・累計ちゃぷ・設備・グッズ・ツッコミ道具・瞑想アイテム・クリック強化レベル・ルートと分岐状態・ちゃぷブーストの残り時間・最終形態で育てた分の蓄積<br>残るもの：ガチャコイン・称号・脳図鑑の到達記録・オーラ等の解放状態・視聴済み記録・ミッションの状態・スキルと転生ポイント<br>※分岐の判定に使う記録（クリック・動画・放置）は、新しい周回で数え直します（称号用の通算記録は残ります）<br>獲得：転生ポイント <b>'+fmt(gain)+'</b>（'+prestigeBreakdownText()+'）'+(sb?' ／ 転生直後の初期ちゃぷ '+fmt(sb):'')+'</div><div style="display:flex;gap:8px;margin-top:8px"><button class="bc-buy" data-bc-prestige="exec" type="button">転生する</button><button class="bc-buy" data-bc-prestige="cancel" type="button">やめておく</button></div></div>';}else conf.innerHTML='';};
+const doPrestige=()=>{const cf=curForm();if(!cf.final)return;const gain=prestigeGain();s.pPoints+=gain;s.pTotal+=gain;s.pCount++;s.chapu=500*skillLv('start')*skillLv('start');s.totalChapu=0;s.pbase=0;s.facilities={};s.goods={};s.tools={};s.meds={};s.clickLevel=0;s.route=null;s.routeBase=0;s.branched=false;s.boostUntil=0;s.drawnId='';s.offlineGain=0;s.runClicks=0;s.runVideos=0;s.runOffline=0;s.runFinals=[];s.postFinal=0;pConfirm=false;lastFormKey=curForm().key;markReached();toast('🌟 転生した！ 転生ポイント +'+fmt(gain));seStage();burst();render();save();};
 let zTab='all',zSel=curForm().key;
 const b64dec=t=>{try{return new TextDecoder('utf-8').decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));}catch(_){return decodeURIComponent(escape(atob(t)));}};
 const ftext=f=>{try{return JSON.parse(b64dec(f.t));}catch(_){return{};}};
@@ -569,7 +615,7 @@ const openZukanDetail=key=>{const e=ALL_FORMS.find(v=>v.key===key);if(!e)return;
 const closeZukanModal=()=>{$('bcZukanModal')?.classList.remove('show');};
 const renderZukan=()=>{const cf=curForm();$('bcZukanSummary').textContent='到達した形態：'+s.reachedForms.length+' / '+ALL_FORMS.length+'（現在の形態：第'+cf.no+'形態 '+cf.form.n+'）';const tabs=[['all','🌿 すべて'],['trunk','🌱 幹'],['biwa','🎬 琵琶ちゃぷ'],['craft','💪 職人'],['corp','🏢 オフィスN'],['bug','🪲 むしむし']];$('bcZukanTabs').innerHTML=tabs.map(t=>'<button class="bc-ztab'+(zTab===t[0]?' on':'')+'" data-bc-ztab="'+t[0]+'" type="button">'+t[1]+'</button>').join('');const list=ALL_FORMS.filter(e=>zTab==='all'||e.route===zTab);$('bcZukanGrid').innerHTML=list.map(e=>{const reached=s.reachedForms.includes(e.key);const cur=e.key===cf.key;return '<div class="bc-zcell'+(cur?' cur':'')+'" data-bc-zcell="'+e.key+'"><div class="bc-art" style="width:62px;height:62px">'+(reached?artHTML(e.form,62):silHTML(62))+'</div><div class="bc-zno">第'+e.no+'形態</div><div class="bc-zname">'+(reached?e.form.n:'？？？')+'</div>'+(cur?'<div class="bc-zmark">現在の形態</div>':reached?'<div class="bc-zmark">✓ 到達済み</div>':'<div class="bc-zmark" style="color:#8aa3ab">未到達</div>')+'</div>';}).join('');};
 const earn=n=>{const wasRouted=!!s.route;const before=lastFormKey;const prevStage=stageOf();s.chapu+=n;s.totalChapu+=n;s.daily.earned+=n;const st=stageOf();let switched=false;if(st>prevStage&&st>=2){const nr=nextRoute();if(nr!==s.route){s.route=nr;s.branched=true;switched=true;}}const cf=curForm();if(cf.key!==before){lastFormKey=cf.key;markReached();trackFinal();if(switched&&wasRouted){toast('🌿 育ち方が変わって「'+ROUTES[s.route].name+'ルート」の姿になった！');}else if(switched){toast('🌿 脳が「'+ROUTES[s.route].name+'ルート」に分岐した！');}else{toast('🎉 脳が「'+cf.form.n+'」に進化！');}seStage();burst();}checkTitles();if(cf.final){s.postFinal=(s.postFinal||0)+n;maybeCelebrateFinal();}};
-const stageBeforeLoad=stageOf();roll();const elapsed=Math.floor((Date.now()-(s.lastTime||Date.now()))/1000);if(elapsed>60&&perSecBase()>0){const capSec=(8+4*skillLv('auto'))*3600;const offMul=1+0.3*skillLv('off');let gain=Math.floor(effRate()*Math.min(elapsed,capSec)*offMul);const boostLeft=Math.floor(((s.boostUntil||0)-(s.lastTime||Date.now()))/1000);if(boostLeft>0)gain+=Math.floor(effRate()*Math.min(elapsed,boostLeft,capSec)*offMul);if(gain>0){s.chapu+=gain;s.totalChapu+=gain;s.offlineGain=gain;s.offlineReturns=(s.offlineReturns||0)+1;s.runOffline=(s.runOffline||0)+1;}if(gain>0&&curForm().final)s.postFinal=(s.postFinal||0)+gain;}
+const stageBeforeLoad=stageOf();roll();const elapsed=Math.floor((Date.now()-(s.lastTime||Date.now()))/1000);let offlineMsg='';if(elapsed>60){if(medRateBase()>0){const capSec=(8+4*skillLv('auto'))*3600;const offMul=1+0.3*skillLv('off');let gain=Math.floor(offRate()*Math.min(elapsed,capSec)*offMul);const boostLeft=Math.floor(((s.boostUntil||0)-(s.lastTime||Date.now()))/1000);if(boostLeft>0)gain+=Math.floor(offRate()*Math.min(elapsed,boostLeft,capSec)*offMul);if(gain>0){s.chapu+=gain;s.totalChapu+=gain;s.offlineGain=gain;s.offlineReturns=(s.offlineReturns||0)+1;s.runOffline=(s.runOffline||0)+1;if(curForm().final)s.postFinal=(s.postFinal||0)+gain;}}else{offlineMsg='おかえりなさい！ 放置中の生産は「瞑想・悟り」のアイテムが担当だよ（設備は画面を開いている間だけ生産する）。瞑想アイテムを買うと、閉じている間も ちゃぷ が貯まるよ。';}}
 if(stageOf()>stageBeforeLoad&&stageOf()>=2&&s.route){const nr=nextRoute();if(nr!==s.route)s.route=nr;}
 markReached();trackFinal();lastFormKey=curForm().key;save();
 maybeCelebrateFinal();
@@ -594,7 +640,7 @@ $('bcBrain')?.addEventListener('click',tapBrain);
 $('bcBrain')?.addEventListener('touchend',e=>{e.preventDefault();tapBrain();},{passive:false});
 $('bcModal')?.addEventListener('gesturestart',e=>e.preventDefault());
 $('bcClickBuy')?.addEventListener('click',()=>{const c=clickCost();if(s.chapu<c)return;s.chapu-=c;s.clickLevel++;seBuy();render();save();});
-$('bcFacilities')?.addEventListener('click',e=>{const b=e.target.closest('[data-bc-fac]');if(!b)return;const f=FACILITIES.find(x=>x[0]===b.dataset.bcFac);const c=facCost(f);if(s.chapu<c)return;s.chapu-=c;s.facilities[f[0]]=(s.facilities[f[0]]||0)+1;s.weekly.buys++;seBuy();checkTitles();render();save();});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bc-buy]');if(!b)return;const pr=b.dataset.bcBuy.split(':');const conf={fac:[FACILITIES,s.facilities],goods:[GOODS,s.goods],tools:[TOOLS,s.tools],med:[MEDS,s.meds]}[pr[0]];if(!conf)return;const it=conf[0].find(x=>x[0]===pr[1]);if(!it)return;const store=conf[1];const c=buyCost(store,it);if(s.chapu<c)return;s.chapu-=c;store[it[0]]=(store[it[0]]||0)+1;s.weekly.buys++;seBuy();checkTitles();render();save();});
 const claim=(scope,id)=>{const list=scope==='d'?MD:MW;const m=list.find(x=>x[0]===id);if(!m)return;const st=scope==='d'?s.daily:s.weekly;if(st.claims.includes(id)||st[m[2]]<m[3])return;st.claims.push(id);s.totalCoins=(s.totalCoins||0)+m[4];awardCoins(m[4],'脳クリッカー：ミッション達成');seClaim();toast('🪙 ガチャコイン +'+m[4]+' GET！');checkTitles();render();save();};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-bc-claim]');if(c){const [scope,id]=c.dataset.bcClaim.split(':');claim(scope,id);}const w=e.target.closest('[data-bc-watch]');if(w){const pool=videoPool();const v=pool.find(x=>x.id===w.dataset.bcWatch);if(v){const b=bonusFor(v);earn(b.amount);if(!s.watched.includes(v.id))s.watched.push(v.id);s.videosWatched++;s.runVideos=(s.runVideos||0)+1;s.daily.videoBonus++;s.weekly.videoBonus++;seBonus();toast('🎬 動画ボーナス +'+fmt(b.amount)+' ちゃぷ！ '+b.tags);render();save();}}});
 document.querySelectorAll('[data-bc-boost]').forEach(b=>b.addEventListener('click',()=>{const parts=b.dataset.bcBoost.split(':');const min=Number(parts[0]),price=Number(parts[1]);if(!(window.biwachapSpendCoins&&window.biwachapSpendCoins(price,'ちゃぷブースト'))){toast('ガチャコインが足りないよ');return;}const now=Date.now();s.boostUntil=Math.max(now,s.boostUntil||0)+Math.round(min*60*1000*(1+0.5*skillLv('boost')));seBuy();toast('⚡ ちゃぷブースト！ 生産2倍（+'+(min>=60?(min/60)+'時間':min+'分')+'）');render();save();}));
