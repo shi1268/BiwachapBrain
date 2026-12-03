@@ -291,7 +291,7 @@ async function bcLoadVideos(){
     }catch(_){}
   }
   window.BC_ALL_VIDEOS=all;
-  if(all.length){const key=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const sorted=[...all].sort((a,b)=>a.id.localeCompare(b.id));let hash=2166136261;const str=key+'|'+sorted.map(v=>v.id).join('|');for(let i=0;i<str.length;i++){hash^=str.charCodeAt(i);hash=Math.imul(hash,16777619);}window.BC_OSUSUME_ID=sorted[(hash>>>0)%sorted.length].id;}
+  if(all.length){const key=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const sorted=[...all].sort((a,b)=>a.id.localeCompare(b.id));const ids=sorted.map(v=>v.id).join('|');const fnv=str=>{let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;};const honkeIdx=fnv(key+'|'+ids)%sorted.length;let brainIdx=fnv(key+'|brain|'+ids)%sorted.length;if(sorted.length>1&&brainIdx===honkeIdx)brainIdx=(brainIdx+1)%sorted.length;window.BC_HONKE_OSUSUME_ID=sorted[honkeIdx].id;window.BC_OSUSUME_ID=sorted[brainIdx].id;}
 }
 bcLoadVideos();
 
