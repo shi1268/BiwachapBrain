@@ -80,11 +80,8 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-deco{position:absolute;inset:0;pointer-events:none;z-index:2}
 .bc-deco span{position:absolute;font-size:1.05rem;animation:bcTwinkle 1.8s ease-in-out infinite alternate}
 .bc-deco .bc-crown{font-size:1.8rem}
-.bc-ring{position:absolute;inset:5% 11%;border:2px dashed hsla(var(--bch,280),90%,68%,.75);border-radius:50%;animation:bcSpin 16s linear infinite}
-.bc-ring.r2{inset:1% 5%;animation-duration:26s;animation-direction:reverse;opacity:.55}
 .bc-burst{position:absolute;pointer-events:none;font-size:1.2rem;z-index:3;animation:bcBurst 1.05s ease-out forwards}
 @keyframes bcTwinkle{from{opacity:.35;transform:scale(.8) rotate(-8deg)}to{opacity:1;transform:scale(1.18) rotate(8deg)}}
-@keyframes bcSpin{to{transform:rotate(360deg)}}
 @keyframes bcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @keyframes bcBurst{from{opacity:1;transform:translate(-50%,-50%) scale(.7)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.35)}}
 #bcZukan{position:fixed;inset:0;background:rgba(10,30,35,.6);display:none;align-items:flex-start;justify-content:center;z-index:9992;overflow-y:auto;padding:18px 10px}
@@ -587,7 +584,7 @@ const bonusFor=v=>{let b=50+curForm().prog*25+perSec()*30;let tags='';if(!s.watc
 const vcard=(v,btnLabel)=>{const unwatched=!s.watched.includes(v.id);const isO=v.id===osusumeId();return '<div class="bc-vcard"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><div class="bc-grow"><div class="bc-vtitle">'+(isO?'<span class="bc-badge osusume">今日のおすすめ</span>':'')+(unwatched?'<span class="bc-badge">未視聴</span>':'')+v.title.replace(/</g,'&lt;')+'</div><div class="bc-muted">'+(v.genre||'')+'</div><a class="bc-watch" href="'+v.url+'" target="_blank" rel="noopener" data-bc-watch="'+v.id+'">'+btnLabel+'</a></div></div>';};
 let lastFormKey=curForm().key;
 let bcOsusumeKey=null,bcDrawnKey=null,bcArtKey='',bcDecoKey='';
-const decoFor=cf=>{const fam=cf.route==='trunk'?'✨':ROUTES[cf.route].fam;const n=Math.min(2+Math.floor(cf.prog/3),8);const pos=[[8,6],[82,4],[4,44],[88,40],[12,78],[80,76],[46,0],[50,88]];let h='';for(let k=0;k<n;k++){const p=pos[k%pos.length];h+='<span style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(k*0.35)+'s">'+(k%3===2?'✨':fam)+'</span>';}if(cf.final)h+='<span class="bc-crown" style="left:calc(50% - 15px);top:-16px">👑</span>';if(cf.route!=='corp'){if(cf.prog>=15)h+='<i class="bc-ring"></i>';if(cf.final)h+='<i class="bc-ring r2"></i>';}return h;};
+const decoFor=cf=>{const fam=cf.route==='trunk'?'✨':ROUTES[cf.route].fam;const n=Math.min(2+Math.floor(cf.prog/3),8);const pos=[[8,6],[82,4],[4,44],[88,40],[12,78],[80,76],[46,0],[50,88]];let h='';for(let k=0;k<n;k++){const p=pos[k%pos.length];h+='<span style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(k*0.35)+'s">'+(k%3===2?'✨':fam)+'</span>';}if(cf.final)h+='<span class="bc-crown" style="left:calc(50% - 15px);top:-16px">👑</span>';return h;};
 const burst=()=>{const area=$('bcBrainArea');if(!area)return;['✨','⭐','🎉','💖','✨','⭐','🎉','💖','✨','⭐'].forEach(em=>{const sp=document.createElement('span');sp.className='bc-burst';sp.textContent=em;sp.style.left='50%';sp.style.top='42%';sp.style.setProperty('--dx',Math.round(Math.random()*220-110)+'px');sp.style.setProperty('--dy',Math.round(Math.random()*-160-20)+'px');area.appendChild(sp);setTimeout(()=>sp.remove(),1150);});};
 const render=()=>{roll();renderHistory();const cf=curForm();markReached();trackFinal();checkTitles();$('bcChapu').textContent=fmt(s.chapu);$('bcPerSec').textContent=(perSec()<10?(Math.round(perSec()*10)/10).toString():fmt(perSec()))+'/秒';$('bcClickPower').textContent=fmt(clickPower()*(1+skillLv('click')));const opEl=$('bcOffPerSec');if(opEl)opEl.textContent=(offRateDisp()<10?(Math.round(offRateDisp()*10)/10).toString():fmt(offRateDisp()))+'/秒';
 const size=formSize(cf);const ak=cf.key+'|'+size;if(ak!==bcArtKey){bcArtKey=ak;const art=$('bcArt');art.style.width=size+'px';art.style.height=size+'px';art.innerHTML=artHTML(cf.form,size);art.style.animation=cf.prog>=10?'bcPulse 2.6s ease-in-out infinite':'none';}
