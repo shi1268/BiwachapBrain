@@ -180,7 +180,7 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 
     <div class="bc-sec">
       <h3>🎬 動画ボーナス</h3>
-      <div class="bc-muted">琵琶ちゃぷの動画を観ると、脳に栄養が届いて ちゃぷ がドッと増える。未視聴は3倍、今日のおすすめはさらに1.5倍。</div>
+      <div class="bc-muted">琵琶ちゃぷの動画を観ると、脳に栄養が届いて ちゃぷ がドッと増える。未視聴は3倍、今日のおすすめはさらに1.5倍（スキルで最大2倍）。</div>
       <div id="bcOsusume"></div>
       <div style="margin-top:9px"><button class="bc-buy" id="bcDrawBtn" type="button">🎲 動画を1本引く</button></div>
       <div id="bcDrawn"></div>
@@ -562,7 +562,7 @@ const awardCoins=(n,reason)=>{try{window.biwachapAwardCoins?.(n,reason);}catch(_
 const checkTitles=()=>{const cf=curForm();const vals={prog:cf.prog,clicks:s.clicks,videos:s.videosWatched,facilities:facTotal(),totalChapu:s.totalChapu,dex:s.reachedForms.length};TITLES.forEach(t=>{if(s.titles.includes(t[0]))return;let ok=false;if(t[3]==='final')ok=cf.final&&cf.route===t[4];else ok=vals[t[3]]>=t[4];if(ok){s.titles.push(t[0]);s.totalCoins=(s.totalCoins||0)+t[5];awardCoins(t[5],'脳クリッカー称号「'+t[1]+'」');toast('🏆 称号「'+t[1]+'」獲得！ ガチャコイン +'+t[5]);seClaim();}});};
 const videoPool=()=>{let a=[];try{a=window.biwachapGetAllVideos?.()||[];}catch(_){}if(!Array.isArray(a)||!a.length){const map=new Map();document.querySelectorAll('.video-card').forEach(c=>{const l=c.querySelector('.watch');if(!l||!l.dataset.videoId)return;map.set(l.dataset.videoId,{id:l.dataset.videoId,title:c.querySelector('.video-title')?.textContent||'動画',url:l.href,genre:c.querySelector('.genre-tag')?.textContent||'',platform:l.href.includes('nicovideo')?'niconico':'youtube'});});a=[...map.values()];}return a.filter(v=>v.platform==='youtube'||/youtube\.com|youtu\.be/.test(v.url||''));};
 const osusumeId=()=>window.BC_OSUSUME_ID||'';
-const bonusFor=v=>{let b=50+curForm().prog*25+perSec()*30;let tags='';if(!s.watched.includes(v.id)){b*=3;tags='未視聴3倍！';}if(v.id&&v.id===osusumeId()){b*=(1.5+0.25*skillLv('luck'));tags+=' おすすめ1.5倍！';}return{amount:Math.floor(b*(1+0.3*skillLv('vid'))*(1+0.1*goodsTotal())),tags};};
+const bonusFor=v=>{let b=50+curForm().prog*25+perSec()*30;let tags='';if(!s.watched.includes(v.id)){b*=3;tags='未視聴3倍！';}if(v.id&&v.id===osusumeId()){const m=1.5+0.25*skillLv('luck');b*=m;tags+=' おすすめ'+m.toFixed(2).replace(/0$/,'')+'倍！';}return{amount:Math.floor(b*(1+0.3*skillLv('vid'))*(1+0.1*goodsTotal())),tags};};
 const vcard=(v,btnLabel)=>{const unwatched=!s.watched.includes(v.id);const isO=v.id===osusumeId();return '<div class="bc-vcard"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><div class="bc-grow"><div class="bc-vtitle">'+(isO?'<span class="bc-badge osusume">今日のおすすめ</span>':'')+(unwatched?'<span class="bc-badge">未視聴</span>':'')+v.title.replace(/</g,'&lt;')+'</div><div class="bc-muted">'+(v.genre||'')+'</div><a class="bc-watch" href="'+v.url+'" target="_blank" rel="noopener" data-bc-watch="'+v.id+'">'+btnLabel+'</a></div></div>';};
 let lastFormKey=curForm().key;
 let bcOsusumeKey=null,bcDrawnKey=null,bcArtKey='',bcDecoKey='';
