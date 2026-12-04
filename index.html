@@ -13,7 +13,8 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-site-head p{margin:8px 0 0;font-size:.85rem;color:#bfe3ea;line-height:1.6}
 .bc-site-head a{color:#ffd166;font-weight:700}
 .bc-tabs{display:flex;gap:8px;max-width:560px;margin:16px auto 0;padding:0 14px}
-.bc-tab{flex:1;border:1px solid rgba(234,252,255,.35);background:rgba(234,252,255,.10);color:#eafcff;border-radius:12px;padding:11px 8px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;touch-action:manipulation}
+.bc-tab{flex:1;border:1px solid rgba(234,252,255,.35);background:rgba(234,252,255,.10);color:#eafcff;border-radius:12px;padding:11px 8px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;touch-action:manipulation;white-space:nowrap}
+@media (max-width:480px){.bc-tab{font-size:.9rem;padding:11px 4px}}
 .bc-tab.on{background:#eafcff;color:#17323a;border-color:#eafcff}
 .bc-wrap{max-width:592px;margin:0 auto;padding:10px 6px 30px}
 .bc-tabpanel{display:none}
@@ -98,6 +99,12 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-zname{font-size:.68rem;font-weight:700;line-height:1.25;margin-top:3px}
 .bc-zno{font-size:.6rem;color:#5a7680}
 .bc-zmark{font-size:.6rem;color:#2a9d5c;font-weight:800}
+.bc-zcell.got{background:linear-gradient(180deg,#ffffff,#e7f5ef);border-color:#a9cdc2;box-shadow:0 3px 0 #9fc6bd,0 7px 14px rgba(23,50,58,.16);transition:transform .15s ease-out,box-shadow .15s ease-out}
+.bc-zcell.got:active{transform:translateY(2px) scale(.96);box-shadow:0 1px 0 #9fc6bd,0 2px 5px rgba(23,50,58,.16)}
+.bc-zcell.got.cur{border-color:#e2548f}
+.bc-zcell:not(.got){background:#edf3f1}
+.bc-hist-note{color:#5a7680;font-size:.78rem;margin:2px 0 6px}
+.bc-buymax{background:#2a7d8c}
 .bc-zdetail{background:#fff;border-radius:12px;padding:12px;margin-top:12px}
 .bc-zdetail h4{margin:0 0 4px;font-size:1rem}
 .bc-zdetail p{margin:5px 0;font-size:.83rem;line-height:1.55}
@@ -205,7 +212,7 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
       <div class="bc-muted">集めるほど なな湖のツッコミ がキレキレになって、クリック力が増える。買うほど職人ルートに育ちやすくなる。</div>
       <div class="bc-muted" id="bcToolsSummary"></div>
       <div id="bcTools"></div>
-      <div class="bc-row"><div class="bc-grow"><b>🗣️ なな湖のツッコミ</b><div class="bc-muted">1クリックの ちゃぷ が増える（ちゃぷで強化）</div></div><span class="bc-muted" id="bcClickLv"></span><button class="bc-buy" id="bcClickBuy" type="button"></button></div>
+      <div class="bc-row"><div class="bc-grow"><b>🗣️ なな湖のツッコミ</b><div class="bc-muted">1クリックの ちゃぷ が増える（ちゃぷで強化）</div></div><span class="bc-muted" id="bcClickLv"></span><button class="bc-buy" id="bcClickBuy" type="button"></button> <button class="bc-buy bc-buymax" id="bcClickBuyMax" type="button"></button></div>
     </div>
 
     <div class="bc-sec">
@@ -275,22 +282,30 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 </div>
 <div class="bc-zsec">
 <h3>📜 物語 ― ちゃぷ大陸の脳史</h3>
-<p><span class="bc-zchap">第0章「最初の雨」</span><br>ちゃぷ大陸に最初の雨が降った日、空からたね脳が1粒落ちてきた。考える者がいなかったので、誰も疑問に思わなかった。疑問は、たね脳が芽を出してから始まった。</p>
-<p><span class="bc-zchap">第1章「『なんで？』の時代」</span><br>めばえ脳の「なんで？」が大陸中に広がり、あらゆるものに理由がつき始めた。この頃の脳たちは素朴で、ふつう脳の忘れ物の中に、後の大発明の種が3つ転がっていた。</p>
-<p><span class="bc-zchap">第2章「四つの道」</span><br>わくわく脳たちが育ち方で分かれ始めた。観る者は湖へ、叩く者は工房へ、溜める者は丘の上に事務所を建て、放っておかれた者は——葉の裏で、虫と目が合った。</p>
-<p><span class="bc-zchap">第3章「姿の分かれた日」</span><br>ある日、蜂のような姿をした脳が初めて記録された。初めは珍しい変わり者として騒がれたが、やがて各地で似た姿の脳が次々に見つかり、「姿は暮らしに合わせて変わる」という考えが広まっていった。</p>
-<p><span class="bc-zchap">第4章「湖の演奏会と帝国の夕方」</span><br>琵琶ちゃぷ脳の初演奏会が開かれた同じ夕方、オフィスN脳は「定時退社」の制度を作った。理由は今も極秘だが、湖の方から聞こえる音を聞けば、だいたい察しがつく。</p>
-<p><span class="bc-zchap">第5章「蟲神の第一声」</span><br>長く放置された区画の夢の中で、蟲神脳が初めて言葉を発した。「放っておかれた者たちにも、帰る場所を」。その日から、むしむしルートは「ナゾ枠」ではなく「もう一つの故郷」と呼ばれるようになった。</p>
+<p class="bc-hist-note" data-bc-hist-progress></p>
+<p data-bc-need="0"><span class="bc-zchap">第0章「最初の雨」</span><br>ちゃぷ大陸に最初の雨が降った日、空からたね脳が1粒落ちてきた。考える者がいなかったので、誰も疑問に思わなかった。疑問は、たね脳が芽を出してから始まった。</p>
+<p data-bc-need="3"><span class="bc-zchap">第1章「『なんで？』の時代」</span><br>めばえ脳の「なんで？」が大陸中に広がり、あらゆるものに理由がつき始めた。この頃の脳たちは素朴で、ふつう脳の忘れ物の中に、後の大発明の種が3つ転がっていた。</p>
+<p data-bc-need="8"><span class="bc-zchap">第2章「四つの道」</span><br>わくわく脳たちが育ち方で分かれ始めた。観る者は湖へ、叩く者は工房へ、溜める者は丘の上に事務所を建て、放っておかれた者は——葉の裏で、虫と目が合った。</p>
+<p data-bc-need="14"><span class="bc-zchap">第3章「はじまりの営み」</span><br>分かれた脳たちは、それぞれの場所で暮らしの形を作り始めた。湖畔では音を真似る遊びが歌になり、工房では叩く音が合図になり、丘の事務所では初めての帳簿が開かれ、葉の裏では小さな集落が雨をしのいだ。姿はまだ皆よく似ていたが、帰る場所の匂いが、少しずつ違ってきていた。</p>
+<p data-bc-need="22"><span class="bc-zchap">第4章「姿の分かれた日」</span><br>ある日、蜂のような姿をした脳が初めて記録された。初めは珍しい変わり者として騒がれたが、やがて各地で似た姿の脳が次々に見つかり、「姿は暮らしに合わせて変わる」という考えが広まっていった。</p>
+<p data-bc-need="32"><span class="bc-zchap">第5章「工房の大火と、湖の歌合戦」</span><br>工房の炉が暴走し、職人ルート一帯が三日三晩燃え続けたことがある。ところが焼け跡から生まれたのは灰ではなく、新しい技だった。同じ頃、湖では歌合戦が始まり、勝敗よりも「どれだけ長く声を重ねられるか」が競われた。熱と音が大陸の両輪になった転機として、今も語り継がれている。</p>
+<p data-bc-need="42"><span class="bc-zchap">第6章「帳簿の山と、森の静けさ」</span><br>丘の事務所は育ちに育って、帳簿の山が丘そのものより高くなった。数字に埋もれた脳たちは、それでも夕方になると窓の外を見た。一方、森と葉の裏の世界は静かに広がり、姿を見せずに世代を重ねる脳たちが増えていった。騒がしい時代の裏側で、静けさもまた歴史を進めていたのである。</p>
+<p data-bc-need="52"><span class="bc-zchap">第7章「湖の演奏会と帝国の夕方」</span><br>琵琶ちゃぷ脳の初演奏会が開かれた同じ夕方、オフィスN脳は「定時退社」の制度を作った。理由は今も極秘だが、湖の方から聞こえる音を聞けば、だいたい察しがつく。</p>
+<p data-bc-need="62"><span class="bc-zchap">第8章「四つの頂点」</span><br>やがて、四つの暮らしの先に、それぞれ「頂点」と呼ばれる姿が現れた。湖の歌を束ねる者、壊すことで開く者、組織そのものになった者、そして夢に住む者。大陸の脳たちは初めて知った。分かれた道は、どれも頂点まで続いているのだと。</p>
+<p data-bc-need="70"><span class="bc-zchap">第9章「蟲神の第一声」</span><br>長く放置された区画の夢の中で、蟲神脳が初めて言葉を発した。「放っておかれた者たちにも、帰る場所を」。その日から、むしむしルートは「ナゾ枠」ではなく「もう一つの故郷」と呼ばれるようになった。</p>
+<p data-bc-need="77"><span class="bc-zchap">第10章「見られている気配」</span><br>蟲神の第一声のあと、大陸に長い静けさが訪れた。争いも大きな事件もない、穏やかな時代。だが、この頃から奇妙な報告が増え始める。「誰かに見られている気がする」「指先でそっと触れられた気がする」——気のせいだと言われ続けたその感覚こそ、来たる時代の最初の兆しだった。</p>
+<p data-bc-need="83"><span class="bc-zchap">現代「観察の時代」</span><br>現代。ついに観察者が、大陸を見守る存在として脳たちの前に現れた。観察者は脳を指先でそっと育て、動画という栄養を与え、出会った姿を一冊の図鑑に記していく。脳たちはもう、気のせいではないと知っている。見られることは、育つことだったのだ。最初の雨から始まった脳史は、いま、観察者の手の中で静かに続いている。——この図鑑が、その何よりの証拠である。</p>
 </div>
 <div class="bc-zsec">
 <h3>💞 関係性 ― 脳と脳のあいだ</h3>
+<p class="bc-hist-note" data-bc-hist-progress></p>
 <p>脳類は単独では生きられない。食う・食われる・貸す・借りる・冬だけ仲良し——主な関係を抜粋する。個別の関係は各形態の詳細にも記した。</p>
-<p class="bc-zrel"><b>蜂脳 × 脳の実る鉢植え【共生】</b><br>蜂脳が花から花へ「受粉」を運ぶと、鉢植えに脳の実がなる。お礼に鉢植えはひらめき蜜の原料を出す。どちらが先に依存したのかは、両者とも覚えていない。</p>
-<p class="bc-zrel"><b>蜘蛛脳 × てんとう虫脳【捕食】</b><br>蜘蛛脳はてんとう虫脳の斑点（ちび脳）が好物。だが斑点は全部で7つ、食べるたびに数が減って本体が弱るため、蜘蛛脳は「週に1つまで」と自分に課している。優しいのか、長く楽しみたいのかは不明。</p>
-<p class="bc-zrel"><b>カタツムリ脳 × キノコ脳【賃貸】</b><br>雨の多い季節、カタツムリ脳はキノコ脳の傘の下に引っ越す。家賃は粘液（キノコ側は肥料として重宝）。退去時の清掃トラブルは今のところゼロ。</p>
-<p class="bc-zrel"><b>燃える脳 × タコ脳【季節限定の友情】</b><br>冬、タコ脳は燃える脳の近くで足を温める。春になると何も言わずに湖へ帰る。燃える脳は毎年「今年は挨拶くらい」と思い、毎年言えない。</p>
-<p class="bc-zrel"><b>タコ脳 × 琵琶ちゃぷ脳【共演】</b><br>湖の演奏会で、タコ脳は琵琶4丁を同時に弾く。8本の足のうち2本は拍手を担当する。本人曰く「弾くより拍手の方が難しい」。</p>
-<p class="bc-zrel"><b>蟲神脳 × すべての虫脳【神と欠片】</b><br>すべての虫脳は蟲神脳の欠片であり、蟲神脳は放置された脳の夢に住む。だからむしむしルートの脳たちは、離れていても夢の中で会議をしている。議題はだいたい「今日の湿気について」。</p>
+<p class="bc-zrel" data-bc-need="5"><b>蜂脳 × 脳の実る鉢植え【共生】</b><br>蜂脳が花から花へ「受粉」を運ぶと、鉢植えに脳の実がなる。お礼に鉢植えはひらめき蜜の原料を出す。どちらが先に依存したのかは、両者とも覚えていない。</p>
+<p class="bc-zrel" data-bc-need="18"><b>蜘蛛脳 × てんとう虫脳【捕食】</b><br>蜘蛛脳はてんとう虫脳の斑点（ちび脳）が好物。だが斑点は全部で7つ、食べるたびに数が減って本体が弱るため、蜘蛛脳は「週に1つまで」と自分に課している。優しいのか、長く楽しみたいのかは不明。</p>
+<p class="bc-zrel" data-bc-need="30"><b>カタツムリ脳 × キノコ脳【賃貸】</b><br>雨の多い季節、カタツムリ脳はキノコ脳の傘の下に引っ越す。家賃は粘液（キノコ側は肥料として重宝）。退去時の清掃トラブルは今のところゼロ。</p>
+<p class="bc-zrel" data-bc-need="45"><b>燃える脳 × タコ脳【季節限定の友情】</b><br>冬、タコ脳は燃える脳の近くで足を温める。春になると何も言わずに湖へ帰る。燃える脳は毎年「今年は挨拶くらい」と思い、毎年言えない。</p>
+<p class="bc-zrel" data-bc-need="58"><b>タコ脳 × 琵琶ちゃぷ脳【共演】</b><br>湖の演奏会で、タコ脳は琵琶4丁を同時に弾く。8本の足のうち2本は拍手を担当する。本人曰く「弾くより拍手の方が難しい」。</p>
+<p class="bc-zrel" data-bc-need="75"><b>蟲神脳 × すべての虫脳【神と欠片】</b><br>すべての虫脳は蟲神脳の欠片であり、蟲神脳は放置された脳の夢に住む。だからむしむしルートの脳たちは、離れていても夢の中で会議をしている。議題はだいたい「今日の湿気について」。</p>
 </div>
 </div>
 </div>
@@ -453,12 +468,12 @@ bug:[
 ]
 };
 const ALL_FORMS=[];['trunk','biwa','craft','corp','bug'].forEach(rk=>{FORMS[rk].forEach((f,i)=>{ALL_FORMS.push({key:rk+'-'+i,route:rk,idx:i,no:rk==='trunk'?i+1:3+i,form:f});});});
-const FACILITIES=[['sashiire','🍙 先輩の差し入れ',100,0.5],['kaigi','🗒️ 企画会議室',600,2],['henshu','🎬 編集ブース',3500,9],['haishin','📡 配信機材セット',20000,40],['office','🪑 オフィスNの机',120000,180],['soukai','🏛️ 株主総会ホール',700000,850]];
+const FACILITIES=[['sashiire','🍙 先輩の差し入れ',100,0.5],['kaigi','🗒️ 企画会議室',600,2],['henshu','🎬 編集ブース',3500,10],['haishin','📡 配信機材セット',20000,48],['office','🪑 オフィスNの机',120000,240],['soukai','🏛️ 株主総会ホール',700000,1300]];
 const GOODS=[['ema','⛩️ 琵琶ちゃぷ絵馬',100],['badge','🎖️ 缶バッジセット',600],['akey','🔑 アクリルキーホルダー',3500],['asta','🧍 アクリルスタンド',20000],['gset','🎁 株主総会グッズセット',120000],['wani','🐊 スーパーなな湖ガチャ歯ワニ',700000]];
 const TOOLS=[['harisen','👋 紙ハリセン',100],['uchiwa','🪭 ツッコミ用うちわ',600],['bigharisen','💥 特大ハリセン',3500],['megane','👓 ボケ感知メガネ',20000],['drink','🥤 キレキレドリンク',120000],['golden','🌟 黄金のハリセン',700000]];
-const MEDS=[['mat','🧘 瞑想マット',100,0.5],['kou','🕯️ お香',600,2],['cushion','🪷 座禅クッション',3500,9],['mokugyo','🐟 木魚',20000,40],['kane','🔔 悟りの鐘',120000,180],['niwa','🪴 苔庭セット',700000,850]];
-const MD=[['d_click','脳を100回クリック','clicks',100,200],['d_earn','ちゃぷを500ためる','earned',500,200],['d_video','動画ボーナスを1回受ける','videoBonus',1,300]];
-const MW=[['w_click','脳を1,000回クリック','clicks',1000,800],['w_video','動画ボーナスを5回受ける','videoBonus',5,1000],['w_buy','設備・アイテムを3つ買う','buys',3,800]];
+const MEDS=[['mat','🧘 瞑想マット',100,0.5],['kou','🕯️ お香',600,2],['cushion','🪷 座禅クッション',3500,10],['mokugyo','🐟 木魚',20000,48],['kane','🔔 悟りの鐘',120000,240],['niwa','🪴 苔庭セット',700000,1300]];
+const MD=[['d_click','脳を100回クリック','clicks',100,400],['d_earn','ちゃぷを500ためる','earned',500,400],['d_video','動画ボーナスを1回受ける','videoBonus',1,600]];
+const MW=[['w_click','脳を1,000回クリック','clicks',1000,1600],['w_video','動画ボーナスを5回受ける','videoBonus',5,2000],['w_buy','設備・アイテムを3つ買う','buys',3,1600]];
 const TITLES=[['t_p0','はじめのちゃぷ','脳を育て始めた','prog',0,100],['t_p9','分岐の旅人','ルートに分岐した','prog',2,800],['t_p4','脳の飼い主','第5形態に成長','prog',4,300],['t_p7','ルートの歩き手','第8形態に成長','prog',7,500],['t_p8','ひらめき上手','第12形態に成長','prog',11,600],['t_p14','ルートの開拓者','第15形態に成長','prog',14,1200],['t_p19','深みの住人','第20形態に成長','prog',19,2000],['t_final_biwa','琵琶ちゃぷ脳の持ち主','琵琶ちゃぷルートを極めた','final','biwa',10000],['t_final_craft','破壊神の器','職人ルートを極めた','final','craft',10000],['t_final_corp','オフィスNの頂点','オフィスNルートを極めた','final','corp',10000],['t_final_bug','蟲神の眷属','むしむしルートを極めた','final','bug',10000],['t_dex35','脳類研究家','図鑑35形態に到達','dex',35,3000],['t_dex70','脳類博士','図鑑70形態に到達','dex',70,8000],['t_dex77','脳類大博士','図鑑83形態コンプリート','dex',83,12000],['t_click100','ちゃぷ入門','通算100回クリック','clicks',100,100],['t_click1000','クリック職人','通算1,000回クリック','clicks',1000,300],['t_click5000','指の化身','通算5,000回クリック','clicks',5000,600],['t_click20000','ちゃぷの申し子','通算20,000回クリック','clicks',20000,1200],['t_vid1','はじめての栄養','動画ボーナス1回','videos',1,150],['t_vid5','動画で脳育ち','動画ボーナス5回','videos',5,300],['t_vid15','琵琶ちゃぷ通','動画ボーナス15回','videos',15,600],['t_vid30','アーカイブの旅人','動画ボーナス30回','videos',30,1000],['t_vid60','生ける年表','動画ボーナス60回','videos',60,1500],['t_fac1','オフィス開き','設備を初めて買う','facilities',1,150],['t_fac10','設備投資家','設備を合計10個買う','facilities',10,500],['t_fac20','オフィスN支店長','設備を合計20個買う','facilities',20,800],['t_chapu1m','百万ちゃぷ','累計100万ちゃぷ','totalChapu',1000000,800],['t_chapu10m','脳の実業家','累計1,000万ちゃぷ','totalChapu',10000000,1500]];
 const AURAS=[['sakura','🌸 さくらオーラ',500,330],['sunset','🌇 ゆうやけオーラ',800,25],['mori','🌲 もりオーラ',800,130],['hoshi','🌌 ほしぞらオーラ',1500,250]];
 const jstDate=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});
@@ -552,12 +567,17 @@ const perSec=()=>effRate()*(Date.now()<(s.boostUntil||0)?2:1);
 const clickPower=()=>((1+s.clickLevel)+effRate()*0.05*skillLv('combo'))*(1+0.15*toolsTotal());
 const buyCost=(store,it)=>Math.ceil(it[2]*Math.pow(1.15,store[it[0]]||0)*(1-0.08*skillLv('fac')));
 const clickCost=()=>Math.floor(80*Math.pow(3.2,s.clickLevel));
+const maxBuy=(store,it)=>{let n=0,total=0;const sim=Object.assign({},store);while(n<100000){const c=buyCost(sim,it);if(total+c>s.chapu)break;total+=c;sim[it[0]]=(sim[it[0]]||0)+1;n++;}return{n,total};};
+const maxClick=()=>{let lv=s.clickLevel,total=0,n=0;while(n<10000){const c=Math.floor(80*Math.pow(3.2,lv));if(total+c>s.chapu)break;total+=c;lv++;n++;}return{n,total};};
 let AC=null;const tone=(fr,t0,dur,type='sine',vol=.16)=>{if(s.muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=fr;g.gain.setValueAtTime(vol,AC.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+dur);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+dur);}catch(_){}};
 const seClick=()=>tone(520+Math.random()*160,0,.09,'triangle',.12);
 const seBuy=()=>{tone(660,0,.1,'square',.08);tone(880,.08,.14,'square',.08);};
 const seClaim=()=>{[523,659,784].forEach((f,i)=>tone(f,i*.09,.16,'triangle',.13));};
 const seStage=()=>{[523,659,784,1046,1318].forEach((f,i)=>tone(f,i*.1,.22,'triangle',.14));};
 const seBonus=()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,i*.07,.18,'sine',.13));};
+const seUi=()=>tone(700,0,.06,'triangle',.06);
+const seUiDown=()=>tone(494,0,.07,'triangle',.06);
+const seTab=()=>{tone(659,0,.06,'sine',.07);tone(880,.05,.09,'sine',.06);};
 let toastTimer=null;const toast=msg=>{const t=$('bcToast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);};
 const awardCoins=(n,reason)=>{try{window.biwachapAwardCoins?.(n,reason);}catch(_){}};
 const checkTitles=()=>{const cf=curForm();const vals={prog:cf.prog,clicks:s.clicks,videos:s.videosWatched,facilities:facTotal(),totalChapu:s.totalChapu,dex:s.reachedForms.length};TITLES.forEach(t=>{if(s.titles.includes(t[0]))return;let ok=false;if(t[3]==='final')ok=cf.final&&cf.route===t[4];else ok=vals[t[3]]>=t[4];if(ok){s.titles.push(t[0]);s.totalCoins=(s.totalCoins||0)+t[5];awardCoins(t[5],'脳クリッカー称号「'+t[1]+'」');toast('🏆 称号「'+t[1]+'」獲得！ ガチャコイン +'+t[5]);seClaim();}});};
@@ -567,9 +587,9 @@ const bonusFor=v=>{let b=50+curForm().prog*25+perSec()*30;let tags='';if(!s.watc
 const vcard=(v,btnLabel)=>{const unwatched=!s.watched.includes(v.id);const isO=v.id===osusumeId();return '<div class="bc-vcard"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><div class="bc-grow"><div class="bc-vtitle">'+(isO?'<span class="bc-badge osusume">今日のおすすめ</span>':'')+(unwatched?'<span class="bc-badge">未視聴</span>':'')+v.title.replace(/</g,'&lt;')+'</div><div class="bc-muted">'+(v.genre||'')+'</div><a class="bc-watch" href="'+v.url+'" target="_blank" rel="noopener" data-bc-watch="'+v.id+'">'+btnLabel+'</a></div></div>';};
 let lastFormKey=curForm().key;
 let bcOsusumeKey=null,bcDrawnKey=null,bcArtKey='',bcDecoKey='';
-const decoFor=cf=>{const fam=cf.route==='trunk'?'✨':ROUTES[cf.route].fam;const n=Math.min(2+Math.floor(cf.prog/3),8);const pos=[[8,6],[82,4],[4,44],[88,40],[12,78],[80,76],[46,0],[50,88]];let h='';for(let k=0;k<n;k++){const p=pos[k%pos.length];h+='<span style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(k*0.35)+'s">'+(k%3===2?'✨':fam)+'</span>';}if(cf.final)h+='<span class="bc-crown" style="left:calc(50% - 15px);top:-16px">👑</span>';if(cf.prog>=15)h+='<i class="bc-ring"></i>';if(cf.final)h+='<i class="bc-ring r2"></i>';return h;};
+const decoFor=cf=>{const fam=cf.route==='trunk'?'✨':ROUTES[cf.route].fam;const n=Math.min(2+Math.floor(cf.prog/3),8);const pos=[[8,6],[82,4],[4,44],[88,40],[12,78],[80,76],[46,0],[50,88]];let h='';for(let k=0;k<n;k++){const p=pos[k%pos.length];h+='<span style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(k*0.35)+'s">'+(k%3===2?'✨':fam)+'</span>';}if(cf.final)h+='<span class="bc-crown" style="left:calc(50% - 15px);top:-16px">👑</span>';if(cf.route!=='corp'){if(cf.prog>=15)h+='<i class="bc-ring"></i>';if(cf.final)h+='<i class="bc-ring r2"></i>';}return h;};
 const burst=()=>{const area=$('bcBrainArea');if(!area)return;['✨','⭐','🎉','💖','✨','⭐','🎉','💖','✨','⭐'].forEach(em=>{const sp=document.createElement('span');sp.className='bc-burst';sp.textContent=em;sp.style.left='50%';sp.style.top='42%';sp.style.setProperty('--dx',Math.round(Math.random()*220-110)+'px');sp.style.setProperty('--dy',Math.round(Math.random()*-160-20)+'px');area.appendChild(sp);setTimeout(()=>sp.remove(),1150);});};
-const render=()=>{roll();const cf=curForm();markReached();trackFinal();checkTitles();$('bcChapu').textContent=fmt(s.chapu);$('bcPerSec').textContent=(perSec()<10?(Math.round(perSec()*10)/10).toString():fmt(perSec()))+'/秒';$('bcClickPower').textContent=fmt(clickPower()*(1+skillLv('click')));const opEl=$('bcOffPerSec');if(opEl)opEl.textContent=(offRateDisp()<10?(Math.round(offRateDisp()*10)/10).toString():fmt(offRateDisp()))+'/秒';
+const render=()=>{roll();renderHistory();const cf=curForm();markReached();trackFinal();checkTitles();$('bcChapu').textContent=fmt(s.chapu);$('bcPerSec').textContent=(perSec()<10?(Math.round(perSec()*10)/10).toString():fmt(perSec()))+'/秒';$('bcClickPower').textContent=fmt(clickPower()*(1+skillLv('click')));const opEl=$('bcOffPerSec');if(opEl)opEl.textContent=(offRateDisp()<10?(Math.round(offRateDisp()*10)/10).toString():fmt(offRateDisp()))+'/秒';
 const size=formSize(cf);const ak=cf.key+'|'+size;if(ak!==bcArtKey){bcArtKey=ak;const art=$('bcArt');art.style.width=size+'px';art.style.height=size+'px';art.innerHTML=artHTML(cf.form,size);art.style.animation=cf.prog>=10?'bcPulse 2.6s ease-in-out infinite':'none';}
 const hue=cf.route==='trunk'?340:ROUTES[cf.route].hue;const dk=cf.key;if(dk!==bcDecoKey){bcDecoKey=dk;const dc=$('bcDeco');dc.innerHTML=decoFor(cf);dc.style.setProperty('--bch',hue);}
 $('bcStageName').textContent='第'+cf.no+'形態：'+cf.form.n;
@@ -579,7 +599,7 @@ else{$('bcProgressBar').style.width='100%';$('bcNextText').textContent='🌟 最
 const fc=$('bcForecast');if(cf.stage<2){if(cf.stage>=1){const pr=predictRoute();fc.textContent=pr==='bug'?'なんだか脳がむずむずしてる…（分岐の予感）':'このまま育つと「'+ROUTES[pr].name+'ルート」に進みそう';}else fc.textContent='';}else{const nr=nextRoute();fc.textContent=nr!==cf.route?(nr==='bug'?'なんだか脳がむずむずしてる…（次の進化で むしむしルートに移りそう）':'このまま育つと、次の進化で「'+ROUTES[nr].name+'ルート」に移りそう'):'';}
 
 $('bcDexCount').textContent='図鑑 '+s.reachedForms.length+' / '+ALL_FORMS.length+' 形態に到達';
-const buyRow=(lk,store,it,per)=>{const own=store[it[0]]||0,cost=buyCost(store,it);return '<div class="bc-row"><div class="bc-grow"><b>'+it[1]+'</b> <span class="bc-muted">×'+own+'</span><div class="bc-muted">'+per+'</div></div><button class="bc-buy" data-bc-buy="'+lk+':'+it[0]+'" '+(s.chapu<cost?'disabled':'')+'>'+fmt(cost)+' ちゃぷ</button></div>';};
+const buyRow=(lk,store,it,per)=>{const own=store[it[0]]||0,cost=buyCost(store,it);return '<div class="bc-row"><div class="bc-grow"><b>'+it[1]+'</b> <span class="bc-muted">×'+own+'</span><div class="bc-muted">'+per+'</div></div><button class="bc-buy" data-bc-buy="'+lk+':'+it[0]+'" '+(s.chapu<cost?'disabled':'')+'>'+fmt(cost)+' ちゃぷ</button><button class="bc-buy bc-buymax" data-bc-buymax="'+lk+':'+it[0]+'" '+(s.chapu<cost?'disabled':'')+'>最大</button></div>';};
 $('bcFacilities').innerHTML=FACILITIES.map(f=>buyRow('fac',s.facilities,f,'毎秒 +'+f[3]+' ちゃぷ（開いている間）')).join('');
 const gEl=$('bcGoods');if(gEl)gEl.innerHTML=GOODS.map(g=>buyRow('goods',s.goods,g,'動画ボーナス +10%')).join('');
 const tEl=$('bcTools');if(tEl)tEl.innerHTML=TOOLS.map(t=>buyRow('tools',s.tools,t,'クリック力 +15%')).join('');
@@ -588,7 +608,7 @@ const fsEl=$('bcFacSummary');if(fsEl)fsEl.textContent='設備の生産 合計 +'
 const gsEl=$('bcGoodsSummary');if(gsEl)gsEl.textContent='グッズ合計 '+goodsTotal()+' 個 → 動画ボーナス +'+(goodsTotal()*10)+'%';
 const tsEl=$('bcToolsSummary');if(tsEl)tsEl.textContent='道具合計 '+toolsTotal()+' 個 → クリック力 +'+(toolsTotal()*15)+'%';
 const msEl=$('bcMedSummary');if(msEl)msEl.textContent='瞑想レート合計 '+(medRateBase()<10?(Math.round(medRateBase()*10)/10).toString():fmt(medRateBase()))+' ちゃぷ/秒（大陸の加護・放置の美学でさらに増加）';
-$('bcClickLv').textContent='Lv.'+s.clickLevel;$('bcClickBuy').textContent='強化 '+fmt(clickCost())+' ちゃぷ';$('bcClickBuy').disabled=s.chapu<clickCost();
+$('bcClickLv').textContent='Lv.'+s.clickLevel;$('bcClickBuy').textContent='強化 '+fmt(clickCost())+' ちゃぷ';$('bcClickBuy').disabled=s.chapu<clickCost();const cbm=$('bcClickBuyMax');if(cbm){const mc=maxClick();cbm.textContent=mc.n?('最大 +Lv.'+mc.n):'最大';cbm.disabled=mc.n===0;}
 const mrow=(m,prog,claimed,scope)=>{const done=prog>=m[3];return '<div class="bc-row"><div class="bc-grow"><b>'+m[1]+'</b><div class="bc-muted">'+fmt(Math.min(prog,m[3]))+' / '+fmt(m[3])+' ・ 報酬：ガチャコイン '+m[4]+'</div></div>'+(claimed?'<span class="bc-muted">受取済み</span>':'<button class="bc-claim" data-bc-claim="'+scope+':'+m[0]+'" '+(done?'':'disabled')+'>受け取る</button>')+'</div>';};
 $('bcMissionsD').innerHTML=MD.map(m=>mrow(m,s.daily[m[2]],s.daily.claims.includes(m[0]),'d')).join('');
 $('bcMissionsW').innerHTML=MW.map(m=>mrow(m,s.weekly[m[2]],s.weekly.claims.includes(m[0]),'w')).join('');
@@ -615,7 +635,9 @@ const silHTML=size=>'<span style="font-size:'+Math.round(size*.94)+'px;left:3%;t
 const zukanCond=e=>{if(e.route==='trunk')return '共通の幹の形態。累計ちゃぷ '+fmt(TRUNK_T[e.idx])+' に到達すると、この姿に進化する。';return ROUTES[e.route].icon+' '+ROUTES[e.route].name+'ルートの形態。累計ちゃぷ '+fmt(STAGE_T[e.idx+2])+' に到達して第'+e.no+'形態に進化するとき、その時点の育ち方がこのルートに合っていると、この姿になる。脳は成長のたびに、その時の育ち方に合ったルートの姿へ移り変わる。';};
 const openZukanDetail=key=>{const e=ALL_FORMS.find(v=>v.key===key);if(!e)return;const f=e.form;const reached=s.reachedForms.includes(e.key);const cur=e.key===curForm().key;const routeLabel=e.route==='trunk'?'🌱 共通の幹':ROUTES[e.route].icon+' '+ROUTES[e.route].name+'ルート';const chips='<div class="bc-zm-chips"><span class="bc-zm-chip">第'+e.no+'形態</span><span class="bc-zm-chip">'+routeLabel+'</span>'+(cur?'<span class="bc-zm-chip cur">現在の形態</span>':reached?'<span class="bc-zm-chip ok">✓ 到達済み</span>':'<span class="bc-zm-chip">未到達</span>')+'</div>';let h='';if(reached){const t=ftext(f);h='<div class="bc-art" style="width:132px;height:132px">'+artHTML(f,132)+'</div><h4 class="bc-zm-name">'+f.n+'</h4>'+chips;const infos=[['大きさ',t.s],['生息地',t.h],['食べ物',t.fd]].filter(v=>v[1]);if(infos.length)h+='<dl class="bc-zm-info">'+infos.map(v=>'<div><dt>'+v[0]+'</dt><dd>'+escT(v[1])+'</dd></div>').join('')+'</dl>';const sec=(lab,val)=>{if(val)h+='<section class="bc-zm-sec"><h5>'+lab+'</h5><p>'+escT(val)+'</p></section>';};sec('紹介',t.a);sec('特徴（見分け方）',t.b);sec('生態',t.c);if(t.d){const rels=Array.isArray(t.d)?t.d:[t.d];h+='<section class="bc-zm-sec"><h5>関係性</h5>'+rels.map(r=>'<p>'+escT(r)+'</p>').join('')+'</section>';}sec('来歴',t.e);}else{h='<div class="bc-art" style="width:132px;height:132px">'+silHTML(132)+'</div><h4 class="bc-zm-name">？？？</h4>'+chips+'<p class="bc-zm-locked">この形態とは、まだ出会えていない。姿も生態も、図鑑にはまだ何も記録されていない。</p><section class="bc-zm-sec"><h5>出会う条件</h5><p>'+zukanCond(e)+'</p></section>';}$('bcZukanModalBody').innerHTML=h;$('bcZukanModal').classList.add('show');};
 const closeZukanModal=()=>{$('bcZukanModal')?.classList.remove('show');};
-const renderZukan=()=>{const cf=curForm();$('bcZukanSummary').textContent='到達した形態：'+s.reachedForms.length+' / '+ALL_FORMS.length+'（現在の形態：第'+cf.no+'形態 '+cf.form.n+'）';const tabs=[['all','🌿 すべて'],['trunk','🌱 幹'],['biwa','🎬 琵琶ちゃぷ'],['craft','💪 職人'],['corp','🏢 オフィスN'],['bug','🪲 むしむし']];$('bcZukanTabs').innerHTML=tabs.map(t=>'<button class="bc-ztab'+(zTab===t[0]?' on':'')+'" data-bc-ztab="'+t[0]+'" type="button">'+t[1]+'</button>').join('');const list=ALL_FORMS.filter(e=>zTab==='all'||e.route===zTab);$('bcZukanGrid').innerHTML=list.map(e=>{const reached=s.reachedForms.includes(e.key);const cur=e.key===cf.key;return '<div class="bc-zcell'+(cur?' cur':'')+'" data-bc-zcell="'+e.key+'"><div class="bc-art" style="width:62px;height:62px">'+(reached?artHTML(e.form,62):silHTML(62))+'</div><div class="bc-zno">第'+e.no+'形態</div><div class="bc-zname">'+(reached?e.form.n:'？？？')+'</div>'+(cur?'<div class="bc-zmark">現在の形態</div>':reached?'<div class="bc-zmark">✓ 到達済み</div>':'<div class="bc-zmark" style="color:#8aa3ab">未到達</div>')+'</div>';}).join('');};
+const histOrig=new Map();let histLastN=-1;
+const renderHistory=()=>{const n=s.reachedForms.length;if(n===histLastN)return;histLastN=n;document.querySelectorAll('[data-bc-hist-progress]').forEach(el=>{el.textContent='図鑑の到達数に応じて、少しずつ開かれていく記録。現在 '+n+' / '+ALL_FORMS.length+' 形態に到達。';});document.querySelectorAll('[data-bc-need]').forEach(el=>{if(!histOrig.has(el))histOrig.set(el,el.innerHTML);const need=Number(el.dataset.bcNeed);if(n>=need){if(el.dataset.locked){el.innerHTML=histOrig.get(el);delete el.dataset.locked;}}else{el.dataset.locked='1';el.innerHTML=el.classList.contains('bc-zrel')?'<b>？？？ × ？？？【？？】</b><br>🔒 まだ開かれていない記録。図鑑を '+need+' 形態まで埋めると、この関係が開かれる。':'<span class="bc-zchap">第？章「？？？」</span><br>🔒 まだ開かれていない記録。図鑑を '+need+' 形態まで埋めると、この章が開かれる。';}});};
+const renderZukan=()=>{const cf=curForm();$('bcZukanSummary').textContent='到達した形態：'+s.reachedForms.length+' / '+ALL_FORMS.length+'（現在の形態：第'+cf.no+'形態 '+cf.form.n+'）';const tabs=[['all','🌿 すべて'],['trunk','🌱 幹'],['biwa','🎬 琵琶ちゃぷ'],['craft','💪 職人'],['corp','🏢 オフィスN'],['bug','🪲 むしむし']];$('bcZukanTabs').innerHTML=tabs.map(t=>'<button class="bc-ztab'+(zTab===t[0]?' on':'')+'" data-bc-ztab="'+t[0]+'" type="button">'+t[1]+'</button>').join('');const list=ALL_FORMS.filter(e=>zTab==='all'||e.route===zTab);$('bcZukanGrid').innerHTML=list.map(e=>{const reached=s.reachedForms.includes(e.key);const cur=e.key===cf.key;return '<div class="bc-zcell'+(reached?' got':'')+(cur?' cur':'')+'" data-bc-zcell="'+e.key+'"><div class="bc-art" style="width:62px;height:62px">'+(reached?artHTML(e.form,62):silHTML(62))+'</div><div class="bc-zno">第'+e.no+'形態</div><div class="bc-zname">'+(reached?e.form.n:'？？？')+'</div>'+(cur?'<div class="bc-zmark">現在の形態</div>':reached?'<div class="bc-zmark">✓ 到達済み</div>':'<div class="bc-zmark" style="color:#8aa3ab">未到達</div>')+'</div>';}).join('');};
 const earn=n=>{const wasRouted=!!s.route;const before=lastFormKey;const prevStage=stageOf();s.chapu+=n;s.totalChapu+=n;s.daily.earned+=n;const st=stageOf();let switched=false;if(st>prevStage&&st>=2){const nr=nextRoute();if(nr!==s.route){s.route=nr;s.branched=true;switched=true;}}const cf=curForm();if(cf.key!==before){lastFormKey=cf.key;markReached();trackFinal();if(switched&&wasRouted){toast('🌿 育ち方が変わって「'+ROUTES[s.route].name+'ルート」の姿になった！');}else if(switched){toast('🌿 脳が「'+ROUTES[s.route].name+'ルート」に分岐した！');}else{toast('🎉 脳が「'+cf.form.n+'」に進化！');}seStage();burst();}checkTitles();if(cf.final){s.postFinal=(s.postFinal||0)+n;maybeCelebrateFinal();}};
 const stageBeforeLoad=stageOf();roll();const elapsed=Math.floor((Date.now()-(s.lastTime||Date.now()))/1000);let offlineMsg='';if(elapsed>60){if(medRateBase()>0){const capSec=(8+4*skillLv('auto'))*3600;const offMul=1+0.3*skillLv('off');let gain=Math.floor(offRate()*Math.min(elapsed,capSec)*offMul);const boostLeft=Math.floor(((s.boostUntil||0)-(s.lastTime||Date.now()))/1000);if(boostLeft>0)gain+=Math.floor(offRate()*Math.min(elapsed,boostLeft,capSec)*offMul);if(gain>0){s.chapu+=gain;s.totalChapu+=gain;s.offlineGain=gain;s.offlineReturns=(s.offlineReturns||0)+1;s.runOffline=(s.runOffline||0)+1;if(curForm().final)s.postFinal=(s.postFinal||0)+gain;}}else{offlineMsg='おかえりなさい！ 放置中の生産は「瞑想・悟り」のアイテムが担当だよ（設備は画面を開いている間だけ生産する）。瞑想アイテムを買うと、閉じている間も ちゃぷ が貯まるよ。';}}
 if(stageOf()>stageBeforeLoad&&stageOf()>=2&&s.route){const nr=nextRoute();if(nr!==s.route)s.route=nr;}
@@ -642,6 +664,9 @@ $('bcBrain')?.addEventListener('click',tapBrain);
 $('bcBrain')?.addEventListener('touchend',e=>{e.preventDefault();tapBrain();},{passive:false});
 $('bcModal')?.addEventListener('gesturestart',e=>e.preventDefault());
 $('bcClickBuy')?.addEventListener('click',()=>{const c=clickCost();if(s.chapu<c)return;s.chapu-=c;s.clickLevel++;seBuy();render();save();});
+$('bcClickBuyMax')?.addEventListener('click',()=>{const mc=maxClick();if(mc.n===0)return;s.chapu-=mc.total;s.clickLevel+=mc.n;seBuy();toast('🗣️ ツッコミを最大まで強化！ Lv.'+s.clickLevel+'（-'+fmt(mc.total)+' ちゃぷ）');render();save();});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bc-buymax]');if(!b)return;const pr=b.dataset.bcBuymax.split(':');const conf={fac:[FACILITIES,s.facilities],goods:[GOODS,s.goods],tools:[TOOLS,s.tools],med:[MEDS,s.meds]}[pr[0]];if(!conf)return;const it=conf[0].find(x=>x[0]===pr[1]);if(!it)return;const store=conf[1];const r=maxBuy(store,it);if(r.n===0)return;s.chapu-=r.total;store[it[0]]=(store[it[0]]||0)+r.n;s.weekly.buys+=r.n;seBuy();toast('🛒 '+it[1]+' を '+r.n+' 個まとめて買った！');checkTitles();render();save();});
+document.addEventListener('click',e=>{const tg=e.target;if(!tg||!tg.closest)return;if(tg.closest('.bc-tab')){seTab();return;}if(tg.closest('[data-bc-buy],[data-bc-buymax],[data-bc-claim],[data-bc-boost],[data-bc-aura],[data-bc-prestige],[data-bc-pbuy],[data-bc-watch]'))return;if(tg.closest('[data-bc-zcell]')){seUi();return;}const btn=tg.closest('button');if(!btn||btn.disabled)return;if(btn.id==='bcBrain'||btn.id==='bcDrawBtn'||btn.id==='bcMuteBtn'||btn.id==='bcClickBuy'||btn.id==='bcClickBuyMax')return;if(btn.classList.contains('bc-close')){seUiDown();return;}seUi();});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bc-buy]');if(!b)return;const pr=b.dataset.bcBuy.split(':');const conf={fac:[FACILITIES,s.facilities],goods:[GOODS,s.goods],tools:[TOOLS,s.tools],med:[MEDS,s.meds]}[pr[0]];if(!conf)return;const it=conf[0].find(x=>x[0]===pr[1]);if(!it)return;const store=conf[1];const c=buyCost(store,it);if(s.chapu<c)return;s.chapu-=c;store[it[0]]=(store[it[0]]||0)+1;s.weekly.buys++;seBuy();checkTitles();render();save();});
 const claim=(scope,id)=>{const list=scope==='d'?MD:MW;const m=list.find(x=>x[0]===id);if(!m)return;const st=scope==='d'?s.daily:s.weekly;if(st.claims.includes(id)||st[m[2]]<m[3])return;st.claims.push(id);s.totalCoins=(s.totalCoins||0)+m[4];awardCoins(m[4],'脳クリッカー：ミッション達成');seClaim();toast('🪙 ガチャコイン +'+m[4]+' GET！');checkTitles();render();save();};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-bc-claim]');if(c){const [scope,id]=c.dataset.bcClaim.split(':');claim(scope,id);}const w=e.target.closest('[data-bc-watch]');if(w){const pool=videoPool();const v=pool.find(x=>x.id===w.dataset.bcWatch);if(v){const b=bonusFor(v);earn(b.amount);if(!s.watched.includes(v.id))s.watched.push(v.id);s.videosWatched++;s.runVideos=(s.runVideos||0)+1;s.daily.videoBonus++;s.weekly.videoBonus++;seBonus();toast('🎬 動画ボーナス +'+fmt(b.amount)+' ちゃぷ！ '+b.tags);render();save();}}});
