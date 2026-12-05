@@ -8,37 +8,40 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;background:linear-gradient(180deg,#0e2a33,#123a44 55%,#0e2a33);color:#17323a;min-height:100vh}
-.bc-site-head{max-width:560px;margin:0 auto;padding:18px 14px 2px;text-align:center;color:#eafcff}
-.bc-site-head h1{margin:0;font-size:1.55rem;line-height:1.35}
-.bc-site-head p{margin:6px 0 0;font-size:.85rem;color:#bfe3ea;line-height:1.6}
-.bc-site-head a{color:#ffd166;font-weight:700}
-.bc-tabs{display:flex;gap:8px;max-width:560px;margin:10px auto 0;padding:0 14px}
-.bc-tab{flex:1;border:1px solid rgba(234,252,255,.35);background:rgba(234,252,255,.10);color:#eafcff;border-radius:12px;padding:11px 8px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;touch-action:manipulation;white-space:nowrap}
-@media (max-width:480px){.bc-tab{font-size:.9rem;padding:11px 4px}}
-.bc-tab.on{background:#eafcff;color:#17323a;border-color:#eafcff}
-.bc-wrap{max-width:592px;margin:0 auto;padding:8px 6px 20px}
+.bc-site-head{max-width:560px;margin:0 auto;padding:18px 14px 4px;text-align:left;color:#eafcff}
+.bc-site-head h1{margin:0;font-size:clamp(1.05rem,5.8vw,1.5rem);line-height:1.3;white-space:nowrap}
+.bc-site-head p{margin:6px 0 0;font-size:.85rem;color:#bfe3ea;line-height:1.5;white-space:nowrap}
+.bc-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bc-gacha-btn{flex:none;display:inline-block;background:#ffd166;color:#17323a;font-weight:800;font-size:.85rem;line-height:1.25;text-decoration:none;border-radius:999px;padding:8px 14px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,40,50,.30);touch-action:manipulation}
+.bc-gacha-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,40,50,.30)}
+@media (max-width:640px){.bc-head-row{flex-wrap:wrap}.bc-gacha-btn{margin-left:auto;font-size:.78rem;padding:7px 12px}.bc-site-head p{font-size:min(.85rem,2.85vw);letter-spacing:-.01em}}
+.bc-tabs{display:flex;gap:5px;max-width:560px;margin:14px auto 0;padding:0 18px;align-items:flex-end}
+.bc-tab{flex:1;border:1px solid rgba(234,252,255,.22);border-bottom:none;background:#1b4350;color:#a9cdd6;border-radius:13px 15px 0 0;padding:8px 6px 10px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;touch-action:manipulation;white-space:nowrap;box-shadow:inset 0 2px 0 rgba(234,252,255,.07)}
+.bc-tab.on{background:#eafcff;color:#17323a;border-color:#eafcff;padding:11px 6px 13px;font-size:1rem;box-shadow:0 -4px 12px rgba(0,40,50,.20)}
+@media (max-width:480px){.bc-tab{font-size:.8rem;padding:7px 3px 9px}.bc-tab.on{font-size:.88rem;padding:10px 3px 12px}}
+.bc-wrap{max-width:592px;margin:0 auto;padding:0 6px 26px}
 .bc-tabpanel{display:none}
 .bc-tabpanel.on{display:block}
 #bcModal{position:static !important;display:block !important;background:none !important;padding:0 !important;overflow:visible !important}
 #bcCloseBtn{display:none}
 #bcZukan{position:static !important;display:block !important;background:none !important;padding:0 !important;overflow:visible !important}
 #bcZukanClose{display:none}
-.bc-site-foot{max-width:560px;margin:0 auto;padding:0 14px 24px;text-align:center;color:#9fc6cf;font-size:.78rem;line-height:1.7}
+.bc-site-foot{max-width:560px;margin:0 auto;padding:0 14px 28px;text-align:center;color:#9fc6cf;font-size:.78rem;line-height:1.7}
 .bc-site-foot a{color:#ffd166;font-weight:700}
-@media (min-width:1024px){.bc-site-head{max-width:1120px;padding:16px 14px 4px}.bc-site-head h1{font-size:1.85rem}.bc-tabs{max-width:1120px}.bc-wrap{max-width:1152px;padding:10px 16px 20px}.bc-site-foot{max-width:1120px}#bcPanelHistory .bc-panel{max-width:920px}}
+@media (min-width:1024px){.bc-site-head{max-width:1120px;padding:22px 14px 6px}.bc-site-head h1{font-size:1.85rem}.bc-tabs{max-width:1120px}.bc-wrap{max-width:1152px;padding:2px 16px 36px}.bc-site-foot{max-width:1120px}#bcPanelHistory .bc-panel{max-width:920px}}
 @media (min-width:1280px){.bc-site-head{max-width:1460px}.bc-tabs{max-width:1460px}.bc-wrap{max-width:1492px}.bc-site-foot{max-width:1460px}}
 
 #bcModal{position:fixed;inset:0;background:rgba(10,30,35,.55);display:none;align-items:flex-start;justify-content:center;z-index:9990;overflow-y:auto;padding:18px 10px}
 #bcModal.show{display:flex}
-.bc-panel{background:linear-gradient(180deg,#eafcff,#e6fff4);border-radius:20px;max-width:560px;width:100%;padding:14px 12px 16px;box-shadow:0 18px 50px rgba(0,40,50,.35);color:#17323a;font-family:inherit}
+.bc-panel{background:linear-gradient(180deg,#eafcff,#e6fff4);border-radius:20px;max-width:560px;width:100%;padding:16px 14px 18px;box-shadow:0 18px 50px rgba(0,40,50,.35);color:#17323a;font-family:inherit}
 .bc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .bc-head h2{margin:0;font-size:1.25rem}
 .bc-close{border:none;background:#17323a;color:#fff;border-radius:999px;width:34px;height:34px;font-size:1rem;cursor:pointer}
-.bc-stats{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
-.bc-stat{background:#fff;border-radius:12px;padding:6px 10px;font-weight:700;box-shadow:0 2px 0 rgba(23,50,58,.12);font-size:.92rem}
+.bc-stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.bc-stat{background:#fff;border-radius:12px;padding:7px 11px;font-weight:700;box-shadow:0 2px 0 rgba(23,50,58,.12);font-size:.92rem}
 .bc-stat small{display:block;font-weight:400;font-size:.68rem;color:#5a7680}
-.bc-brain-area{position:relative;text-align:center;padding:4px 0 0}
-#bcBrain{border:none;background:radial-gradient(circle at 50% 42%,#fff 0%,#ffeef7 55%,#ffd9ec 100%);border-radius:50%;cursor:pointer;line-height:1;padding:14px;transition:transform .08s ease;box-shadow:0 10px 24px rgba(214,90,150,.25);touch-action:manipulation}
+.bc-brain-area{position:relative;text-align:center;padding:5px 0 0}
+#bcBrain{border:none;background:radial-gradient(circle at 50% 42%,#fff 0%,#ffeef7 55%,#ffd9ec 100%);border-radius:50%;cursor:pointer;line-height:1;padding:18px;transition:transform .08s ease;box-shadow:0 10px 24px rgba(214,90,150,.25);touch-action:manipulation}
 .bc-buy,.bc-claim,.bc-close,.bc-ztab,.bc-zcell,.bc-watch,#bcOpenBtn{touch-action:manipulation}
 #bcBrain:active{transform:scale(.93)}
 .bc-art{position:relative;margin:0 auto;transition:width .45s ease,height .45s ease}
@@ -61,7 +64,7 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-claim{border:none;border-radius:10px;background:#ff9f1c;color:#fff;font-weight:700;padding:8px 10px;cursor:pointer;white-space:nowrap}
 .bc-claim:disabled{background:#d8d8d8;cursor:not-allowed}
 .bc-muted{font-size:.78rem;color:#5a7680}
-.bc-vcard{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px;margin-top:6px}
+.bc-vcard{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:9px;margin-top:6px}
 .bc-vcard img{width:118px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#dfe}
 .bc-vtitle{font-size:.85rem;font-weight:700;line-height:1.35}
 .bc-badge{display:inline-block;background:#e2548f;color:#fff;border-radius:999px;font-size:.65rem;padding:2px 7px;margin-right:4px;vertical-align:1px}
@@ -170,7 +173,7 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-gm-close{position:absolute;right:10px;top:10px}
 /* 部屋ビュー（PC・中央カラム専用）: 購入したものがジャンルごとの部屋の中に増えていく。スマホ・タブレットでは非表示で、従来レイアウトのまま */
 .bc-rooms{display:none}
-.bc-room{border-radius:14px;padding:8px 10px 10px;margin-bottom:10px;box-shadow:inset 0 0 0 2px rgba(23,50,58,.08),0 4px 14px rgba(0,40,50,.12)}
+.bc-room{border-radius:14px;padding:10px 12px 12px;margin-bottom:10px;box-shadow:inset 0 0 0 2px rgba(23,50,58,.08),0 4px 14px rgba(0,40,50,.12)}
 .bc-room-head{font-weight:800;font-size:.95rem;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .bc-room-total{font-size:.72rem;font-weight:700;color:#5a7680;white-space:nowrap}
 .bc-room-group{padding:6px 0;border-top:1px dashed rgba(23,50,58,.18)}
@@ -186,18 +189,14 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-room-med{background:repeating-linear-gradient(0deg,#f5fbf6 0 24px,#ebf5ec 24px 48px)}.bc-room-med .bc-room-stage{background:linear-gradient(180deg,#e7f6ec 0 74%,#b7d8bf 74% 100%)}
 /* PCレイアウト（1024px以上）: 横幅を活かす2カラム構成。スマホ表示は従来どおり */
 @media (min-width:1024px){
-.bc-panel{max-width:1120px;padding:16px 20px 18px}
-#bcModal .bc-panel{display:grid;grid-template-columns:minmax(330px,400px) minmax(0,1fr);grid-auto-flow:row dense;column-gap:20px;row-gap:12px;align-items:start}
+.bc-panel{max-width:1120px;padding:20px 22px 24px}
+#bcModal .bc-panel{display:grid;grid-template-columns:minmax(330px,400px) minmax(0,1fr);grid-auto-flow:row dense;column-gap:22px;row-gap:14px;align-items:start}
 #bcModal .bc-head{grid-column:1/-1}
 #bcModal .bc-offline{grid-column:1/-1;margin-top:0}
 #bcModal .bc-left{grid-column:1;grid-row:span 30;position:sticky;top:14px;align-self:start}
 #bcModal .bc-stats{margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr}
-#bcModal .bc-right{grid-column:2;grid-row:span 30;position:sticky;top:14px;align-self:start;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:12px;min-width:0;padding:2px}
-#bcModal .bc-right .bc-sec{margin-top:0}
-#bcModal .bc-titles{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
-#bcModal .bc-title{padding:6px 7px;font-size:.76rem}
-#bcModal .bc-title b{font-size:.8rem}
-#bcBrain{padding:18px}
+#bcModal .bc-sec{grid-column:2;margin-top:0}
+#bcBrain{padding:22px}
 .bc-zgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .bc-zsec{padding:16px 20px}
 .bc-zm-window{max-width:640px}
@@ -207,9 +206,9 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 
 /* PCレイアウト（1280px以上）: クッキークリッカー風3カラム。左=ステータス＋🧠＋クイックボタン／中央=ジャンルごとの部屋／右=動画ボーナス・購入・ショップ・称号・転生 */
 @media (min-width:1280px){
-#bcModal .bc-panel{max-width:1460px;grid-template-columns:minmax(320px,370px) minmax(330px,1fr) minmax(370px,440px);column-gap:18px}
-#bcModal .bc-rooms{display:block;grid-column:2;grid-row:span 30;position:sticky;top:14px;align-self:start;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;padding:2px}
-#bcModal .bc-right{grid-column:3}
+#bcModal .bc-panel{max-width:1460px;grid-template-columns:minmax(320px,370px) minmax(330px,1fr) minmax(370px,440px);column-gap:22px}
+#bcModal .bc-rooms{display:block;grid-column:2;grid-row:span 30;position:sticky;top:14px;align-self:start;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;padding:2px}
+#bcModal .bc-sec{grid-column:3}
 }
 
 /* === 追加：脳の雨／大きな数値表示／部屋の物理ステージ／ティッカー／実績ポップアップ／図鑑・歴史の体裁 === */
@@ -254,24 +253,10 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 #bcZukan .bc-panel{max-width:1460px}
 .bc-zgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 }
-
-/* === レイアウト詰め（PC）: クリッカー画面をビューポート高さに収め、ページスクロールなしで遊べるようにする。:has非対応環境では従来のsticky＋列ごとスクロールにフォールバック === */
-@media (min-width:1024px){
-body:has(#bcPanelClicker.on){height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-body:has(#bcPanelClicker.on) .bc-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-body:has(#bcPanelClicker.on) #bcPanelClicker{flex:1 1 auto;min-height:0}
-body:has(#bcPanelClicker.on) #bcModal{height:100%}
-body:has(#bcPanelClicker.on) #bcModal .bc-panel{height:100%;grid-template-rows:auto auto minmax(0,1fr)}
-body:has(#bcPanelClicker.on) #bcModal .bc-head{grid-row:1}
-body:has(#bcPanelClicker.on) #bcModal .bc-offline{grid-row:2}
-body:has(#bcPanelClicker.on) #bcModal .bc-left{grid-row:3;position:relative;align-self:stretch;max-height:none;min-height:0}
-body:has(#bcPanelClicker.on) #bcModal .bc-rooms{grid-row:3;position:relative;align-self:stretch;max-height:none;min-height:0}
-body:has(#bcPanelClicker.on) #bcModal .bc-right{grid-row:3;position:relative;align-self:stretch;max-height:none;min-height:0}
-}
 </style>
 </head>
 <body>
-<header class="bc-site-head"><h1>琵琶ちゃぷ 🧠クリッカー<br>＆脳図鑑</h1><p>脳をタップして「ちゃぷ」を集め、育て方で姿が変わる分岐進化を楽しむ非公式ファンゲーム。<br>動画ガチャサイトとはコインもセーブもつながっているよ。</p><p><a href="https://shi1268.github.io/Biwachap15gacha/">🎰 今日の琵琶ちゃぷおすすめ動画ガチャへ</a></p></header>
+<header class="bc-site-head"><div class="bc-head-row"><h1>琵琶ちゃぷ 🧠クリッカー＆脳図鑑</h1><a class="bc-gacha-btn" href="https://shi1268.github.io/Biwachap15gacha/">🎰 今日の琵琶ちゃぷおすすめ動画ガチャへ</a></div><p>脳を育てる分岐進化クリッカー。ガチャサイトとコイン・セーブ共有。</p></header>
 <nav class="bc-tabs"><button class="bc-tab on" id="bcTabClicker" type="button">🧠 クリッカー</button><button class="bc-tab" id="bcTabZukan" type="button">📖 脳図鑑</button><button class="bc-tab" id="bcTabHistory" type="button">📜 歴史</button></nav>
 <div class="bc-wrap">
 <div class="bc-tabpanel on" id="bcPanelClicker">
@@ -308,12 +293,11 @@ body:has(#bcPanelClicker.on) #bcModal .bc-right{grid-row:3;position:relative;ali
     </div>
     <div class="bc-rooms" id="bcRooms"><div class="bc-ticker" id="bcTicker"><span class="bc-ticker-label">📰 ちゃぷ大陸ニュース</span><span class="bc-ticker-text" id="bcTickerText"></span></div><div id="bcRoomsList"></div></div>
 
-    <div class="bc-right">
     <div class="bc-sec">
       <h3>🎬 動画ボーナス</h3>
       <div class="bc-muted">琵琶ちゃぷの動画を観ると、脳に栄養が届いて ちゃぷ がドッと増える。未視聴は3倍、今日のおすすめはさらに1.5倍（スキルで最大2倍）。</div>
       <div id="bcOsusume"></div>
-      <div style="margin-top:9px"><button class="bc-buy" id="bcDrawBtn" type="button">🎲 他の動画を引く</button></div>
+      <div style="margin-top:5px"><button class="bc-buy" id="bcDrawBtn" type="button">🎲 他の動画を引く</button></div>
     </div>
 
     <div class="bc-sec">
@@ -357,7 +341,6 @@ body:has(#bcPanelClicker.on) #bcModal .bc-right{grid-row:3;position:relative;ali
       <div class="bc-muted">いずれかのルートの最終形態まで育てると「転生」して、育て直しと引き換えに転生ポイントがもらえる。ポイントで買うスキルは転生しても消えない、永続の強化だよ。</div>
       <div id="bcPrestigeInfo"></div>
       <div id="bcSkillTree"></div>
-    </div>
     </div>
   </div>
 </div>
