@@ -26,6 +26,7 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-site-foot{max-width:560px;margin:0 auto;padding:0 14px 34px;text-align:center;color:#9fc6cf;font-size:.78rem;line-height:1.7}
 .bc-site-foot a{color:#ffd166;font-weight:700}
 @media (min-width:1024px){.bc-site-head{max-width:1120px;padding:34px 14px 6px}.bc-site-head h1{font-size:1.85rem}.bc-tabs{max-width:1120px}.bc-wrap{max-width:1152px;padding:16px 16px 44px}.bc-site-foot{max-width:1120px}#bcPanelHistory .bc-panel{max-width:920px}}
+@media (min-width:1280px){.bc-site-head{max-width:1460px}.bc-tabs{max-width:1460px}.bc-wrap{max-width:1492px}.bc-site-foot{max-width:1460px}}
 
 #bcModal{position:fixed;inset:0;background:rgba(10,30,35,.55);display:none;align-items:flex-start;justify-content:center;z-index:9990;overflow-y:auto;padding:18px 10px}
 #bcModal.show{display:flex}
@@ -167,14 +168,30 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 @keyframes bcModalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 .bc-gm-title{margin:0 30px 8px 0;font-size:1.08rem;line-height:1.35;color:#17323a}
 .bc-gm-close{position:absolute;right:10px;top:10px}
+/* 部屋ビュー（PC・中央カラム専用）: 購入したものがジャンルごとの部屋の中に増えていく。スマホ・タブレットでは非表示で、従来レイアウトのまま */
+.bc-rooms{display:none}
+.bc-room{border-radius:14px;padding:10px 12px 12px;margin-bottom:14px;box-shadow:inset 0 0 0 2px rgba(23,50,58,.08),0 4px 14px rgba(0,40,50,.12)}
+.bc-room-head{font-weight:800;font-size:.95rem;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bc-room-total{font-size:.72rem;font-weight:700;color:#5a7680;white-space:nowrap}
+.bc-room-group{padding:6px 0;border-top:1px dashed rgba(23,50,58,.18)}
+.bc-room-group:first-of-type{border-top:none}
+.bc-room-icons{font-size:1.12rem;line-height:1.35;letter-spacing:2px;word-break:break-all}
+.bc-room-cap{font-size:.7rem;color:#5a7680;font-weight:700;margin-top:1px}
+.bc-room-empty{font-size:.78rem;color:#5a7680;padding:4px 0 2px}
+.bc-room-fac{background:linear-gradient(180deg,#eef4fb 0 58%,#e6d3ab 58% 100%)}
+.bc-room-out{border-radius:10px;padding:7px 9px;margin-bottom:9px;background:linear-gradient(180deg,#79bfe8 0%,#bfe6fb 68%,#a5d69b 68.2%,#8bc98b 100%);box-shadow:inset 0 0 0 2px rgba(23,50,58,.10)}
+.bc-room-out .bc-room-cap{color:#33505c}
+.bc-room-goods{background:linear-gradient(180deg,#fff1f7 0 58%,#f3d9e2 58% 100%)}
+.bc-room-tools{background:linear-gradient(180deg,#eef0ff 0 58%,#d5d9f2 58% 100%)}
+.bc-room-med{background:linear-gradient(180deg,#eaf7ee 0 58%,#cfe6d2 58% 100%)}
 /* PCレイアウト（1024px以上）: 横幅を活かす2カラム構成。スマホ表示は従来どおり */
 @media (min-width:1024px){
 .bc-panel{max-width:1120px;padding:24px 26px 30px}
 #bcModal .bc-panel{display:grid;grid-template-columns:minmax(330px,400px) minmax(0,1fr);grid-auto-flow:row dense;column-gap:24px;row-gap:18px;align-items:start}
 #bcModal .bc-head{grid-column:1/-1}
 #bcModal .bc-offline{grid-column:1/-1;margin-top:0}
-#bcModal .bc-stats{grid-column:1;margin:0}
-#bcModal .bc-brain-area{grid-column:1}
+#bcModal .bc-left{grid-column:1;grid-row:span 30;position:sticky;top:14px;align-self:start}
+#bcModal .bc-stats{margin:0 0 12px;display:grid;grid-template-columns:1fr 1fr}
 #bcModal .bc-sec{grid-column:2;margin-top:0}
 #bcBrain{padding:22px}
 .bc-zgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -182,6 +199,13 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-zm-window{max-width:640px}
 .bc-fm-window{max-width:640px}
 .bc-gm-window{max-width:640px}
+}
+
+/* PCレイアウト（1280px以上）: クッキークリッカー風3カラム。左=ステータス＋🧠＋クイックボタン／中央=ジャンルごとの部屋／右=動画ボーナス・購入・ショップ・称号・転生 */
+@media (min-width:1280px){
+#bcModal .bc-panel{max-width:1460px;grid-template-columns:minmax(320px,370px) minmax(330px,1fr) minmax(370px,440px);column-gap:22px}
+#bcModal .bc-rooms{display:block;grid-column:2;grid-row:span 30;position:sticky;top:14px;align-self:start;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;padding:2px}
+#bcModal .bc-sec{grid-column:3}
 }
 </style>
 </head>
@@ -200,6 +224,7 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
       </div>
     </div>
     <div class="bc-offline" id="bcOffline"></div>
+    <div class="bc-left">
     <div class="bc-stats">
       <div class="bc-stat"><small>ちゃぷ</small><span id="bcChapu">0</span></div>
       <div class="bc-stat"><small>生産/秒（開いてる間）</small><span id="bcPerSec">0</span></div>
@@ -217,6 +242,8 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
       <div class="bc-quick"><button class="bc-buy" id="bcZukanBtn" type="button">🔍 この🧠を調べる</button><button class="bc-buy" id="bcBoostBtn" type="button">⚡ ブースト</button><button class="bc-buy" id="bcMissionBtn" type="button">📅 ミッション</button></div>
       <div style="margin-top:5px"><span class="bc-muted" id="bcDexCount"></span></div>
     </div>
+    </div>
+    <div class="bc-rooms" id="bcRooms"></div>
 
     <div class="bc-sec">
       <h3>🎬 動画ボーナス</h3>
@@ -615,6 +642,10 @@ let lastFormKey=curForm().key;
 let bcOsusumeKey=null,bcDrawnKey=null,bcArtKey='',bcDecoKey='';
 const decoFor=cf=>{const fam=cf.route==='trunk'?'✨':ROUTES[cf.route].fam;const n=Math.min(2+Math.floor(cf.prog/3),8);const pos=[[8,6],[82,4],[4,44],[88,40],[12,78],[80,76],[46,0],[50,88]];let h='';for(let k=0;k<n;k++){const p=pos[k%pos.length];h+='<span style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(k*0.35)+'s">'+(k%3===2?'✨':fam)+'</span>';}if(cf.final)h+='<span class="bc-crown" style="left:calc(50% - 15px);top:-16px">👑</span>';return h;};
 const burst=()=>{const area=$('bcBrainArea');if(!area)return;['✨','⭐','🎉','💖','✨','⭐','🎉','💖','✨','⭐'].forEach(em=>{const sp=document.createElement('span');sp.className='bc-burst';sp.textContent=em;sp.style.left='50%';sp.style.top='42%';sp.style.setProperty('--dx',Math.round(Math.random()*220-110)+'px');sp.style.setProperty('--dy',Math.round(Math.random()*-160-20)+'px');area.appendChild(sp);setTimeout(()=>sp.remove(),1150);});};
+let bcRoomsKey='';
+const roomGroup=(it,n)=>{const sp=it[1].indexOf(' ');const em=sp>0?it[1].slice(0,sp):'❓';const nm=sp>0?it[1].slice(sp+1):it[1];let icons='';const shown=Math.min(n,20);for(let k=0;k<shown;k++)icons+=em;return '<div class="bc-room-group"><div class="bc-room-icons">'+icons+'</div><div class="bc-room-cap">'+nm+' ×'+n+(n>20?'（並ぶのは20個まで）':'')+'</div></div>';};
+const roomBlock=(cls,title,store,defs,emptyMsg,withOut)=>{let total=0;defs.forEach(d=>{total+=store[d[0]]||0;});let h='<div class="bc-room '+cls+'"><div class="bc-room-head"><span>'+title+'</span><span class="bc-room-total">合計 '+total+' 個</span></div>';if(withOut){const oit=defs[defs.length-1];const on=store[oit[0]]||0;h+='<div class="bc-room-out">'+(on>0?roomGroup(oit,on):'<div class="bc-room-cap">🌆 オフィスの外 ― まだ何も建っていない</div>')+'</div>';const rest=defs.slice(0,-1);const inGroups=rest.map(d=>(store[d[0]]||0)>0?roomGroup(d,store[d[0]]):'').join('');h+=inGroups||'<div class="bc-room-empty">'+emptyMsg+'</div>';}else{const groups=defs.map(d=>(store[d[0]]||0)>0?roomGroup(d,store[d[0]]):'').join('');h+=groups||'<div class="bc-room-empty">'+emptyMsg+'</div>';}return h+'</div>';};
+const renderRooms=()=>{const el=$('bcRooms');if(!el)return;const key=[s.facilities,s.goods,s.tools,s.meds].map(st=>Object.keys(st).sort().map(k=>k+':'+st[k]).join(',')).join('|');if(key===bcRoomsKey)return;bcRoomsKey=key;el.innerHTML=roomBlock('bc-room-fac','🏢 オフィスNの部屋（設備）',s.facilities,FACILITIES,'まだ設備がない。買うと部屋の中に増えていくよ。',true)+roomBlock('bc-room-goods','🎬 ファンの部屋（グッズ）',s.goods,GOODS,'まだグッズがない。集めると部屋に並んでいくよ。',false)+roomBlock('bc-room-tools','💪 なな湖の部屋（ツッコミ道具）',s.tools,TOOLS,'まだ道具がない。集めると部屋に並んでいくよ。',false)+roomBlock('bc-room-med','🪲 ぬーすけ先輩の部屋（瞑想・悟り）',s.meds,MEDS,'まだ何もない。瞑想アイテムが部屋に増えていくよ。',false);};
 const render=()=>{roll();renderHistory();const cf=curForm();markReached();trackFinal();checkTitles();$('bcChapu').textContent=fmt(s.chapu);$('bcPerSec').textContent=(perSec()<10?(Math.round(perSec()*10)/10).toString():fmt(perSec()))+'/秒';$('bcClickPower').textContent=fmt(clickPower()*(1+skillLv('click')));const opEl=$('bcOffPerSec');if(opEl)opEl.textContent=(offRateDisp()<10?(Math.round(offRateDisp()*10)/10).toString():fmt(offRateDisp()))+'/秒';
 const size=formSize(cf);const ak=cf.key+'|'+size;if(ak!==bcArtKey){bcArtKey=ak;const art=$('bcArt');art.style.width=size+'px';art.style.height=size+'px';art.innerHTML=artHTML(cf.form,size);art.style.animation=cf.prog>=10?'bcPulse 2.6s ease-in-out infinite':'none';}
 const hue=cf.route==='trunk'?340:ROUTES[cf.route].hue;const dk=cf.key;if(dk!==bcDecoKey){bcDecoKey=dk;const dc=$('bcDeco');dc.innerHTML=decoFor(cf);dc.style.setProperty('--bch',hue);}
@@ -642,6 +673,7 @@ $('bcTitles').innerHTML=TITLES.map(t=>{const has=s.titles.includes(t[0]);return 
 renderPrestige(cf);const pool=videoPool();const oid=osusumeId();const ov=pool.find(v=>v.id===oid);const ok=ov?ov.id+'|'+(s.watched.includes(ov.id)?1:0):'';if(ok!==bcOsusumeKey){bcOsusumeKey=ok;$('bcOsusume').innerHTML=ov?vcard(ov,'▶ 観てボーナスGET'):'';}
 const dv=pool.find(v=>v.id===s.drawnId);const dk2=dv?dv.id+'|'+(s.watched.includes(dv.id)?1:0)+'|'+(dv.id===oid?1:0):'';if(dk2!==bcDrawnKey){bcDrawnKey=dk2;$('bcDrawn').innerHTML=dv?vcard(dv,'▶ 観てボーナスGET'):'';}
 $('bcMuteBtn').textContent=s.muted?'🔇':'🔊';renderShop();
+renderRooms();
 const claimable=MD.filter(m=>s.daily[m[2]]>=m[3]&&!s.daily.claims.includes(m[0])).length+MW.filter(m=>s.weekly[m[2]]>=m[3]&&!s.weekly.claims.includes(m[0])).length;const btn=$('bcOpenBtn');if(btn){let d=btn.querySelector('.bc-dot');if(claimable){if(!d){d=document.createElement('span');d.className='bc-dot';btn.appendChild(d);}d.textContent=String(claimable);}else d?.remove();}
 const pbtn=$('bcPrestigeBtn');if(pbtn)pbtn.style.display=cf.final?'block':'none';
 const mb=$('bcMissionBtn');if(mb){let d2=mb.querySelector('.bc-dot');if(claimable){if(!d2){d2=document.createElement('span');d2.className='bc-dot';mb.appendChild(d2);}d2.textContent=String(claimable);}else if(d2)d2.remove();}
