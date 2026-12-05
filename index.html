@@ -276,6 +276,8 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-vbtn-row .bc-buy{font-size:.88rem;padding:8px 9px}
 @media (max-width:380px){.bc-vbtn-row{flex-wrap:wrap}}
 body.bc-con{overflow:hidden}
+/* bc-conでbodyがフレックス化すると、ヘッダー・タブ・ラッパーはフレックスアイテムになり、margin:0 auto のため幅が内容なり（fit-content）に縮んで中央寄りになってしまう。幅100%を明示し、通常時（ブロック配置）と同一の幅・位置に保つ（max-widthとmargin:0 autoは元の規則が効く） */
+body.bc-con .bc-site-head,body.bc-con .bc-tabs,body.bc-con .bc-wrap,body.bc-con .bc-site-foot{width:100%}
 @media (max-width:1023px){
 body.bc-con{display:flex;flex-direction:column;height:100vh;height:100dvh}
 body.bc-con .bc-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
