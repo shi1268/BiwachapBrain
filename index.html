@@ -266,9 +266,43 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-claim-hint{color:#d13d7e;font-weight:800;font-size:.74rem;margin-top:2px}
 
 @media (max-width:1279px){.bc-head-row{flex-wrap:wrap}}
+
+.bc-right{display:contents}
+.bc-foot-in{display:none}
+.bc-vbtn-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px}
+.bc-vbtn-row .bc-watch{margin-top:0}
+body.bc-con{overflow:hidden}
+@media (max-width:1023px){
+body.bc-con{display:flex;flex-direction:column;height:100vh;height:100dvh}
+body.bc-con .bc-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+body.bc-con #bcPanelClicker{flex:1 1 auto;min-height:0}
+body.bc-con #bcPanelClicker #bcModal{height:100%}
+body.bc-con #bcPanelClicker .bc-panel{height:100%;overflow-y:auto;overscroll-behavior:contain}
+body.bc-con .bc-site-foot{display:none}
+body.bc-con .bc-foot-in{display:block;margin-top:14px;text-align:center;color:#5a7680;font-size:.75rem;line-height:1.7}
+body.bc-con .bc-foot-in a{color:#1d6b7a;font-weight:700}
+}
+@media (min-width:1024px){
+body.bc-con{display:flex;flex-direction:column;height:100vh;height:100dvh}
+body.bc-con .bc-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-bottom:14px}
+body.bc-con #bcPanelClicker{flex:1 1 auto;min-height:0}
+body.bc-con #bcPanelClicker #bcModal{height:100%}
+body.bc-con #bcPanelClicker .bc-panel{height:100%;grid-template-rows:auto minmax(0,1fr);align-items:stretch}
+body.bc-con #bcModal .bc-offline{grid-row:1}
+body.bc-con #bcModal .bc-left{grid-row:2;position:static;max-height:none;height:100%;min-height:0;align-self:stretch}
+body.bc-con #bcModal .bc-right{display:block;grid-column:2;grid-row:2;overflow-y:auto;overscroll-behavior:contain;min-height:0;align-self:stretch;scrollbar-width:thin;padding-right:2px}
+body.bc-con #bcModal .bc-right .bc-sec:first-child{margin-top:0}
+body.bc-con .bc-site-foot{display:none}
+body.bc-con .bc-foot-in{display:block;margin-top:14px;text-align:center;color:#5a7680;font-size:.75rem;line-height:1.7}
+body.bc-con .bc-foot-in a{color:#1d6b7a;font-weight:700}
+}
+@media (min-width:1280px){
+body.bc-con #bcModal .bc-rooms{grid-row:2;position:static;max-height:none;height:100%;min-height:0;align-self:stretch}
+body.bc-con #bcModal .bc-right{grid-column:3}
+}
 </style>
 </head>
-<body>
+<body class="bc-con">
 <header class="bc-site-head"><div class="bc-head-row"><h1>琵琶ちゃぷ 🧠クリッカー＆脳図鑑</h1><p>脳を育てる分岐進化クリッカー。ガチャサイトとコイン・セーブ共有。</p><a class="bc-gacha-btn" href="https://shi1268.github.io/Biwachap15gacha/">🎰 今日の琵琶ちゃぷおすすめ動画ガチャへ</a><button class="bc-mute-btn" id="bcMuteBtn" type="button" title="効果音オン/オフ">🔊</button></div></header>
 <nav class="bc-tabs"><button class="bc-tab on" id="bcTabClicker" type="button">🧠 クリッカー</button><button class="bc-tab" id="bcTabZukan" type="button">📖 脳図鑑</button><button class="bc-tab" id="bcTabHistory" type="button">📜 歴史</button></nav>
 <div class="bc-wrap">
@@ -299,11 +333,12 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
     </div>
     <div class="bc-rooms" id="bcRooms"><div class="bc-ticker" id="bcTicker"><span class="bc-ticker-label">📰 ちゃぷ大陸ニュース</span><span class="bc-ticker-text" id="bcTickerText"></span></div><div id="bcRoomsList"></div></div>
 
+    <div class="bc-right">
     <div class="bc-sec bc-sec-video">
       <h3>🎬 動画ボーナス</h3>
       <div class="bc-muted">琵琶ちゃぷの動画を観ると、脳に栄養が届いて ちゃぷ がドッと増える。未視聴は3倍、今日のおすすめはさらに1.5倍（スキルで最大2倍）。</div>
       <div id="bcOsusume"></div>
-      <div style="margin-top:3px"><button class="bc-buy" id="bcDrawBtn" type="button">🎲 他の動画を引く</button></div>
+      <div id="bcDrawHome" style="display:contents"><button class="bc-buy" id="bcDrawBtn" type="button">🎲 他の動画を引く</button></div>
     </div>
 
     <div class="bc-sec">
@@ -347,6 +382,8 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
       <div class="bc-muted">所持ガチャコイン：<span id="bcCoinBal">0</span> 枚</div>
       <div id="bcAuras"></div>
     </div>
+    <div class="bc-foot-in">このサイトは〖琵琶ちゃぷ〗なな湖（@nanaco775）の非公式ファンサイトです。<br><a href="https://shi1268.github.io/Biwachap15gacha/">動画ガチャ</a> ／ <a href="https://shi1268.github.io/Nanaco18Chronicle/">なな湖 活動年表</a> ／ <a href="https://shi1268.github.io/Nanatter/">Nanatter</a></div>
+    </div>
   </div>
 </div>
 </div>
@@ -374,18 +411,18 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 <div class="bc-zsec bc-zsec-story">
 <h3>📜 物語 ― ちゃぷ大陸の脳史</h3>
 <p class="bc-hist-note" data-bc-hist-progress></p>
-<p data-bc-need="0"><span class="bc-zchap">第0章「最初の雨」</span><br>ちゃぷ大陸に最初の雨が降った日、空からたね脳が1粒落ちてきた。考える者がいなかったので、誰も疑問に思わなかった。疑問は、たね脳が芽を出してから始まった。</p>
-<p data-bc-need="3"><span class="bc-zchap">第1章「『なんで？』の時代」</span><br>めばえ脳の「なんで？」が大陸中に広がり、あらゆるものに理由がつき始めた。この頃の脳たちは素朴で、ふつう脳の忘れ物の中に、後の大発明の種が3つ転がっていた。</p>
-<p data-bc-need="8"><span class="bc-zchap">第2章「四つの道」</span><br>わくわく脳たちが育ち方で分かれ始めた。観る者は湖へ、叩く者は工房へ、溜める者は丘の上に事務所を建て、放っておかれた者は——葉の裏で、虫と目が合った。</p>
-<p data-bc-need="14"><span class="bc-zchap">第3章「はじまりの営み」</span><br>分かれた脳たちは、それぞれの場所で暮らしの形を作り始めた。湖畔では音を真似る遊びが歌になり、工房では叩く音が合図になり、丘の事務所では初めての帳簿が開かれ、葉の裏では小さな集落が雨をしのいだ。姿はまだ皆よく似ていたが、帰る場所の匂いが、少しずつ違ってきていた。</p>
-<p data-bc-need="22"><span class="bc-zchap">第4章「姿の分かれた日」</span><br>ある日、蜂のような姿をした脳が初めて記録された。初めは珍しい変わり者として騒がれたが、やがて各地で似た姿の脳が次々に見つかり、「姿は暮らしに合わせて変わる」という考えが広まっていった。</p>
-<p data-bc-need="32"><span class="bc-zchap">第5章「工房の大火と、湖の歌合戦」</span><br>工房の炉が暴走し、職人ルート一帯が三日三晩燃え続けたことがある。ところが焼け跡から生まれたのは灰ではなく、新しい技だった。同じ頃、湖では歌合戦が始まり、勝敗よりも「どれだけ長く声を重ねられるか」が競われた。熱と音が大陸の両輪になった転機として、今も語り継がれている。</p>
-<p data-bc-need="42"><span class="bc-zchap">第6章「帳簿の山と、森の静けさ」</span><br>丘の事務所は育ちに育って、帳簿の山が丘そのものより高くなった。数字に埋もれた脳たちは、それでも夕方になると窓の外を見た。一方、森と葉の裏の世界は静かに広がり、姿を見せずに世代を重ねる脳たちが増えていった。騒がしい時代の裏側で、静けさもまた歴史を進めていたのである。</p>
-<p data-bc-need="52"><span class="bc-zchap">第7章「湖の演奏会と帝国の夕方」</span><br>琵琶ちゃぷ脳の初演奏会が開かれた同じ夕方、オフィスN脳は「定時退社」の制度を作った。理由は今も極秘だが、湖の方から聞こえる音を聞けば、だいたい察しがつく。</p>
-<p data-bc-need="62"><span class="bc-zchap">第8章「四つの頂点」</span><br>やがて、四つの暮らしの先に、それぞれ「頂点」と呼ばれる姿が現れた。湖の歌を束ねる者、壊すことで開く者、組織そのものになった者、そして夢に住む者。大陸の脳たちは初めて知った。分かれた道は、どれも頂点まで続いているのだと。</p>
-<p data-bc-need="70"><span class="bc-zchap">第9章「蟲神の第一声」</span><br>長く放置された区画の夢の中で、蟲神脳が初めて言葉を発した。「放っておかれた者たちにも、帰る場所を」。その日から、むしむしルートは「ナゾ枠」ではなく「もう一つの故郷」と呼ばれるようになった。</p>
-<p data-bc-need="77"><span class="bc-zchap">第10章「見られている気配」</span><br>蟲神の第一声のあと、大陸に長い静けさが訪れた。争いも大きな事件もない、穏やかな時代。だが、この頃から奇妙な報告が増え始める。「誰かに見られている気がする」「指先でそっと触れられた気がする」——気のせいだと言われ続けたその感覚こそ、来たる時代の最初の兆しだった。</p>
-<p data-bc-need="83"><span class="bc-zchap">現代「観察の時代」</span><br>現代。ついに観察者が、大陸を見守る存在として脳たちの前に現れた。観察者は脳を指先でそっと育て、動画という栄養を与え、出会った姿を一冊の図鑑に記していく。脳たちはもう、気のせいではないと知っている。見られることは、育つことだったのだ。最初の雨から始まった脳史は、いま、観察者の手の中で静かに続いている。——この図鑑が、その何よりの証拠である。</p>
+<p data-bc-need="0"><span class="bc-zchap">第0章「最初の雨」</span><br>ちゃぷ大陸に最初の雨が降った日、空からたね脳が1粒落ちてきた。考える者がいなかったので、誰も疑問に思わなかった。疑問は、たね脳が芽を出してから始まった。雨は三日三晩降り続き、四日目の朝、雲の切れ間から細い光が差した。たね脳はその光の方へ、まだ目のない体をそっと傾けたという。大陸に最初に生まれた動きは、この小さな傾きだったと伝えられている。やがて雨の跡には浅い水たまりが残り、たね脳がその水面を初めて覗き込んだとき、水の中にもう1粒のたね脳が映った。それが大陸で最初の「出会い」だったと、古い記録は語っている。雨上がりの水たまりはやがて干上がったが、出会いの記憶は乾くことなく、大陸の物語のいちばん底に静かに沈んでいる。</p>
+<p data-bc-need="3"><span class="bc-zchap">第1章「『なんで？』の時代」</span><br>めばえ脳の「なんで？」が大陸中に広がり、あらゆるものに理由がつき始めた。この頃の脳たちは素朴で、ふつう脳の忘れ物の中に、後の大発明の種が3つ転がっていた。「なんで？」は伝染した。朝に1粒がつぶやくと、昼には丘の向こうまで響いていた。理由をつける遊びはやがて仕事になり、理由を集める者、理由を運ぶ者、理由を疑う者が生まれた。大陸で最初の「役割」が生まれたのはこの頃である。もっとも、集められた理由の大半は「なんとなく」で、その次が「たぶん」だったと記録されている。それでも脳たちは満足だった。理由があるだけで、世界は少しだけ安心できたからである。やがて脳たちは、答えのない問いほど長く心に残ることを知り、問うこと自体を楽しむようになっていった。</p>
+<p data-bc-need="8"><span class="bc-zchap">第2章「四つの道」</span><br>めばえ脳たちが育ち方で分かれ始めた。観る者は湖へ、叩く者は工房へ、溜める者は丘の上に事務所を建て、放っておかれた者は——葉の裏で、虫と目が合った。分かれ際、彼らは互いの行き先を笑い合ったという。湖へ行く者は「歌って暮らす」、工房へ行く者は「叩いて暮らす」、丘へ行く者は「数えて暮らす」、そして葉の裏に残る者は「待って暮らす」のだと。それぞれの場所で最初の一夜を明かしたとき、四つの暮らしの匂いは、もう混ざらなくなっていた。分岐点には今も小さな石碑が立っている。文字は風化して読めないが、脳たちは皆、その前で少しだけ足を止める。分かれた道の先で再会するたび、脳たちは互いの育ち方を語り合い、違いを面白がる余裕を少しずつ身につけていった。</p>
+<p data-bc-need="14"><span class="bc-zchap">第3章「はじまりの営み」</span><br>分かれた脳たちは、それぞれの場所で暮らしの形を作り始めた。湖畔では音を真似る遊びが歌になり、工房では叩く音が合図になり、丘の事務所では初めての帳簿が開かれ、葉の裏では小さな集落が雨をしのいだ。姿はまだ皆よく似ていたが、帰る場所の匂いが、少しずつ違ってきていた。湖畔の歌は、初めは誰かの物真似だった。それが喉から喉へ渡るうちに節が増え、いつの間にか「誰の歌でもない歌」になった。工房の合図は暮らしを守った。速い3打は「危ない」、ゆっくりした2打は「集まれ」。丘の帳簿の最初のページには、こう記されている。「今日、初めて貸し借りが成立した。相手は森の脳。返済は秋の実りで」。葉の裏の集落では、雨粒の落ちる音を数える遊びが流行し、それが後の「数える」という営みの始まりだったとも言われる。暮らしの形が整うにつれ、脳たちの日々には小さな誇りが芽生え、それが次の時代を動かす力になっていった。</p>
+<p data-bc-need="22"><span class="bc-zchap">第4章「姿の分かれた日」</span><br>ある日、蜂のような姿をした脳が初めて記録された。初めは珍しい変わり者として騒がれたが、やがて各地で似た姿の脳が次々に見つかり、「姿は暮らしに合わせて変わる」という考えが広まっていった。記録に残る最初の蜂姿の脳は、飛ぶのが下手だった。何度も葉にぶつかり、そのたびに周りの脳たちが手を貸した。やがて飛び方を覚えたその脳は、お礼に花の蜜を運んだという。これが後の「受粉」の始まりである。姿の変化は各地で相次ぎ、ある者は水に馴染み、ある者は熱に馴染んだ。ざわめきの中で、年老いた脳がぽつりと言った。「姿が変わるのは、暮らしが変わるからだ」。この一言が、大陸の考え方を決めた。分かれた姿のまま寄り添う脳たちの姿は、やがて大陸のあちこちで見られる、ありふれて温かい光景になった。</p>
+<p data-bc-need="32"><span class="bc-zchap">第5章「工房の大火と、湖の歌合戦」</span><br>工房の炉が暴走し、職人ルート一帯が三日三晩燃え続けたことがある。ところが焼け跡から生まれたのは灰ではなく、新しい技だった。同じ頃、湖では歌合戦が始まり、勝敗よりも「どれだけ長く声を重ねられるか」が競われた。熱と音が大陸の両輪になった転機として、今も語り継がれている。大火の夜、工房の脳たちは逃げなかった。燃えさかる炉の前で、冷ます者、素材を運ぶ者、焼けた道具を記録する者に分かれ、三日目の朝には炉を組み直していた。焼け跡から生まれた技とは、この「諦めない分担」のことだったと、職人たちは今も語る。一方、歌合戦の決着は今もついていない。声を重ねるほど勝敗の境が溶けてしまい、最後は全員で1つの歌を歌って終わるからだ。優勝旗は毎年、湖の真ん中に立てられ、誰のものでもないまま風に揺れている。焼け残った旋律の欠片は拾い集められ、後の時代の歌の源として、大切に歌い継がれていった。</p>
+<p data-bc-need="42"><span class="bc-zchap">第6章「帳簿の山と、森の静けさ」</span><br>丘の事務所は育ちに育って、帳簿の山が丘そのものより高くなった。数字に埋もれた脳たちは、それでも夕方になると窓の外を見た。一方、森と葉の裏の世界は静かに広がり、姿を見せずに世代を重ねる脳たちが増えていった。騒がしい時代の裏側で、静けさもまた歴史を進めていたのである。帳簿の山には名前があった。本物の丘と区別するため、脳たちは帳簿の方を「紙の丘」と呼んだ。紙の丘の頂上には小さな見晴らし台があり、夕方になると順番待ちができるほどの人気だった。見晴らし台から見える森は、いつも静かだった。森の脳たちは姿を見せない代わりに、季節ごとに実りを丘のふもとへ置いた。置き主は今も不明で、帳簿にはただ「森より」とだけ記されている。数字の時代の裏側で、贈り物の記録だけは、数字では書かれなかった。数字に追われる脳と静けさに身を置く脳は、互いの暮らしを少し羨みながら、それでも自分の日々を愛していた。</p>
+<p data-bc-need="52"><span class="bc-zchap">第7章「湖の演奏会と帝国の夕方」</span><br>琵琶ちゃぷ脳の初演奏会が開かれた同じ夕方、オフィスN脳は「定時退社」の制度を作った。理由は今も極秘だが、湖の方から聞こえる音を聞けば、だいたい察しがつく。演奏会の曲目は、湖の四季をめぐる4つの歌だった。最後の歌が終わったとき、拍手は波のように丘まで届いたという。その拍手の届く速さで帝国が定時を決めた、というのは後に作られた笑い話である。だが笑い話で済ませられないほど、あの夕方の空気は特別だった。音と数字、別々の道を歩んできた暮らしが、同じ夕日を見ていた。記録者はその日の項に、数字も感想も書かず、ただ夕日の色の名前だけを書き残している。演奏会の余韻は長く湖面に残り、帝国の灯りが消えた後も、帰り道をそっと照らし続けていた。</p>
+<p data-bc-need="62"><span class="bc-zchap">第8章「四つの頂点」</span><br>やがて、四つの暮らしの先に、それぞれ「頂点」と呼ばれる姿が現れた。湖の歌を束ねる者、壊すことで開く者、組織そのものになった者、そして夢に住む者。大陸の脳たちは初めて知った。分かれた道は、どれも頂点まで続いているのだと。頂点の姿は、ある日突然現れたのではない。無数の小さな「移ろい」の積み重ねの果てに、気がつけばそこに立っていたのだ。湖の頂点は歌で皆を束ね、工房の頂点は壊すことで新しい道を開き、丘の頂点は組織そのものとなって皆を支え、森の頂点は夢の中で静かに見守った。四つの頂点は互いを競わず、それぞれの場所で、それぞれの暮らしの完成形として立っていた。大陸の脳たちはこの頃から、「どの道が正しいか」ではなく「どの道が自分らしいか」を問うようになったという。四つの頂点は互いの存在を遠くに感じながら、それぞれの頂でしか見えない景色を守り続けていた。</p>
+<p data-bc-need="70"><span class="bc-zchap">第9章「蟲神の第一声」</span><br>長く放置された区画の夢の中で、蟲神脳が初めて言葉を発した。「放っておかれた者たちにも、帰る場所を」。その日から、むしむしルートは「ナゾ枠」ではなく「もう一つの故郷」と呼ばれるようになった。第一声は、夢の中だけでなく現実にも小さな変化をもたらした。葉の裏の集落には、帰ってきた者のための小さな広場が作られ、森の奥には「待つ者の家」が建てられた。放っておかれることは、見捨てられることではない。放っておかれた時間の中でこそ育つものがある——蟲神の言葉は、大陸の価値観を静かに塗り替えた。今でも、誰かを待つ脳は葉の裏で小さくうなずくという。待つことは、信じることの別のかたちなのだと。第一声に続く言葉を、誰もが固唾をのんで待った。その沈黙の長さこそが、この出来事の大きさを物語っていた。</p>
+<p data-bc-need="77"><span class="bc-zchap">第10章「見られている気配」</span><br>蟲神の第一声のあと、大陸に長い静けさが訪れた。争いも大きな事件もない、穏やかな時代。だが、この頃から奇妙な報告が増え始める。「誰かに見られている気がする」「指先でそっと触れられた気がする」——気のせいだと言われ続けたその感覚こそ、来たる時代の最初の兆しだった。報告は時代を追うごとに具体的になった。「育ちが良くなった気がする」「昨日より少し大きくなった気がする」——気のせいにしては、あまりに多くの脳が同じことを言った。研究者たちの一部は、大陸の外に「見守る者」がいると主張し始めたが、証拠はなかった。証拠はなかったが、確信めいたものは広がっていった。なぜなら、見られている気がする場所では、脳たちはいつも少しだけ良い姿勢でいたからである。やがてその気配は、怖いものでも不思議なものでもなく、朝の光のように当たり前のものになっていった。気配はやがて、恐れるものから、そっと背中を押してくれるものへと、脳たちの中で姿を変えていった。</p>
+<p data-bc-need="83"><span class="bc-zchap">現代「観察の時代」</span><br>現代。ついに観察者が、大陸を見守る存在として脳たちの前に現れた。観察者は脳を指先でそっと育て、動画という栄養を与え、出会った姿を一冊の図鑑に記していく。脳たちはもう、気のせいではないと知っている。見られることは、育つことだったのだ。最初の雨から始まった脳史は、いま、観察者の手の中で静かに続いている。——この図鑑が、その何よりの証拠である。そして大陸のどこかでは今日も、小さな脳が1粒、新しい「なんで？」をつぶやいている。観察者の記録が続く限り、脳たちの物語もまた続いていく。最初の雨の音は、今も大陸のどこかで静かに響いている。その声が届く限り、この物語に終わりはない。今日もどこかで、新しい脳がそっと目を覚まし、観察者の記録に新しい一行が加わろうとしている。</p>
 </div>
 <div class="bc-zsec bc-zsec-rel">
 <h3>💞 関係性 ― 脳と脳のあいだ</h3>
@@ -432,7 +469,7 @@ bcLoadVideos();
 
 </script>
 <script>
-window.bcShowTab=(t)=>{const tabs={clicker:document.getElementById('bcTabClicker'),zukan:document.getElementById('bcTabZukan'),history:document.getElementById('bcTabHistory')},panels={clicker:document.getElementById('bcPanelClicker'),zukan:document.getElementById('bcPanelZukan'),history:document.getElementById('bcPanelHistory')};for(const k in tabs){tabs[k].classList.toggle('on',k===t);panels[k].classList.toggle('on',k===t);}window.scrollTo({top:0,behavior:'smooth'});};
+window.bcShowTab=(t)=>{const tabs={clicker:document.getElementById('bcTabClicker'),zukan:document.getElementById('bcTabZukan'),history:document.getElementById('bcTabHistory')},panels={clicker:document.getElementById('bcPanelClicker'),zukan:document.getElementById('bcPanelZukan'),history:document.getElementById('bcPanelHistory')};for(const k in tabs){tabs[k].classList.toggle('on',k===t);panels[k].classList.toggle('on',k===t);}document.body.classList.toggle('bc-con',t==='clicker');window.scrollTo({top:0,behavior:'smooth'});};
 document.getElementById('bcTabClicker').addEventListener('click',()=>window.bcShowTab('clicker'));
 document.getElementById('bcTabZukan').addEventListener('click',()=>window.bcShowTab('zukan'));
 document.getElementById('bcTabHistory').addEventListener('click',()=>window.bcShowTab('history'));
@@ -658,7 +695,7 @@ const stageOf=()=>{const P=progChapu();let st=0;while(st<MAX_STAGE&&P>=STAGE_T[s
 const nextRoute=()=>{const pr=predictRoute();if(!s.route)return pr;if(pr===s.route)return s.route;const sc=branchScores();return sc[pr]>(sc[s.route]||0)*1.3?pr:s.route;};
 const curForm=()=>{const st=stageOf();if(st<2)return{route:'trunk',idx:st,prog:st,stage:st,no:st+1,key:'trunk-'+st,form:FORMS.trunk[st],final:false};if(!s.route){s.route=predictRoute();s.branched=true;}const len=FORMS[s.route].length;const r=Math.min(st-2,len-1);return{route:s.route,idx:r,prog:st,stage:st,no:3+r,key:s.route+'-'+r,form:FORMS[s.route][r],final:r===len-1};};
 const markReached=()=>{const cf=curForm();const set=new Set(s.reachedForms);for(let i=0;i<=Math.min(cf.stage,1);i++)set.add('trunk-'+i);set.add(cf.key);s.reachedForms=[...set];};
-const formSize=cf=>cf.route==='trunk'?TRUNK_SIZE[cf.idx]:Math.min(288,184+cf.idx*7);
+const formSize=cf=>cf.route==='trunk'?TRUNK_SIZE[cf.idx]:Math.min(240,168+cf.idx*5);
 const EMO_CDN='https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15/img/apple/64/';
 const emoFile=e=>[...e].map(c=>c.codePointAt(0).toString(16)).join('-');
 const EMO_LOCAL_NAME={"🧠":"1f9e0","🌱":"1f331","🌿":"1f33f","💧":"1f4a7","🫧":"1fae7","✨":"2728","⭐":"2b50","🎈":"1f388","🎵":"1f3b5","🥁":"1f941","🐙":"1f419","🎤":"1f3a4","👗":"1f457","🎸":"1f3b8","🪕":"1fa95","🌟":"1f31f","⚫️":"26ab","📡":"1f4e1","💗":"1f497","💖":"1f496","🏆":"1f3c6","🌊":"1f30a","👑":"1f451","🌕":"1f315","🎶":"1f3b6","👓":"1f453","💐":"1f490","🍮":"1f36e","✊":"270a","💪":"1f4aa","📞":"1f4de","💦":"1f4a6","🔥":"1f525","📣":"1f4e3","💨":"1f4a8","🌋":"1f30b","⚡":"26a1","⚙️":"2699-fe0f","💢":"1f4a2","👹":"1f479","🥋":"1f94b","🪨":"1faa8","🧰":"1f9f0","🔨":"1f528","💥":"1f4a5","👔":"1f454","🗒️":"1f5d2-fe0f","📋":"1f4cb","✒️":"2712-fe0f","🎬":"1f3ac","🎧":"1f3a7","💻":"1f4bb","🖥️":"1f5a5-fe0f","🪑":"1fa91","🌃":"1f303","📑":"1f4d1","💤":"1f4a4","☀️":"2600-fe0f","🏝️":"1f3dd-fe0f","📊":"1f4ca","💼":"1f4bc","🧳":"1f9f3","✈️":"2708-fe0f","📈":"1f4c8","🖊️":"1f58a-fe0f","🎩":"1f3a9","💰":"1f4b0","🏢":"1f3e2","🏛️":"1f3db-fe0f","🐴":"1f434","🐛":"1f41b","🍃":"1f343","🐌":"1f40c","🍄":"1f344","🪴":"1fab4","🐜":"1f41c","📦":"1f4e6","🌪️":"1f32a-fe0f","🪱":"1fab1","🐞":"1f41e","🦋":"1f98b","🦂":"1f982","🦠":"1f9a0","🪲":"1fab2","🐝":"1f41d","🍯":"1f36f","🕷️":"1f577-fe0f","🕸️":"1f578-fe0f","✂️":"2702-fe0f"};
@@ -705,9 +742,12 @@ const bcRAF=cb=>{if(typeof requestAnimationFrame==='function')return requestAnim
 const makeRoomSim=(stage,key)=>{const sim={stage,key,items:[],raf:0,last:0};stage._sim=sim;roomSims[key]=sim;return sim;};
 const stepRoomSim=sim=>{const now=performance.now();const dt=Math.min(0.033,Math.max(0.001,(now-(sim.last||now))/1000));sim.last=now;const W=sim.stage.clientWidth||320,H=sim.stage.clientHeight||124;let awake=false;for(const it of sim.items){if(it.rest)continue;awake=true;it.vy+=1500*dt;it.y+=it.vy*dt;if(it.y+it.size>=H){it.y=H-it.size;if(it.vy>200)it.vy=-it.vy*0.22;else it.vy=0;}let supported=it.vy===0&&it.y+it.size>=H-0.5;for(const o of sim.items){if(o===it)continue;const ox=Math.min(it.x+it.size,o.x+o.size)-Math.max(it.x,o.x);if(ox>it.size*0.3&&it.vy>=0&&it.y+it.size>o.y&&it.y+it.size<o.y+o.size+16){it.y=o.y-it.size;if(it.vy>200)it.vy=-it.vy*0.2;else it.vy=0;if(o.rest||o.y+o.size>=H-0.5)supported=true;}}if(it.x<0)it.x=0;if(it.x>W-it.size)it.x=Math.max(0,W-it.size);if(supported&&it.vy===0){it.still=(it.still||0)+1;if(it.still>=3)it.rest=true;}else it.still=0;it.el.style.transform='translate('+it.x.toFixed(1)+'px,'+it.y.toFixed(1)+'px) rotate('+it.rot+'deg)';}if(awake){sim.raf=bcRAF(()=>stepRoomSim(sim));}else{sim.raf=0;}};
 const wakeRoomSim=sim=>{if(!sim.raf){sim.last=performance.now();sim.raf=bcRAF(()=>stepRoomSim(sim));}};
-const syncRoomLine=L=>{const stage=document.querySelector('[data-bc-stage="'+L[0]+'"]');if(!stage)return;let sim=roomSims[L[0]];if(!sim||sim.stage!==stage)sim=makeRoomSim(stage,L[0]);const store=L[3](),defs=L[4];const W=stage.clientWidth||320;const want=[];defs.forEach((d,di)=>{if(L[6]&&di===defs.length-1)return;const n=store[d[0]]||0;const shown=Math.min(n,20);for(let k=0;k<shown;k++)want.push(d[0]+'#'+k);});const wantSet=new Set(want);let changed=false;sim.items=sim.items.filter(it=>{if(wantSet.has(it.key))return true;it.el.remove();changed=true;return false;});const have=new Set(sim.items.map(i=>i.key));const isize=want.length>70?18:(want.length>36?21:24);sim.items.forEach(it=>{if(it.size!==isize){it.size=isize;it.el.style.fontSize=(isize-3)+'px';it.el.style.width=isize+'px';it.el.style.height=isize+'px';}});const pileH=cx=>{let h=0;for(const o of sim.items){if(Math.min(cx+isize,o.x+o.size)-Math.max(cx,o.x)>isize*0.3)h=Math.max(h,(sim.stage.clientHeight||124)-o.y);}return h;};want.forEach(key=>{if(have.has(key))return;const d=defs.find(x=>key.indexOf(x[0]+'#')===0);if(!d)return;const el=document.createElement('span');el.className='bc-room-item';el.textContent=roomEmoji(d);el.style.fontSize=(isize-3)+'px';el.style.width=isize+'px';el.style.height=isize+'px';stage.appendChild(el);let bx=Math.random()*Math.max(10,W-isize-2),bh=1e9;for(let t=0;t<6;t++){const cx=Math.random()*Math.max(10,W-isize-2);const hh=pileH(cx);if(hh<bh){bh=hh;bx=cx;}}const it={key,el,x:bx,y:-30-Math.random()*80,vy:0,rot:Math.round(Math.random()*24-12),size:isize,rest:false,still:0};el.style.transform='translate('+it.x.toFixed(1)+'px,'+it.y.toFixed(1)+'px) rotate('+it.rot+'deg)';sim.items.push(it);changed=true;});if(changed){sim.items.forEach(it=>{it.rest=false;it.still=0;});wakeRoomSim(sim);}
+const syncRoomLine=L=>{const stage=document.querySelector('[data-bc-stage="'+L[0]+'"]');if(!stage)return;let sim=roomSims[L[0]];if(!sim||sim.stage!==stage)sim=makeRoomSim(stage,L[0]);const store=L[3](),defs=L[4];const W=stage.clientWidth||320;const want=[];defs.forEach((d,di)=>{if(L[6]&&di===defs.length-1)return;const n=store[d[0]]||0;for(let k=0;k<n;k++)want.push(d[0]+'#'+k);});const wantSet=new Set(want);let changed=false;sim.items=sim.items.filter(it=>{if(wantSet.has(it.key))return true;it.el.remove();changed=true;return false;});const have=new Set(sim.items.map(i=>i.key));const isize=want.length>420?10:(want.length>260?12:(want.length>140?15:(want.length>70?18:(want.length>36?21:24))));sim.items.forEach(it=>{if(it.size!==isize){it.size=isize;it.el.style.fontSize=(isize-3)+'px';it.el.style.width=isize+'px';it.el.style.height=isize+'px';}});
+const perRow=Math.max(1,Math.floor((W-2)/isize));const needH=want.length?Math.max(124,Math.ceil(want.length/perRow)*isize+isize+6):124;const curH=stage.clientHeight||124;if(Math.abs(needH-curH)>2){const dh=needH-curH;stage.style.height=needH+'px';if(dh>0){sim.items.forEach(it=>{it.y+=dh;it.el.style.transform='translate('+it.x.toFixed(1)+'px,'+it.y.toFixed(1)+'px) rotate('+it.rot+'deg)';});}else{sim.items.forEach(it=>{it.rest=false;it.still=0;});changed=true;}}
+const pileH=cx=>{let h=0;for(const o of sim.items){if(Math.min(cx+isize,o.x+o.size)-Math.max(cx,o.x)>isize*0.3)h=Math.max(h,(stage.clientHeight||needH)-o.y);}return h;};
+let spawnN=0;want.forEach(key=>{if(have.has(key))return;const d=defs.find(x=>key.indexOf(x[0]+'#')===0);if(!d)return;const el=document.createElement('span');el.className='bc-room-item';el.textContent=roomEmoji(d);el.style.fontSize=(isize-3)+'px';el.style.width=isize+'px';el.style.height=isize+'px';stage.appendChild(el);let bx=Math.random()*Math.max(10,W-isize-2),bh=1e9;for(let t=0;t<6;t++){const cx=Math.random()*Math.max(10,W-isize-2);const hh=pileH(cx);if(hh<bh){bh=hh;bx=cx;}}const it={key,el,x:bx,y:-30-Math.random()*60-(spawnN>10?(spawnN-10)*7:0),vy:0,rot:Math.round(Math.random()*24-12),size:isize,rest:false,still:0};spawnN++;el.style.transform='translate('+it.x.toFixed(1)+'px,'+it.y.toFixed(1)+'px) rotate('+it.rot+'deg)';sim.items.push(it);changed=true;});if(changed)wakeRoomSim(sim);
 const roomEl=stage.closest('.bc-room');
-if(L[6]){const outEl=roomEl?roomEl.querySelector('[data-bc-room-out]'):null;const oit=defs[defs.length-1];const on=store[oit[0]]||0;const oh=on?'<div class="bc-room-icons">'+roomEmoji(oit).repeat(Math.min(on,20))+'</div>':'';if(outEl){outEl.style.display=on?'':'none';if(outEl._h!==oh){outEl._h=oh;outEl.innerHTML=oh;}}}};
+if(L[6]){const outEl=roomEl?roomEl.querySelector('[data-bc-room-out]'):null;const oit=defs[defs.length-1];const on=store[oit[0]]||0;const oh=on?'<div class="bc-room-icons">'+roomEmoji(oit).repeat(on)+'</div>':'';if(outEl){outEl.style.display=on?'':'none';if(outEl._h!==oh){outEl._h=oh;outEl.innerHTML=oh;}}}};
 const buildRooms=listEl=>{listEl.innerHTML=ROOM_LINES.map(L=>'<div class="bc-room '+L[1]+'">'+(L[6]?'<div class="bc-room-out" data-bc-room-out></div>':'')+'<div class="bc-room-stage" data-bc-stage="'+L[0]+'"></div></div>').join('');bcRoomsBuilt=true;};
 const renderRooms=()=>{const listEl=$('bcRoomsList');if(!listEl)return;if(!bcRoomsBuilt)buildRooms(listEl);ROOM_LINES.forEach(syncRoomLine);};
 window.addEventListener('resize',()=>{Object.values(roomSims).forEach(sim=>{sim.items.forEach(it=>{it.rest=false;it.still=0;});wakeRoomSim(sim);});});
@@ -716,7 +756,7 @@ let tickIdx=Math.floor(Math.random()*TICKER_LINES.length);const tickEl=$('bcTick
 setInterval(()=>{if(!tickEl||document.hidden)return;tickIdx++;let reduced=false;try{reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(_){}if(reduced){tickShow();return;}tickEl.classList.add('bc-tick-out');setTimeout(()=>{tickShow();tickEl.classList.remove('bc-tick-out');},160);},10000);
 const rainEl=$('bcRain');const rainTick=()=>{if(!rainEl||document.hidden)return;const target=Math.min(26,Math.round(3+4*Math.log10(1+Math.max(0,perSec()))));rainEl.style.setProperty('--bcfall',(rainEl.clientHeight+90)+'px');while(rainEl.childElementCount<target){const sp=document.createElement('span');sp.textContent='🧠';sp.style.left=(Math.random()*94).toFixed(1)+'%';sp.style.fontSize=(13+Math.random()*13).toFixed(0)+'px';sp.style.opacity=(0.22+Math.random()*0.33).toFixed(2);sp.style.animationDuration=(2.6+Math.random()*2.8).toFixed(2)+'s';sp.style.animationDelay=(-Math.random()*4).toFixed(2)+'s';rainEl.appendChild(sp);}while(rainEl.childElementCount>target)rainEl.firstElementChild.remove();};
 rainTick();setInterval(rainTick,700);
-const render=()=>{roll();renderHistory();const cf=curForm();markReached();trackFinal();checkTitles();$('bcChapu').textContent=fmt(s.chapu);const psNow=perSec();const psTxt=fmt1(psNow);$('bcPerSec').textContent=psTxt+'/秒';const cbEl=$('bcChapuBig');if(cbEl)cbEl.textContent=fmt(s.chapu);const pbEl=$('bcPerSecBig');if(pbEl)pbEl.textContent=psTxt;$('bcClickPower').textContent=fmt(clickPower()*(1+skillLv('click')));const opEl=$('bcOffPerSec');if(opEl)opEl.textContent=fmt1(offRateDisp())+'/秒';
+const render=()=>{roll();renderHistory();const cf=curForm();markReached();trackFinal();checkTitles();const psNow=perSec();const psTxt=fmt1(psNow);$('bcPerSec').textContent=psTxt+'/秒';const pbEl=$('bcPerSecBig');if(pbEl)pbEl.textContent=psTxt;$('bcClickPower').textContent=fmt(clickPower()*(1+skillLv('click')));const opEl=$('bcOffPerSec');if(opEl)opEl.textContent=fmt1(offRateDisp())+'/秒';
 const size=formSize(cf);const ak=cf.key+'|'+size;if(ak!==bcArtKey){bcArtKey=ak;const art=$('bcArt');art.style.width=size+'px';art.style.height=size+'px';art.innerHTML=artHTML(cf.form,size);art.style.animation=cf.prog>=10?'bcPulse 2.6s ease-in-out infinite':'none';}
 const hue=cf.route==='trunk'?340:ROUTES[cf.route].hue;const dk=cf.key;if(dk!==bcDecoKey){bcDecoKey=dk;const dc=$('bcDeco');dc.innerHTML=decoFor(cf);dc.style.setProperty('--bch',hue);}
 $('bcStageName').textContent='第'+cf.no+'形態：'+cf.form.n;
@@ -741,6 +781,7 @@ $('bcMissionsD').innerHTML=MD.map(m=>mrow(m,s.daily[m[2]],s.daily.claims.include
 $('bcMissionsW').innerHTML=MW.map(m=>mrow(m,s.weekly[m[2]],s.weekly.claims.includes(m[0]),'w')).join('');
 $('bcTitles').innerHTML=TITLES.map(t=>{const has=s.titles.includes(t[0]);const claimed=has&&(s.titleClaimed||[]).includes(t[0]);if(!has)return '<div class="bc-title locked"><b>🔒 '+t[1]+'</b>'+t[2]+'<div class="bc-muted">報酬：ガチャコイン '+t[5]+'</div></div>';if(claimed)return '<div class="bc-title got claimed"><b>🏆 '+t[1]+'</b>'+t[2]+'<div class="bc-muted">報酬：ガチャコイン '+t[5]+'（受取済み ✓）</div></div>';return '<div class="bc-title got" data-bc-title="'+t[0]+'" role="button" tabindex="0"><b>🏆 '+t[1]+'<span class="bc-title-badge">受取可能</span></b>'+t[2]+'<div class="bc-claim-hint">タップで報酬を受け取る：ガチャコイン '+t[5]+'</div></div>';}).join('');
 renderPrestige(cf);const pool=videoPool();const oid=osusumeId();let vv=null;if(s.drawnId&&s.drawnId!==oid)vv=pool.find(v=>v.id===s.drawnId)||null;if(!vv)vv=pool.find(v=>v.id===oid)||null;const vk=vv?vv.id+'|'+(s.watched.includes(vv.id)?1:0)+'|'+(vv.id===oid?1:0):'';if(vk!==bcOsusumeKey){bcOsusumeKey=vk;$('bcOsusume').innerHTML=vv?vcard(vv,'▶ 観てボーナスGET'):'';}
+const dbBtn=$('bcDrawBtn');if(dbBtn){const growEl=$('bcOsusume').querySelector('.bc-vcard .bc-grow');if(growEl){let vrow=growEl.querySelector('.bc-vbtn-row');const wEl=growEl.querySelector('.bc-watch');if(wEl&&!vrow){vrow=document.createElement('div');vrow.className='bc-vbtn-row';wEl.parentNode.insertBefore(vrow,wEl);vrow.appendChild(wEl);}if(vrow&&dbBtn.parentNode!==vrow)vrow.appendChild(dbBtn);}else{const homeEl=$('bcDrawHome');if(homeEl&&dbBtn.parentNode!==homeEl)homeEl.appendChild(dbBtn);}}
 
 $('bcMuteBtn').textContent=s.muted?'🔇':'🔊';renderShop();
 renderRooms();
@@ -750,6 +791,10 @@ const mb=$('bcMissionBtn');if(mb){let d2=mb.querySelector('.bc-dot');if(claimabl
 const bb=$('bcBoostBtn');if(bb){const blft=Math.max(0,(s.boostUntil||0)-Date.now());const bt=blft>0?'⚡ ブースト中 '+(blft>=3600000?Math.floor(blft/3600000)+'時間'+Math.round(blft%3600000/60000)+'分':Math.ceil(blft/60000)+'分'):'⚡ ブースト';if(bb.textContent!==bt)bb.textContent=bt;}
 if(s.offlineGain>0){const o=$('bcOffline');o.style.display='block';o.textContent='おかえりなさい！ いない間に脳が瞑想して '+fmt(s.offlineGain)+' ちゃぷ 集めてたよ。（放置生産は「瞑想・悟り」のアイテムが担当）';}else if(offlineMsg){const o=$('bcOffline');o.style.display='block';o.textContent=offlineMsg;}
 };
+let dispChapu=s.chapu,dispLastTs=0;
+const dispReduced=()=>{try{return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(_){return false;}};
+const dispTick=ts=>{const now=typeof ts==='number'?ts:performance.now();if(!dispLastTs)dispLastTs=now;const dt=Math.min(0.1,Math.max(0.001,(now-dispLastTs)/1000));dispLastTs=now;const target=s.chapu;if(dispReduced()||Math.abs(target-dispChapu)<0.6)dispChapu=target;else dispChapu+=(target-dispChapu)*Math.min(1,dt*6.5);const txt=fmt(dispChapu);const bEl1=$('bcChapuBig');if(bEl1&&bEl1.textContent!==txt)bEl1.textContent=txt;const bEl2=$('bcChapu');if(bEl2&&bEl2.textContent!==txt)bEl2.textContent=txt;bcRAF(dispTick);};
+bcRAF(dispTick);
 let bcShopKey='';
 const applyAura=()=>{const a=AURAS.find(x=>x[0]===s.aura);const art=$('bcArt'),btn=$('bcBrain');if(!art||!btn)return;if(a){art.style.filter='hue-rotate('+a[3]+'deg)';btn.style.boxShadow='0 10px 34px hsla('+a[3]+',95%,62%,.6)';}else{art.style.filter='';btn.style.boxShadow='';}};
 const renderShop=()=>{const bal=Number(localStorage.getItem('biwachapGachaCoins_v1')||0)||0;const cb=$('bcCoinBal');if(cb)cb.textContent=fmt(bal);const cb2=$('bcCoinBal2');if(cb2)cb2.textContent=fmt(bal);const left=Math.max(0,(s.boostUntil||0)-Date.now());const bs=$('bcBoostState');if(bs)bs.textContent=left>0?'⚡ ブースト中！ 残り約 '+(left>=3600000?Math.floor(left/3600000)+'時間'+Math.round(left%3600000/60000)+'分':Math.ceil(left/60000)+'分'):'ブーストは切れている';const bl=$('bcBoostList');if(bl){const bkey=BOOSTS.map(t=>(bal>=t[1]?1:0)).join('');if(bkey!==bcBoostKey){bcBoostKey=bkey;bl.innerHTML=BOOSTS.map(t=>'<div class="bc-row"><div class="bc-grow"><b>'+(t[0]>=60?(t[0]/60)+'時間':t[0]+'分')+'</b><div class="bc-muted">ちゃぷの生産が2倍になる</div></div><button class="bc-buy" data-bc-boost="'+t[0]+':'+t[1]+'" type="button" '+(bal<t[1]?'disabled':'')+'>'+fmt(t[1])+' コイン</button></div>').join('');}}const key=s.aura+'|'+s.ownedAuras.join(',')+'|'+AURAS.map(a=>bal>=a[2]?1:0).join('');if(key!==bcShopKey){bcShopKey=key;const rows=AURAS.map(a=>{const owned=s.ownedAuras.includes(a[0]);const active=s.aura===a[0];return '<div class="bc-row"><div class="bc-grow"><b>'+a[1]+'</b><div class="bc-muted">脳のオーラの色が変わる（見た目だけ）</div></div>'+(active?'<span class="bc-muted">装備中</span>':owned?'<button class="bc-buy" data-bc-aura="'+a[0]+'" type="button">装備する</button>':'<button class="bc-buy" data-bc-aura="'+a[0]+'" type="button" '+(bal<a[2]?'disabled':'')+'>'+fmt(a[2])+'コインで解放</button>')+'</div>';}).join('');const au=$('bcAuras');if(au)au.innerHTML=(s.aura?'<div class="bc-row"><div class="bc-grow"><b>🌈 ノーマル</b><div class="bc-muted">オーラを外す</div></div><button class="bc-buy" data-bc-aura="" type="button">外す</button></div>':'')+rows;}applyAura();};
