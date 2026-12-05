@@ -15,10 +15,10 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-gacha-btn{flex:none;display:inline-block;background:#ffd166;color:#17323a;font-weight:800;font-size:.85rem;line-height:1.25;text-decoration:none;border-radius:999px;padding:8px 14px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,40,50,.30);touch-action:manipulation}
 .bc-gacha-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,40,50,.30)}
 @media (max-width:640px){.bc-head-row{flex-wrap:wrap}.bc-gacha-btn{margin-left:auto;font-size:.78rem;padding:7px 12px}.bc-site-head p{font-size:min(.85rem,2.85vw);letter-spacing:-.01em}}
-.bc-tabs{display:flex;gap:5px;max-width:560px;margin:10px auto 0;padding:0 18px;align-items:flex-end}
-.bc-tab{flex:1;border:none;background:#1b4350;color:#a9cdd6;border-radius:13px 15px 0 0;padding:8px 6px 10px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;touch-action:manipulation;white-space:nowrap}
-.bc-tab.on{background:#eafcff;color:#17323a;border-color:#eafcff;padding:11px 6px 13px;font-size:1rem}
-@media (max-width:480px){.bc-tab{font-size:.8rem;padding:7px 3px 9px}.bc-tab.on{font-size:.88rem;padding:10px 3px 12px}}
+.bc-tabs{display:flex;gap:8px;max-width:560px;margin:12px auto 0;padding:0 18px;align-items:flex-end}
+.bc-tab{flex:1;border:none;background:#1b4350;color:#a9cdd6;border-radius:16px 18px 0 0;padding:12px 8px 14px;font-size:1.05rem;font-weight:700;cursor:pointer;font-family:inherit;touch-action:manipulation;white-space:nowrap}
+.bc-tab.on{background:#eafcff;color:#17323a;border-color:#eafcff;padding:15px 8px 17px;font-size:1.18rem}
+@media (max-width:480px){.bc-tab{font-size:.92rem;padding:10px 4px 12px}.bc-tab.on{font-size:1.02rem;padding:13px 4px 15px}}
 .bc-wrap{max-width:592px;margin:0 auto;padding:0 6px 26px}
 .bc-tabpanel{display:none}
 .bc-tabpanel.on{display:block}
@@ -64,7 +64,9 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-claim{border:none;border-radius:10px;background:#ff9f1c;color:#fff;font-weight:700;padding:8px 10px;cursor:pointer;white-space:nowrap}
 .bc-claim:disabled{background:#d8d8d8;cursor:not-allowed}
 .bc-muted{font-size:.78rem;color:#5a7680}
-.bc-vcard{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px;margin-top:5px}
+.bc-vcard{background:#fff;border-radius:12px;padding:8px;margin-top:5px}
+.bc-vtop{display:flex;gap:10px;align-items:flex-start}
+.bc-vcard .bc-grow{flex:1;min-width:0}
 .bc-vcard img{width:118px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#dfe}
 .bc-vtitle{font-size:.85rem;font-weight:700;line-height:1.35}
 .bc-badge{display:inline-block;background:#e2548f;color:#fff;border-radius:999px;font-size:.65rem;padding:2px 7px;margin-right:4px;vertical-align:1px}
@@ -269,8 +271,10 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 
 .bc-right{display:contents}
 .bc-foot-in{display:none}
-.bc-vbtn-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px}
-.bc-vbtn-row .bc-watch{margin-top:0}
+.bc-vbtn-row{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-top:8px}
+.bc-vbtn-row .bc-watch{margin-top:0;padding:7px 9px}
+.bc-vbtn-row .bc-buy{font-size:.88rem;padding:8px 9px}
+@media (max-width:380px){.bc-vbtn-row{flex-wrap:wrap}}
 body.bc-con{overflow:hidden}
 @media (max-width:1023px){
 body.bc-con{display:flex;flex-direction:column;height:100vh;height:100dvh}
@@ -289,7 +293,7 @@ body.bc-con #bcPanelClicker{flex:1 1 auto;min-height:0}
 body.bc-con #bcPanelClicker #bcModal{height:100%}
 body.bc-con #bcPanelClicker .bc-panel{height:100%;grid-template-rows:auto minmax(0,1fr);align-items:stretch}
 body.bc-con #bcModal .bc-offline{grid-row:1}
-body.bc-con #bcModal .bc-left{grid-row:2;position:static;max-height:none;height:100%;min-height:0;align-self:stretch}
+body.bc-con #bcModal .bc-left{grid-row:2;position:relative;max-height:none;height:100%;min-height:0;align-self:stretch}
 body.bc-con #bcModal .bc-right{display:block;grid-column:2;grid-row:2;overflow-y:auto;overscroll-behavior:contain;min-height:0;align-self:stretch;scrollbar-width:thin;padding-right:2px}
 body.bc-con #bcModal .bc-right .bc-sec:first-child{margin-top:0}
 body.bc-con .bc-site-foot{display:none}
@@ -729,7 +733,7 @@ const checkTitles=()=>{const cf=curForm();const vals={prog:cf.prog,clicks:s.clic
 const videoPool=()=>{let a=[];try{a=window.biwachapGetAllVideos?.()||[];}catch(_){}if(!Array.isArray(a)||!a.length){const map=new Map();document.querySelectorAll('.video-card').forEach(c=>{const l=c.querySelector('.watch');if(!l||!l.dataset.videoId)return;map.set(l.dataset.videoId,{id:l.dataset.videoId,title:c.querySelector('.video-title')?.textContent||'動画',url:l.href,genre:c.querySelector('.genre-tag')?.textContent||'',platform:l.href.includes('nicovideo')?'niconico':'youtube'});});a=[...map.values()];}return a.filter(v=>v.platform==='youtube'||/youtube\.com|youtu\.be/.test(v.url||''));};
 const osusumeId=()=>window.BC_OSUSUME_ID||'';
 const bonusFor=v=>{let b=50+curForm().prog*25+perSec()*30;let tags='';if(!s.watched.includes(v.id)){b*=3;tags='未視聴3倍！';}if(v.id&&v.id===osusumeId()){const m=1.5+0.25*skillLv('luck');b*=m;tags+=' おすすめ'+m.toFixed(2).replace(/0$/,'')+'倍！';}return{amount:Math.floor(b*(1+0.3*skillLv('vid'))*(1+goodsBonus())),tags};};
-const vcard=(v,btnLabel)=>{const unwatched=!s.watched.includes(v.id);const isO=v.id===osusumeId();return '<div class="bc-vcard"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><div class="bc-grow"><div class="bc-vtitle">'+(isO?'<span class="bc-badge osusume">今日のおすすめ</span>':'')+(unwatched?'<span class="bc-badge">未視聴</span>':'')+v.title.replace(/</g,'&lt;')+'</div><div class="bc-muted">'+(v.genre||'')+'</div><a class="bc-watch" href="'+v.url+'" target="_blank" rel="noopener" data-bc-watch="'+v.id+'">'+btnLabel+'</a></div></div>';};
+const vcard=(v,btnLabel)=>{const unwatched=!s.watched.includes(v.id);const isO=v.id===osusumeId();return '<div class="bc-vcard"><div class="bc-vtop"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><div class="bc-grow"><div class="bc-vtitle">'+(isO?'<span class="bc-badge osusume">今日のおすすめ</span>':'')+(unwatched?'<span class="bc-badge">未視聴</span>':'')+v.title.replace(/</g,'&lt;')+'</div><div class="bc-muted">'+(v.genre||'')+'</div></div></div><div class="bc-vbtn-row"><a class="bc-watch" href="'+v.url+'" target="_blank" rel="noopener" data-bc-watch="'+v.id+'">'+btnLabel+'</a></div></div>';};
 let lastFormKey=curForm().key;
 let bcOsusumeKey=null,bcArtKey='',bcDecoKey='';
 const decoFor=cf=>{const fam=cf.route==='trunk'?'✨':ROUTES[cf.route].fam;const n=Math.min(2+Math.floor(cf.prog/3),8);const pos=[[8,6],[82,4],[4,44],[88,40],[12,78],[80,76],[46,0],[50,88]];let h='';for(let k=0;k<n;k++){const p=pos[k%pos.length];h+='<span style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(k*0.35)+'s">'+(k%3===2?'✨':fam)+'</span>';}if(cf.final)h+='<span class="bc-crown" style="left:calc(50% - 15px);top:-16px">👑</span>';return h;};
@@ -780,8 +784,8 @@ const mrow=(m,prog,claimed,scope)=>{const done=prog>=m[3];return '<div class="bc
 $('bcMissionsD').innerHTML=MD.map(m=>mrow(m,s.daily[m[2]],s.daily.claims.includes(m[0]),'d')).join('');
 $('bcMissionsW').innerHTML=MW.map(m=>mrow(m,s.weekly[m[2]],s.weekly.claims.includes(m[0]),'w')).join('');
 $('bcTitles').innerHTML=TITLES.map(t=>{const has=s.titles.includes(t[0]);const claimed=has&&(s.titleClaimed||[]).includes(t[0]);if(!has)return '<div class="bc-title locked"><b>🔒 '+t[1]+'</b>'+t[2]+'<div class="bc-muted">報酬：ガチャコイン '+t[5]+'</div></div>';if(claimed)return '<div class="bc-title got claimed"><b>🏆 '+t[1]+'</b>'+t[2]+'<div class="bc-muted">報酬：ガチャコイン '+t[5]+'（受取済み ✓）</div></div>';return '<div class="bc-title got" data-bc-title="'+t[0]+'" role="button" tabindex="0"><b>🏆 '+t[1]+'<span class="bc-title-badge">受取可能</span></b>'+t[2]+'<div class="bc-claim-hint">タップで報酬を受け取る：ガチャコイン '+t[5]+'</div></div>';}).join('');
-renderPrestige(cf);const pool=videoPool();const oid=osusumeId();let vv=null;if(s.drawnId&&s.drawnId!==oid)vv=pool.find(v=>v.id===s.drawnId)||null;if(!vv)vv=pool.find(v=>v.id===oid)||null;const vk=vv?vv.id+'|'+(s.watched.includes(vv.id)?1:0)+'|'+(vv.id===oid?1:0):'';if(vk!==bcOsusumeKey){bcOsusumeKey=vk;$('bcOsusume').innerHTML=vv?vcard(vv,'▶ 観てボーナスGET'):'';}
-const dbBtn=$('bcDrawBtn');if(dbBtn){const growEl=$('bcOsusume').querySelector('.bc-vcard .bc-grow');if(growEl){let vrow=growEl.querySelector('.bc-vbtn-row');const wEl=growEl.querySelector('.bc-watch');if(wEl&&!vrow){vrow=document.createElement('div');vrow.className='bc-vbtn-row';wEl.parentNode.insertBefore(vrow,wEl);vrow.appendChild(wEl);}if(vrow&&dbBtn.parentNode!==vrow)vrow.appendChild(dbBtn);}else{const homeEl=$('bcDrawHome');if(homeEl&&dbBtn.parentNode!==homeEl)homeEl.appendChild(dbBtn);}}
+renderPrestige(cf);const pool=videoPool();const oid=osusumeId();let vv=null;if(s.drawnId&&s.drawnId!==oid)vv=pool.find(v=>v.id===s.drawnId)||null;if(!vv)vv=pool.find(v=>v.id===oid)||null;const vk=vv?vv.id+'|'+(s.watched.includes(vv.id)?1:0)+'|'+(vv.id===oid?1:0):'';if(vk!==bcOsusumeKey){const dbPre=$('bcDrawBtn');const homePre=$('bcDrawHome');if(dbPre&&homePre&&$('bcOsusume').contains(dbPre))homePre.appendChild(dbPre);bcOsusumeKey=vk;$('bcOsusume').innerHTML=vv?vcard(vv,'▶ 観てボーナスGET'):'';}
+const dbBtn=$('bcDrawBtn');if(dbBtn){const vrow=$('bcOsusume').querySelector('.bc-vcard .bc-vbtn-row');if(vrow){if(dbBtn.parentNode!==vrow)vrow.appendChild(dbBtn);}else{const homeEl=$('bcDrawHome');if(homeEl&&dbBtn.parentNode!==homeEl)homeEl.appendChild(dbBtn);}}
 
 $('bcMuteBtn').textContent=s.muted?'🔇':'🔊';renderShop();
 renderRooms();
