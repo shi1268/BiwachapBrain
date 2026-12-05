@@ -10,14 +10,14 @@
 body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;background:linear-gradient(180deg,#0e2a33,#123a44 55%,#0e2a33);color:#17323a;min-height:100vh}
 .bc-site-head{max-width:560px;margin:0 auto;padding:18px 14px 4px;text-align:left;color:#eafcff}
 .bc-site-head h1{margin:0;font-size:clamp(1.05rem,5.8vw,1.5rem);line-height:1.3;white-space:nowrap}
-.bc-site-head p{margin:6px 0 0;font-size:.85rem;color:#bfe3ea;line-height:1.5;white-space:nowrap}
+.bc-site-head p{margin:0;flex:0 1 auto;font-size:.85rem;color:#bfe3ea;line-height:1.5;white-space:nowrap}
 .bc-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .bc-gacha-btn{flex:none;display:inline-block;background:#ffd166;color:#17323a;font-weight:800;font-size:.85rem;line-height:1.25;text-decoration:none;border-radius:999px;padding:8px 14px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,40,50,.30);touch-action:manipulation}
 .bc-gacha-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,40,50,.30)}
 @media (max-width:640px){.bc-head-row{flex-wrap:wrap}.bc-gacha-btn{margin-left:auto;font-size:.78rem;padding:7px 12px}.bc-site-head p{font-size:min(.85rem,2.85vw);letter-spacing:-.01em}}
-.bc-tabs{display:flex;gap:5px;max-width:560px;margin:14px auto 0;padding:0 18px;align-items:flex-end}
-.bc-tab{flex:1;border:1px solid rgba(234,252,255,.22);border-bottom:none;background:#1b4350;color:#a9cdd6;border-radius:13px 15px 0 0;padding:8px 6px 10px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;touch-action:manipulation;white-space:nowrap;box-shadow:inset 0 2px 0 rgba(234,252,255,.07)}
-.bc-tab.on{background:#eafcff;color:#17323a;border-color:#eafcff;padding:11px 6px 13px;font-size:1rem;box-shadow:0 -4px 12px rgba(0,40,50,.20)}
+.bc-tabs{display:flex;gap:5px;max-width:560px;margin:10px auto 0;padding:0 18px;align-items:flex-end}
+.bc-tab{flex:1;border:none;background:#1b4350;color:#a9cdd6;border-radius:13px 15px 0 0;padding:8px 6px 10px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;touch-action:manipulation;white-space:nowrap}
+.bc-tab.on{background:#eafcff;color:#17323a;border-color:#eafcff;padding:11px 6px 13px;font-size:1rem}
 @media (max-width:480px){.bc-tab{font-size:.8rem;padding:7px 3px 9px}.bc-tab.on{font-size:.88rem;padding:10px 3px 12px}}
 .bc-wrap{max-width:592px;margin:0 auto;padding:0 6px 26px}
 .bc-tabpanel{display:none}
@@ -28,8 +28,8 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 #bcZukanClose{display:none}
 .bc-site-foot{max-width:560px;margin:0 auto;padding:0 14px 28px;text-align:center;color:#9fc6cf;font-size:.78rem;line-height:1.7}
 .bc-site-foot a{color:#ffd166;font-weight:700}
-@media (min-width:1024px){.bc-site-head{max-width:1120px;padding:22px 14px 6px}.bc-site-head h1{font-size:1.85rem}.bc-tabs{max-width:1120px}.bc-wrap{max-width:1152px;padding:2px 16px 36px}.bc-site-foot{max-width:1120px}#bcPanelHistory .bc-panel{max-width:920px}}
-@media (min-width:1280px){.bc-site-head{max-width:1460px}.bc-tabs{max-width:1460px}.bc-wrap{max-width:1492px}.bc-site-foot{max-width:1460px}}
+@media (min-width:1024px){.bc-site-head{max-width:1120px;padding:22px 14px 6px}.bc-site-head h1{font-size:1.85rem}.bc-tabs{max-width:1120px}.bc-wrap{max-width:1152px;padding:0 16px 36px}.bc-site-foot{max-width:1120px}#bcPanelHistory .bc-panel{max-width:1120px}}
+@media (min-width:1280px){.bc-site-head{max-width:1460px}.bc-tabs{max-width:1460px}.bc-wrap{max-width:1492px}.bc-site-foot{max-width:1460px}#bcPanelHistory .bc-panel{max-width:1460px}}
 
 #bcModal{position:fixed;inset:0;background:rgba(10,30,35,.55);display:none;align-items:flex-start;justify-content:center;z-index:9990;overflow-y:auto;padding:18px 10px}
 #bcModal.show{display:flex}
@@ -40,15 +40,15 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .bc-stat{background:#fff;border-radius:12px;padding:7px 11px;font-weight:700;box-shadow:0 2px 0 rgba(23,50,58,.12);font-size:.92rem}
 .bc-stat small{display:block;font-weight:400;font-size:.68rem;color:#5a7680}
-.bc-brain-area{position:relative;text-align:center;padding:5px 0 0}
-#bcBrain{border:none;background:radial-gradient(circle at 50% 42%,#fff 0%,#ffeef7 55%,#ffd9ec 100%);border-radius:50%;cursor:pointer;line-height:1;padding:18px;transition:transform .08s ease;box-shadow:0 10px 24px rgba(214,90,150,.25);touch-action:manipulation}
+.bc-brain-area{position:relative;text-align:center;padding:5px 0 0;display:flex;flex-direction:column;align-items:center}
+#bcBrain{border:none;background:none;border-radius:0;cursor:pointer;line-height:1;padding:10px;transition:transform .08s ease;box-shadow:none;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center}
 .bc-buy,.bc-claim,.bc-close,.bc-ztab,.bc-zcell,.bc-watch,#bcOpenBtn{touch-action:manipulation}
 #bcBrain:active{transform:scale(.93)}
 .bc-art{position:relative;margin:0 auto;transition:width .45s ease,height .45s ease}
 .bc-art span{position:absolute;line-height:1;white-space:nowrap}
 .bc-stage-name{font-weight:800;font-size:1.05rem;margin-top:4px}
 .bc-route-name{font-size:.8rem;font-weight:700;color:#2a7d8c}
-.bc-progress{height:10px;background:#d7ecec;border-radius:999px;overflow:hidden;margin:6px 6px 2px}
+.bc-progress{height:10px;background:#d7ecec;border-radius:999px;overflow:hidden;margin:6px 6px 2px;width:calc(100% - 12px)}
 .bc-progress>i{display:block;height:100%;background:linear-gradient(90deg,#37c978,#2fb9c9);border-radius:999px;transition:width .3s ease}
 .bc-next{font-size:.75rem;color:#5a7680;text-align:center}
 .bc-forecast{font-size:.78rem;color:#a3541e;text-align:center;margin-top:3px;min-height:1em}
@@ -64,12 +64,12 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-claim{border:none;border-radius:10px;background:#ff9f1c;color:#fff;font-weight:700;padding:8px 10px;cursor:pointer;white-space:nowrap}
 .bc-claim:disabled{background:#d8d8d8;cursor:not-allowed}
 .bc-muted{font-size:.78rem;color:#5a7680}
-.bc-vcard{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:9px;margin-top:6px}
+.bc-vcard{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px;margin-top:5px}
 .bc-vcard img{width:118px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#dfe}
 .bc-vtitle{font-size:.85rem;font-weight:700;line-height:1.35}
 .bc-badge{display:inline-block;background:#e2548f;color:#fff;border-radius:999px;font-size:.65rem;padding:2px 7px;margin-right:4px;vertical-align:1px}
 .bc-badge.osusume{background:#ff9f1c}
-.bc-watch{display:inline-block;margin-top:6px;background:#e2548f;color:#fff;text-decoration:none;font-weight:700;border-radius:9px;padding:7px 11px;font-size:.85rem}
+.bc-watch{display:inline-block;margin-top:5px;background:#e2548f;color:#fff;text-decoration:none;font-weight:700;border-radius:9px;padding:7px 11px;font-size:.85rem}
 .bc-titles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}
 .bc-title{background:#fff;border-radius:10px;padding:7px 8px;font-size:.8rem}
 .bc-title.locked{opacity:.45}
@@ -196,7 +196,7 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 #bcModal .bc-left{grid-column:1;grid-row:span 30;position:sticky;top:14px;align-self:start}
 #bcModal .bc-stats{margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr}
 #bcModal .bc-sec{grid-column:2;margin-top:0}
-#bcBrain{padding:22px}
+#bcBrain{padding:14px}
 .bc-zgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .bc-zsec{padding:16px 20px}
 .bc-zm-window{max-width:640px}
@@ -235,12 +235,12 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-zsec-world h3{color:#1d6b7a;border-bottom:2px solid #b9d8d2;padding-bottom:6px}
 .bc-zsec-rel{background:linear-gradient(180deg,#ffffff,#f4faf8);border:1px solid #cfe3e0}
 .bc-zsec-rel h3{color:#1d6b7a;border-bottom:2px solid #cfe3e0;padding-bottom:6px}
-.bc-zsec-story{background:linear-gradient(180deg,#f8edd3,#f2e3ba);border:1px solid #c9ab72;color:#4a3a22;font-family:"Hiragino Mincho ProN","YuMincho","Yu Mincho","Noto Serif JP",serif;box-shadow:inset 0 0 24px rgba(160,120,50,.15),0 3px 0 rgba(120,85,30,.15)}
+.bc-zsec-story{background:linear-gradient(180deg,#f8edd3,#f2e3ba);border:1px solid #c9ab72;color:#38280f;font-family:"Hiragino Mincho ProN","YuMincho","Yu Mincho","Noto Serif JP",serif;box-shadow:inset 0 0 24px rgba(160,120,50,.15),0 3px 0 rgba(120,85,30,.15)}
 .bc-zsec-story h3{color:#7c4d16;letter-spacing:.06em;border-bottom:3px double #a97e35;padding-bottom:6px;text-align:center}
-.bc-zsec-story .bc-zchap{color:#8a5a1e}
-.bc-zsec-story p{border-bottom:1px dashed rgba(140,95,35,.35);padding-bottom:10px}
+.bc-zsec-story .bc-zchap{color:#6e4410}
+.bc-zsec-story p{border-bottom:1px dashed rgba(140,95,35,.35);padding-bottom:10px;font-weight:600;color:#38280f}
 .bc-zsec-story p:last-child{border-bottom:none;padding-bottom:0}
-.bc-zsec-story .bc-hist-note{color:#7a6238}
+.bc-zsec-story .bc-hist-note{color:#5f4a24;font-weight:600}
 @media (min-width:1024px){
 #bcModal .bc-left{max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #bcZukan .bc-panel{margin-left:auto;margin-right:auto}
@@ -253,26 +253,33 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 #bcZukan .bc-panel{max-width:1460px}
 .bc-zgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 }
+
+.bc-art img.bc-emo{position:absolute;line-height:1;object-fit:contain}
+.bc-mute-btn{flex:none;border:none;background:#17323a;color:#fff;border-radius:999px;width:36px;height:36px;font-size:1rem;cursor:pointer;box-shadow:0 3px 0 rgba(0,40,50,.30);touch-action:manipulation;line-height:1;padding:0}
+.bc-mission-btn{position:relative;display:block;width:100%;margin:0 0 10px;border:none;border-radius:14px;background:linear-gradient(90deg,#ff9f1c,#e2548f);color:#fff;font-weight:800;font-size:1rem;padding:12px 14px;cursor:pointer;box-shadow:0 4px 0 rgba(160,60,20,.45),0 8px 18px rgba(226,84,143,.35);font-family:inherit;touch-action:manipulation;transition:transform .15s ease-out}
+.bc-mission-btn:active{transform:scale(.96)}
+.bc-sec-video{padding-bottom:8px}
+.bc-title.got{background:linear-gradient(180deg,#ffffff,#e7f5ef);border:2px solid #a9cdc2;box-shadow:0 3px 0 #9fc6bd,0 7px 14px rgba(23,50,58,.16);cursor:pointer;transition:transform .15s ease-out,box-shadow .15s ease-out}
+.bc-title.got:active{transform:translateY(2px) scale(.96);box-shadow:0 1px 0 #9fc6bd,0 2px 5px rgba(23,50,58,.16)}
+.bc-title.got.claimed{cursor:default;opacity:.7}
+.bc-title-badge{display:inline-block;background:#e32636;color:#fff;border-radius:999px;font-size:.62rem;padding:1px 7px;font-weight:800;margin-left:5px;vertical-align:2px}
+.bc-claim-hint{color:#d13d7e;font-weight:800;font-size:.74rem;margin-top:2px}
+
+@media (max-width:1279px){.bc-head-row{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<header class="bc-site-head"><div class="bc-head-row"><h1>琵琶ちゃぷ 🧠クリッカー＆脳図鑑</h1><a class="bc-gacha-btn" href="https://shi1268.github.io/Biwachap15gacha/">🎰 今日の琵琶ちゃぷおすすめ動画ガチャへ</a></div><p>脳を育てる分岐進化クリッカー。ガチャサイトとコイン・セーブ共有。</p></header>
+<header class="bc-site-head"><div class="bc-head-row"><h1>琵琶ちゃぷ 🧠クリッカー＆脳図鑑</h1><p>脳を育てる分岐進化クリッカー。ガチャサイトとコイン・セーブ共有。</p><a class="bc-gacha-btn" href="https://shi1268.github.io/Biwachap15gacha/">🎰 今日の琵琶ちゃぷおすすめ動画ガチャへ</a><button class="bc-mute-btn" id="bcMuteBtn" type="button" title="効果音オン/オフ">🔊</button></div></header>
 <nav class="bc-tabs"><button class="bc-tab on" id="bcTabClicker" type="button">🧠 クリッカー</button><button class="bc-tab" id="bcTabZukan" type="button">📖 脳図鑑</button><button class="bc-tab" id="bcTabHistory" type="button">📜 歴史</button></nav>
 <div class="bc-wrap">
 <div class="bc-tabpanel on" id="bcPanelClicker">
 <div id="bcModal" aria-hidden="true">
   <div class="bc-panel">
-    <div class="bc-head">
-      <h2>🧠 脳クリッカー</h2>
-      <div>
-        <button class="bc-close" id="bcMuteBtn" type="button" title="効果音オン/オフ">🔊</button>
-        <button class="bc-close" id="bcCloseBtn" type="button">✕</button>
-      </div>
-    </div>
     <div class="bc-offline" id="bcOffline"></div>
     <div class="bc-left">
     <div class="bc-rain" id="bcRain" aria-hidden="true"></div>
     <div class="bc-bigcount"><div class="bc-bigcount-num"><span id="bcChapuBig">0</span> ちゃぷ</div><div class="bc-bigcount-sub">毎秒 <span id="bcPerSecBig">0.0</span> ちゃぷ</div></div>
+    <button class="bc-mission-btn" id="bcMissionBtn" type="button">📅 ミッション</button>
     <div class="bc-stats">
       <div class="bc-stat"><small>ちゃぷ</small><span id="bcChapu">0</span></div>
       <div class="bc-stat"><small>生産/秒（開いてる間）</small><span id="bcPerSec">0</span></div>
@@ -280,24 +287,23 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
       <div class="bc-stat"><small>1タップ</small><span id="bcClickPower">1</span></div>
     </div>
     <div class="bc-brain-area" id="bcBrainArea">
-      <div class="bc-brain-wrap"><button id="bcBrain" type="button" aria-label="脳をクリック"><div class="bc-art" id="bcArt"></div></button><button id="bcPrestigeBtn" type="button" style="display:none">🌟 転生</button></div>
-      <div class="bc-deco" id="bcDeco"></div>
+      <div class="bc-brain-wrap"><button id="bcBrain" type="button" aria-label="脳をクリック"><div class="bc-art" id="bcArt"></div></button><button id="bcPrestigeBtn" type="button" style="display:none">🌟 転生</button><div class="bc-deco" id="bcDeco"></div></div>
       <div class="bc-stage-name" id="bcStageName">たね脳</div>
       <div class="bc-route-name" id="bcRouteName"></div>
       <div class="bc-progress"><i id="bcProgressBar"></i></div>
       <div class="bc-next" id="bcNextText"></div>
       <div class="bc-forecast" id="bcForecast"></div>
-      <div class="bc-quick"><button class="bc-buy" id="bcZukanBtn" type="button">🔍 この🧠を調べる</button><button class="bc-buy" id="bcBoostBtn" type="button">⚡ ブースト</button><button class="bc-buy" id="bcMissionBtn" type="button">📅 ミッション</button></div>
+      <div class="bc-quick"><button class="bc-buy" id="bcZukanBtn" type="button">🔍 この🧠を調べる</button><button class="bc-buy" id="bcBoostBtn" type="button">⚡ ブースト</button></div>
       <div style="margin-top:5px"><span class="bc-muted" id="bcDexCount"></span></div>
     </div>
     </div>
     <div class="bc-rooms" id="bcRooms"><div class="bc-ticker" id="bcTicker"><span class="bc-ticker-label">📰 ちゃぷ大陸ニュース</span><span class="bc-ticker-text" id="bcTickerText"></span></div><div id="bcRoomsList"></div></div>
 
-    <div class="bc-sec">
+    <div class="bc-sec bc-sec-video">
       <h3>🎬 動画ボーナス</h3>
       <div class="bc-muted">琵琶ちゃぷの動画を観ると、脳に栄養が届いて ちゃぷ がドッと増える。未視聴は3倍、今日のおすすめはさらに1.5倍（スキルで最大2倍）。</div>
       <div id="bcOsusume"></div>
-      <div style="margin-top:5px"><button class="bc-buy" id="bcDrawBtn" type="button">🎲 他の動画を引く</button></div>
+      <div style="margin-top:3px"><button class="bc-buy" id="bcDrawBtn" type="button">🎲 他の動画を引く</button></div>
     </div>
 
     <div class="bc-sec">
@@ -325,12 +331,6 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
       <div id="bcMeds"></div>
       </div>
     </div>
-    <div class="bc-sec">
-      <h3>🛒 ショップ（ガチャコイン）</h3>
-      <div class="bc-muted">所持ガチャコイン：<span id="bcCoinBal">0</span> 枚</div>
-      <div class="bc-muted" style="margin-top:6px">⚡ ちゃぷブーストは、🧠の近くの「⚡ ブースト」ボタンから買えるよ。</div>
-      <div id="bcAuras"></div>
-    </div>
 
     <div class="bc-sec">
       <h3>🏆 称号</h3>
@@ -342,16 +342,17 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
       <div id="bcPrestigeInfo"></div>
       <div id="bcSkillTree"></div>
     </div>
+    <div class="bc-sec">
+      <h3>🛒 ショップ（ガチャコイン）</h3>
+      <div class="bc-muted">所持ガチャコイン：<span id="bcCoinBal">0</span> 枚</div>
+      <div id="bcAuras"></div>
+    </div>
   </div>
 </div>
 </div>
 <div class="bc-tabpanel" id="bcPanelZukan">
 <div id="bcZukan" aria-hidden="true">
   <div class="bc-panel">
-    <div class="bc-head">
-      <h2>📖 脳図鑑</h2>
-      <button class="bc-close" id="bcZukanClose" type="button">✕</button>
-    </div>
     <div class="bc-muted" id="bcZukanSummary"></div>
     <div class="bc-ztabs" id="bcZukanTabs"></div>
     <div class="bc-zgrid" id="bcZukanGrid"></div>
@@ -361,9 +362,6 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 </div>
 <div class="bc-tabpanel" id="bcPanelHistory">
 <div class="bc-panel" style="margin:0 auto">
-    <div class="bc-head">
-      <h2>📜 ちゃぷ大陸の歴史と世界観</h2>
-    </div>
 <div class="bc-zsec bc-zsec-world">
 <h3>🌍 世界観 ― ちゃぷ大陸と分岐の仕組み</h3>
 <p>ちゃぷ大陸に棲む「脳類（のうるい）」の観察記録。共通の祖先から分かれた彼らは、暮らす環境によって姿を大きく変え、蜂のような姿にも、鉢植えに実る姿にも、やがて神と呼ばれる姿にまでなる。本図鑑では全83形態を収録する。</p>
@@ -407,7 +405,7 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 <div id="bcFinalFx" aria-hidden="true"></div>
 <div id="bcFinalModal" aria-hidden="true"><div class="bc-fm-window"><button class="bc-close" id="bcFinalModalClose" type="button">✕</button><div id="bcFinalModalBody"></div></div></div>
 <div class="bc-gmodal" id="bcBoostModal" aria-hidden="true"><div class="bc-gm-window"><button class="bc-close bc-gm-close" data-bc-gclose type="button">✕</button><h4 class="bc-gm-title">⚡ ちゃぷブースト</h4><div class="bc-muted">買った時間だけ、ちゃぷの生産が2倍になる（買い足すと残り時間に加算される）。支払いはガチャコイン。</div><div class="bc-muted" style="margin-top:6px">所持ガチャコイン：<span id="bcCoinBal2">0</span> 枚</div><div class="bc-muted" id="bcBoostState"></div><div id="bcBoostList"></div></div></div>
-<div class="bc-gmodal" id="bcMissionModal" aria-hidden="true"><div class="bc-gm-window"><button class="bc-close bc-gm-close" data-bc-gclose type="button">✕</button><h4 class="bc-gm-title">📅 ミッション（報酬：ガチャコイン）</h4><div class="bc-muted">報酬のガチャコインは、サイトのガチャで使えるコインにそのまま入るよ。称号の獲得でももらえるよ。</div><div class="bc-muted" style="margin-top:8px">デイリー（毎日リセット）</div><div id="bcMissionsD"></div><div class="bc-muted" style="margin-top:8px">ウィークリー（月曜リセット）</div><div id="bcMissionsW"></div></div></div>
+<div class="bc-gmodal" id="bcMissionModal" aria-hidden="true"><div class="bc-gm-window"><button class="bc-close bc-gm-close" data-bc-gclose type="button">✕</button><h4 class="bc-gm-title">📅 ミッション（報酬：ガチャコイン）</h4><div class="bc-muted">報酬のガチャコインは、サイトのガチャで使えるコインにそのまま入るよ。称号は達成したら、称号欄でタップして受け取れるよ。</div><div class="bc-muted" style="margin-top:8px">デイリー（毎日リセット）</div><div id="bcMissionsD"></div><div class="bc-muted" style="margin-top:8px">ウィークリー（月曜リセット）</div><div id="bcMissionsW"></div></div></div>
 <div class="bc-gmodal" id="bcPrestigeModal" aria-hidden="true"><div class="bc-gm-window"><button class="bc-close bc-gm-close" data-bc-gclose type="button">✕</button><div id="bcPrestigeModalBody"></div></div></div>
 </div>
 <footer class="bc-site-foot">このサイトは〖琵琶ちゃぷ〗なな湖（@nanaco775）の非公式ファンサイトです。<br><a href="https://shi1268.github.io/Biwachap15gacha/">動画ガチャ</a> ／ <a href="https://shi1268.github.io/Nanaco18Chronicle/">なな湖 活動年表</a> ／ <a href="https://shi1268.github.io/Nanatter/">Nanatter</a></footer>
@@ -571,11 +569,12 @@ const TOOLS=[['harisen','👋 紙ハリセン',100,0.15],['uchiwa','🪭 ツッ�
 const MEDS=[['mat','🧘 瞑想マット',100,0.5],['kou','🕯️ お香',600,2],['cushion','🪷 座禅クッション',3500,10],['mokugyo','🐟 木魚',20000,48],['kane','🔔 悟りの鐘',120000,240],['niwa','🪴 苔庭セット',700000,1300]];
 const MD=[['d_click','脳を100回クリック','clicks',100,400],['d_earn','ちゃぷを500ためる','earned',500,400],['d_video','動画ボーナスを1回受ける','videoBonus',1,600]];
 const MW=[['w_click','脳を1,000回クリック','clicks',1000,1600],['w_video','動画ボーナスを5回受ける','videoBonus',5,2000],['w_buy','設備・アイテムを3つ買う','buys',3,1600]];
-const TITLES=[['t_p0','はじめのちゃぷ','脳を育て始めた','prog',0,100],['t_p9','分岐の旅人','ルートに分岐した','prog',2,800],['t_p4','脳の飼い主','第5形態に成長','prog',4,300],['t_p7','ルートの歩き手','第8形態に成長','prog',7,500],['t_p8','ひらめき上手','第12形態に成長','prog',11,600],['t_p14','ルートの開拓者','第15形態に成長','prog',14,1200],['t_p19','深みの住人','第20形態に成長','prog',19,2000],['t_final_biwa','琵琶ちゃぷ脳の持ち主','琵琶ちゃぷルートを極めた','final','biwa',10000],['t_final_craft','破壊神の器','職人ルートを極めた','final','craft',10000],['t_final_corp','オフィスNの頂点','オフィスNルートを極めた','final','corp',10000],['t_final_bug','蟲神の眷属','むしむしルートを極めた','final','bug',10000],['t_dex35','脳類研究家','図鑑35形態に到達','dex',35,3000],['t_dex70','脳類博士','図鑑70形態に到達','dex',70,8000],['t_dex77','脳類大博士','図鑑83形態コンプリート','dex',83,12000],['t_click100','ちゃぷ入門','通算100回クリック','clicks',100,100],['t_click1000','クリック職人','通算1,000回クリック','clicks',1000,300],['t_click5000','指の化身','通算5,000回クリック','clicks',5000,600],['t_click20000','ちゃぷの申し子','通算20,000回クリック','clicks',20000,1200],['t_vid1','はじめての栄養','動画ボーナス1回','videos',1,150],['t_vid5','動画で脳育ち','動画ボーナス5回','videos',5,300],['t_vid15','琵琶ちゃぷ通','動画ボーナス15回','videos',15,600],['t_vid30','アーカイブの旅人','動画ボーナス30回','videos',30,1000],['t_vid60','生ける年表','動画ボーナス60回','videos',60,1500],['t_fac1','オフィス開き','設備を初めて買う','facilities',1,150],['t_fac10','設備投資家','設備を合計10個買う','facilities',10,500],['t_fac20','オフィスN支店長','設備を合計20個買う','facilities',20,800],['t_chapu1m','百万ちゃぷ','累計100万ちゃぷ','totalChapu',1000000,800],['t_chapu10m','脳の実業家','累計1,000万ちゃぷ','totalChapu',10000000,1500]];
+const TITLES=[['t_p0','はじめのちゃぷ','脳を育て始めた','prog',0,100],['t_p9','分岐の旅人','ルートに分岐した','prog',2,800],['t_p4','脳の飼い主','第5形態に成長','prog',4,300],['t_p7','ルートの歩き手','第8形態に成長','prog',7,500],['t_p8','ひらめき上手','第12形態に成長','prog',11,600],['t_p14','ルートの開拓者','第15形態に成長','prog',14,1200],['t_p19','深みの住人','第20形態に成長','prog',19,2000],['t_final_biwa','琵琶ちゃぷ脳の持ち主','琵琶ちゃぷルートを極めた','final','biwa',10000],['t_final_craft','破壊神の器','職人ルートを極めた','final','craft',10000],['t_final_corp','オフィスNの頂点','オフィスNルートを極めた','final','corp',10000],['t_final_bug','蟲神の眷属','むしむしルートを極めた','final','bug',10000],['t_dex35','脳類研究家','図鑑35形態に到達','dex',35,3000],['t_dex70','脳類博士','図鑑70形態に到達','dex',70,8000],['t_dex77','脳類大博士','図鑑83形態コンプリート','dex',83,12000],['t_click100','ちゃぷ入門','通算100回クリック','clicks',100,100],['t_click1000','クリック職人','通算1,000回クリック','clicks',1000,300],['t_click5000','指の化身','通算5,000回クリック','clicks',5000,600],['t_click20000','ちゃぷの申し子','通算20,000回クリック','clicks',20000,1200],['t_vid1','はじめての栄養','動画ボーナス1回','videos',1,150],['t_vid5','動画で脳育ち','動画ボーナス5回','videos',5,300],['t_vid15','琵琶ちゃぷ通','動画ボーナス15回','videos',15,600],['t_vid30','アーカイブの旅人','動画ボーナス30回','videos',30,1000],['t_vid60','生ける年表','動画ボーナス60回','videos',60,1500],['t_fac1','オフィス開き','設備を初めて買う','facilities',1,150],['t_fac10','設備投資家','設備を合計10個買う','facilities',10,500],['t_fac20','オフィスN支店長','設備を合計20個買う','facilities',20,800],['t_chapu1m','1,000,000ちゃぷ','累計1,000,000ちゃぷ到達','totalChapu',1000000,800],['t_chapu10m','脳の実業家','累計10,000,000ちゃぷ','totalChapu',10000000,1500]];
 const AURAS=[['sakura','🌸 さくらオーラ',500,330],['sunset','🌇 ゆうやけオーラ',800,25],['mori','🌲 もりオーラ',800,130],['hoshi','🌌 ほしぞらオーラ',1500,250]];
 const jstDate=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});
 const weekKey=()=>{const d=new Date(jstDate()+'T00:00:00');const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toLocaleDateString('sv-SE');};
-const fmt=n=>{n=Math.floor(n);if(n>=1e8)return (n/1e8).toFixed(2).replace(/\.?0+$/,'')+'億';if(n>=1e4)return (n/1e4).toFixed(1).replace(/\.0$/,'')+'万';return n.toLocaleString('ja-JP');};
+const fmt=n=>{n=Math.floor(n);return n.toLocaleString('ja-JP');};
+const fmt1=n=>{const v=Math.round(n*10)/10;return v.toLocaleString('ja-JP',{minimumFractionDigits:1,maximumFractionDigits:1});};
 const def=()=>({v:8,pbase:0,chapu:0,totalChapu:0,totalCoins:0,clicks:0,videosWatched:0,runClicks:0,runVideos:0,runOffline:0,facilities:{},goods:{},tools:{},meds:{},clickLevel:0,watched:[],titles:[],muted:false,drawnId:'',daily:{date:jstDate(),clicks:0,earned:0,videoBonus:0,claims:[]},weekly:{week:weekKey(),clicks:0,videoBonus:0,buys:0,claims:[]},lastTime:Date.now(),offlineGain:0,boostUntil:0,aura:'',ownedAuras:[],route:null,routeBase:0,reachedForms:[],offlineReturns:0,branched:false,pPoints:0,pTotal:0,pCount:0,skills:{},runFinals:[],finalSeen:[],postFinal:0});
 let s;try{s=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(_){s=def();}
 if(!s.daily||typeof s.daily!=='object')s.daily=def().daily;
@@ -588,6 +587,7 @@ if(typeof s.pTotal!=='number')s.pTotal=0;
 if(typeof s.pCount!=='number')s.pCount=0;
 if(!Array.isArray(s.finalSeen))s.finalSeen=[];
 if(typeof s.postFinal!=='number')s.postFinal=0;
+if(!Array.isArray(s.titleClaimed))s.titleClaimed=[...(s.titles||[])];
 if((s.v||2)<3){const mapIdx=(rk,oi)=>rk==='biwa'?(oi>=3?oi+1:oi):rk==='craft'?(oi>=2?oi+1:oi):rk==='bug'?(oi<=2?oi:oi<=10?oi+3:oi===11?15:oi===12?17:oi===13?18:19):oi;const nr=new Set();s.reachedForms.forEach(k=>{const m=/^(trunk|biwa|craft|corp|bug)-(\d+)$/.exec(k);if(!m||m[1]==='trunk'){nr.add(k);return;}nr.add(m[1]+'-'+mapIdx(m[1],Number(m[2])));});s.reachedForms=[...nr];if(s.route&&V3_NEEDS[s.route]){const NN=V3_NEEDS[s.route];const oldLocal=s.totalChapu-(s.routeBase||1000000);let oi=0;while(oi<14&&oldLocal>=OLD_NEED[oi+1])oi++;const ni=mapIdx(s.route,oi);let nl=NN[ni];if(oi<14&&ni<NN.length-1){const fr=Math.min(1,Math.max(0,(oldLocal-OLD_NEED[oi])/(OLD_NEED[oi+1]-OLD_NEED[oi])));nl+=fr*(NN[ni+1]-NN[ni]);}s.routeBase=Math.round(s.totalChapu-nl);}s.v=3;}
 if((s.v||3)<4){
   const name2new={};ALL_FORMS.forEach(e=>{name2new[e.form.n]={key:e.key,route:e.route,idx:e.idx};});if(name2new['おたけび脳'])name2new['ほのお脳']=name2new['おたけび脳'];if(name2new['アリ脳'])name2new['巣食い脳']=name2new['アリ脳'];
@@ -659,7 +659,11 @@ const nextRoute=()=>{const pr=predictRoute();if(!s.route)return pr;if(pr===s.rou
 const curForm=()=>{const st=stageOf();if(st<2)return{route:'trunk',idx:st,prog:st,stage:st,no:st+1,key:'trunk-'+st,form:FORMS.trunk[st],final:false};if(!s.route){s.route=predictRoute();s.branched=true;}const len=FORMS[s.route].length;const r=Math.min(st-2,len-1);return{route:s.route,idx:r,prog:st,stage:st,no:3+r,key:s.route+'-'+r,form:FORMS[s.route][r],final:r===len-1};};
 const markReached=()=>{const cf=curForm();const set=new Set(s.reachedForms);for(let i=0;i<=Math.min(cf.stage,1);i++)set.add('trunk-'+i);set.add(cf.key);s.reachedForms=[...set];};
 const formSize=cf=>cf.route==='trunk'?TRUNK_SIZE[cf.idx]:Math.min(288,184+cf.idx*7);
-const artHTML=(form,size)=>{const ov=(window.BC_CUSTOM_ART&&window.BC_CUSTOM_ART[form.n])||null;if(ov)return '<span style="left:0;top:0;font-size:'+size+'px">🧠</span>';let h='';if(form.u){h=form.u.map(L=>'<span style="font-size:'+Math.round(size*L[1]/100)+'px;left:'+L[2]+'%;top:'+L[3]+'%;transform:rotate('+L[4]+'deg)'+(L[5]?' scaleX(-1)':'')+'">'+L[0]+'</span>').join('');return h;}const d=form.d||{};h+='<span style="font-size:'+Math.round(size*.94)+'px;left:3%;top:3%">🧠</span>';if(d.a){h+='<span style="font-size:'+Math.round(size*.18)+'px;left:0;top:0">'+d.a+'</span><span style="font-size:'+Math.round(size*.18)+'px;left:82%;top:0">'+d.a+'</span>';}if(d.l)h+='<span style="font-size:'+Math.round(size*.3)+'px;left:0;top:36%">'+d.l+'</span>';if(d.r)h+='<span style="font-size:'+Math.round(size*.3)+'px;left:70%;top:36%">'+d.r+'</span>';if(d.t)h+='<span style="font-size:'+Math.round(size*.34)+'px;left:33%;top:-5%">'+d.t+'</span>';if(d.f)h+='<span style="font-size:'+Math.round(size*.32)+'px;left:34%;top:66%">'+d.f+'</span>';return h;};
+const EMO_CDN='https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15/img/apple/64/';
+const emoFile=e=>[...e].map(c=>c.codePointAt(0).toString(16)).join('-');
+const emoImg=(e,px,extra)=>{const f=emoFile(e);const alt=f.split('-').filter(x=>x!=='fe0f').join('-');return '<img class="bc-emo" src="'+EMO_CDN+f+'.png" data-e="'+e+'" data-s="'+px+'"'+(alt!==f?' data-alt="'+EMO_CDN+alt+'.png"':'')+' alt="" draggable="false" loading="lazy" decoding="async" style="width:'+px+'px;height:'+px+'px;'+(extra||'')+'" onerror="bcEmoErr(this)">';};
+window.bcEmoErr=img=>{const a=img.getAttribute('data-alt');if(a){img.removeAttribute('data-alt');img.src=a;return;}const sp=document.createElement('span');sp.textContent=img.getAttribute('data-e')||'';sp.style.cssText=img.style.cssText;sp.style.fontSize=(img.getAttribute('data-s')||16)+'px';sp.style.width='auto';sp.style.height='auto';img.replaceWith(sp);};
+const artHTML=(form,size)=>{const ov=(window.BC_CUSTOM_ART&&window.BC_CUSTOM_ART[form.n])||null;if(ov)return emoImg('🧠',size,'left:0;top:0');let h='';if(form.u){h=form.u.map(L=>{const px=Math.round(size*L[1]/100);return emoImg(L[0],px,'left:'+L[2]+'%;top:'+L[3]+'%;transform:rotate('+L[4]+'deg)'+(L[5]?' scaleX(-1)':''));}).join('');return h;}const d=form.d||{};h+=emoImg('🧠',Math.round(size*.94),'left:3%;top:3%');if(d.a){const ap=Math.round(size*.18);h+=emoImg(d.a,ap,'left:0;top:0')+emoImg(d.a,ap,'left:82%;top:0');}if(d.l)h+=emoImg(d.l,Math.round(size*.3),'left:0;top:36%');if(d.r)h+=emoImg(d.r,Math.round(size*.3),'left:70%;top:36%');if(d.t)h+=emoImg(d.t,Math.round(size*.34),'left:33%;top:-5%');if(d.f)h+=emoImg(d.f,Math.round(size*.32),'left:34%;top:66%');return h;};
 const perSecBase=()=>FACILITIES.reduce((a,f)=>a+(s.facilities[f[0]]||0)*f[3],0);
 const medRateBase=()=>MEDS.reduce((a,m)=>a+(s.meds[m[0]]||0)*m[3],0);
 const offRate=()=>medRateBase()*(1+0.10*skillLv('guard'));
@@ -682,7 +686,7 @@ const seTab=()=>{tone(659,0,.06,'sine',.07);tone(880,.05,.09,'sine',.06);};
 let toastTimer=null;const toast=msg=>{const t=$('bcToast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);};
 let achvTimer=null;const achvQueue=[];const pumpAchv=()=>{const el=$('bcAchv');if(!el)return;if(!achvQueue.length){achvTimer=null;return;}if($('bcFinalModal')?.classList.contains('show')){achvTimer=setTimeout(pumpAchv,900);return;}const a=achvQueue.shift();el.innerHTML='<div class="bc-achv-head">⚙ 実績が解除された</div><div class="bc-achv-name">🏆 '+a[0].replace(/</g,'&lt;')+'</div>'+(a[1]?'<div class="bc-achv-sub">'+a[1]+'</div>':'');el.classList.add('show');el.setAttribute('aria-hidden','false');seClaim();achvTimer=setTimeout(()=>{el.classList.remove('show');el.setAttribute('aria-hidden','true');achvTimer=setTimeout(pumpAchv,380);},3600);};const showAchv=(name,sub)=>{achvQueue.push([name,sub||'']);if(!achvTimer)pumpAchv();};
 const awardCoins=(n,reason)=>{try{window.biwachapAwardCoins?.(n,reason);}catch(_){}};
-const checkTitles=()=>{const cf=curForm();const vals={prog:cf.prog,clicks:s.clicks,videos:s.videosWatched,facilities:facTotal(),totalChapu:s.totalChapu,dex:s.reachedForms.length};TITLES.forEach(t=>{if(s.titles.includes(t[0]))return;let ok=false;if(t[3]==='final')ok=cf.final&&cf.route===t[4];else ok=vals[t[3]]>=t[4];if(ok){s.titles.push(t[0]);s.totalCoins=(s.totalCoins||0)+t[5];awardCoins(t[5],'脳クリッカー称号「'+t[1]+'」');showAchv(t[1],'ガチャコイン +'+t[5]);}});};
+const checkTitles=()=>{const cf=curForm();const vals={prog:cf.prog,clicks:s.clicks,videos:s.videosWatched,facilities:facTotal(),totalChapu:s.totalChapu,dex:s.reachedForms.length};TITLES.forEach(t=>{if(s.titles.includes(t[0]))return;let ok=false;if(t[3]==='final')ok=cf.final&&cf.route===t[4];else ok=vals[t[3]]>=t[4];if(ok){s.titles.push(t[0]);showAchv(t[1],'称号欄でタップすると ガチャコイン +'+t[5]+' がもらえるよ');}});};
 const videoPool=()=>{let a=[];try{a=window.biwachapGetAllVideos?.()||[];}catch(_){}if(!Array.isArray(a)||!a.length){const map=new Map();document.querySelectorAll('.video-card').forEach(c=>{const l=c.querySelector('.watch');if(!l||!l.dataset.videoId)return;map.set(l.dataset.videoId,{id:l.dataset.videoId,title:c.querySelector('.video-title')?.textContent||'動画',url:l.href,genre:c.querySelector('.genre-tag')?.textContent||'',platform:l.href.includes('nicovideo')?'niconico':'youtube'});});a=[...map.values()];}return a.filter(v=>v.platform==='youtube'||/youtube\.com|youtu\.be/.test(v.url||''));};
 const osusumeId=()=>window.BC_OSUSUME_ID||'';
 const bonusFor=v=>{let b=50+curForm().prog*25+perSec()*30;let tags='';if(!s.watched.includes(v.id)){b*=3;tags='未視聴3倍！';}if(v.id&&v.id===osusumeId()){const m=1.5+0.25*skillLv('luck');b*=m;tags+=' おすすめ'+m.toFixed(2).replace(/0$/,'')+'倍！';}return{amount:Math.floor(b*(1+0.3*skillLv('vid'))*(1+goodsBonus())),tags};};
@@ -700,9 +704,9 @@ const makeRoomSim=(stage,key)=>{const sim={stage,key,items:[],raf:0,last:0};stag
 const stepRoomSim=sim=>{const now=performance.now();const dt=Math.min(0.033,Math.max(0.001,(now-(sim.last||now))/1000));sim.last=now;const W=sim.stage.clientWidth||320,H=sim.stage.clientHeight||124;let awake=false;for(const it of sim.items){if(it.rest)continue;awake=true;it.vy+=1500*dt;it.y+=it.vy*dt;if(it.y+it.size>=H){it.y=H-it.size;if(it.vy>200)it.vy=-it.vy*0.22;else it.vy=0;}let supported=it.vy===0&&it.y+it.size>=H-0.5;for(const o of sim.items){if(o===it)continue;const ox=Math.min(it.x+it.size,o.x+o.size)-Math.max(it.x,o.x);if(ox>it.size*0.3&&it.vy>=0&&it.y+it.size>o.y&&it.y+it.size<o.y+o.size+16){it.y=o.y-it.size;if(it.vy>200)it.vy=-it.vy*0.2;else it.vy=0;if(o.rest||o.y+o.size>=H-0.5)supported=true;}}if(it.x<0)it.x=0;if(it.x>W-it.size)it.x=Math.max(0,W-it.size);if(supported&&it.vy===0){it.still=(it.still||0)+1;if(it.still>=3)it.rest=true;}else it.still=0;it.el.style.transform='translate('+it.x.toFixed(1)+'px,'+it.y.toFixed(1)+'px) rotate('+it.rot+'deg)';}if(awake){sim.raf=bcRAF(()=>stepRoomSim(sim));}else{sim.raf=0;}};
 const wakeRoomSim=sim=>{if(!sim.raf){sim.last=performance.now();sim.raf=bcRAF(()=>stepRoomSim(sim));}};
 const syncRoomLine=L=>{const stage=document.querySelector('[data-bc-stage="'+L[0]+'"]');if(!stage)return;let sim=roomSims[L[0]];if(!sim||sim.stage!==stage)sim=makeRoomSim(stage,L[0]);const store=L[3](),defs=L[4];const W=stage.clientWidth||320;const want=[];defs.forEach((d,di)=>{if(L[6]&&di===defs.length-1)return;const n=store[d[0]]||0;const shown=Math.min(n,20);for(let k=0;k<shown;k++)want.push(d[0]+'#'+k);});const wantSet=new Set(want);let changed=false;sim.items=sim.items.filter(it=>{if(wantSet.has(it.key))return true;it.el.remove();changed=true;return false;});const have=new Set(sim.items.map(i=>i.key));const isize=want.length>70?18:(want.length>36?21:24);sim.items.forEach(it=>{if(it.size!==isize){it.size=isize;it.el.style.fontSize=(isize-3)+'px';it.el.style.width=isize+'px';it.el.style.height=isize+'px';}});const pileH=cx=>{let h=0;for(const o of sim.items){if(Math.min(cx+isize,o.x+o.size)-Math.max(cx,o.x)>isize*0.3)h=Math.max(h,(sim.stage.clientHeight||124)-o.y);}return h;};want.forEach(key=>{if(have.has(key))return;const d=defs.find(x=>key.indexOf(x[0]+'#')===0);if(!d)return;const el=document.createElement('span');el.className='bc-room-item';el.textContent=roomEmoji(d);el.style.fontSize=(isize-3)+'px';el.style.width=isize+'px';el.style.height=isize+'px';stage.appendChild(el);let bx=Math.random()*Math.max(10,W-isize-2),bh=1e9;for(let t=0;t<6;t++){const cx=Math.random()*Math.max(10,W-isize-2);const hh=pileH(cx);if(hh<bh){bh=hh;bx=cx;}}const it={key,el,x:bx,y:-30-Math.random()*80,vy:0,rot:Math.round(Math.random()*24-12),size:isize,rest:false,still:0};el.style.transform='translate('+it.x.toFixed(1)+'px,'+it.y.toFixed(1)+'px) rotate('+it.rot+'deg)';sim.items.push(it);changed=true;});if(changed){sim.items.forEach(it=>{it.rest=false;it.still=0;});wakeRoomSim(sim);}
-let total=0;const caps=defs.map(d=>{const n=store[d[0]]||0;total+=n;return n?'<div class="bc-room-cap">'+roomEmoji(d)+' '+roomName(d)+' ×'+n+(n>20?'（並ぶのは20個まで）':'')+'</div>':'';}).join('');const roomEl=stage.closest('.bc-room');const capsEl=roomEl?roomEl.querySelector('[data-bc-room-caps]'):null;const capHtml=total?caps:'<div class="bc-room-empty">'+L[5]+'</div>';if(capsEl&&capsEl._h!==capHtml){capsEl._h=capHtml;capsEl.innerHTML=capHtml;}const totEl=roomEl?roomEl.querySelector('[data-bc-room-total]'):null;if(totEl)totEl.textContent='合計 '+total+' 個';
-if(L[6]){const outEl=roomEl?roomEl.querySelector('[data-bc-room-out]'):null;const oit=defs[defs.length-1];const on=store[oit[0]]||0;const oh=on?'<div class="bc-room-icons">'+roomEmoji(oit).repeat(Math.min(on,20))+'</div><div class="bc-room-cap">🌆 オフィスの外 ― '+roomName(oit)+' ×'+on+(on>20?'（並ぶのは20個まで）':'')+'</div>':'<div class="bc-room-cap">🌆 オフィスの外 ― まだ何も建っていない</div>';if(outEl&&outEl._h!==oh){outEl._h=oh;outEl.innerHTML=oh;}}};
-const buildRooms=listEl=>{listEl.innerHTML=ROOM_LINES.map(L=>'<div class="bc-room '+L[1]+'"><div class="bc-room-head"><span>'+L[2]+'</span><span class="bc-room-total" data-bc-room-total></span></div>'+(L[6]?'<div class="bc-room-out" data-bc-room-out></div>':'')+'<div class="bc-room-stage" data-bc-stage="'+L[0]+'"></div><div class="bc-room-caps" data-bc-room-caps></div></div>').join('');bcRoomsBuilt=true;};
+const roomEl=stage.closest('.bc-room');
+if(L[6]){const outEl=roomEl?roomEl.querySelector('[data-bc-room-out]'):null;const oit=defs[defs.length-1];const on=store[oit[0]]||0;const oh=on?'<div class="bc-room-icons">'+roomEmoji(oit).repeat(Math.min(on,20))+'</div>':'';if(outEl){outEl.style.display=on?'':'none';if(outEl._h!==oh){outEl._h=oh;outEl.innerHTML=oh;}}}};
+const buildRooms=listEl=>{listEl.innerHTML=ROOM_LINES.map(L=>'<div class="bc-room '+L[1]+'">'+(L[6]?'<div class="bc-room-out" data-bc-room-out></div>':'')+'<div class="bc-room-stage" data-bc-stage="'+L[0]+'"></div></div>').join('');bcRoomsBuilt=true;};
 const renderRooms=()=>{const listEl=$('bcRoomsList');if(!listEl)return;if(!bcRoomsBuilt)buildRooms(listEl);ROOM_LINES.forEach(syncRoomLine);};
 window.addEventListener('resize',()=>{Object.values(roomSims).forEach(sim=>{sim.items.forEach(it=>{it.rest=false;it.still=0;});wakeRoomSim(sim);});});
 const TICKER_LINES=['湖畔の演奏会場では、拍手の数がそのまま明日の天気予報になる。今日の予報は「盛大な拍手のち晴れ」。','工房の職人脳が「あと1回だけ叩く」と言ってから、もう400年が経過した。','丘のオフィスでは、帳簿の山が標高を超えたため、来月から登山届が必要になる見込み。','葉の裏の集落で雨宿りの順番待ちが解消された。原因は「全員、最初から濡れていた」ため。','蜂脳の配達記録が更新された。届けたのは受粉と、ついでに小さな勇気だったという。','蜘蛛脳が「週に1つまで」の自戒を今週も守った。てんとう虫脳の斑点は、今日も7つのままだ。','湖の主脳が、鏡のような湖面に映る自分の姿に、3時間ほど見とれていたと報告されている。','満月脳の会議記録：満月の夜にだけ開かれる会議では、議題の半分が「ねむい」で占められた。','森の静けさ担当（カタツムリ脳）が、今年も無事に何もしなかったとして表彰された。','歌姫脳の声が、声帯のない場所から今日も届いている。仕組みは誰にも分からないが、拍手だけは確かだ。','工房の大火の記念日には、燃える脳が少しだけ小さくなる。理由を聞くと「照れるから」とのこと。','帝国の夕方、定時退社の鐘が鳴ると、丘の脳たちは一斉に窓の外を見る。湖の音が聞こえるからだ。','蟲神脳の夢の中の会議で、本日の議題「今日の湿気について」は、満場一致で「よい湿気」に決まった。','ふつう脳の忘れ物センターに、今年も大発明の種が3つ届いた。なお、持ち主は今年も現れていない。','めばえ脳の「なんで？」が、今年も大陸の流行語に選ばれた。選考理由は「なんで？」だった。','配信脳のアンテナが、まだ存在しない番組の電波を受信した。内容は「がんばれ」の一言だったという。','脳の実る鉢植えが豊作。アリ脳の行列は残業続きだが、全員が少し誇らしげである。','観察者の指先が、今日も大陸のどこかをそっと育てている。脳たちは「気のせいじゃない」と口をそろえる。'];
@@ -710,7 +714,7 @@ let tickIdx=Math.floor(Math.random()*TICKER_LINES.length);const tickEl=$('bcTick
 setInterval(()=>{if(!tickEl||document.hidden)return;tickIdx++;let reduced=false;try{reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(_){}if(reduced){tickShow();return;}tickEl.classList.add('bc-tick-out');setTimeout(()=>{tickShow();tickEl.classList.remove('bc-tick-out');},160);},10000);
 const rainEl=$('bcRain');const rainTick=()=>{if(!rainEl||document.hidden)return;const target=Math.min(26,Math.round(3+4*Math.log10(1+Math.max(0,perSec()))));rainEl.style.setProperty('--bcfall',(rainEl.clientHeight+90)+'px');while(rainEl.childElementCount<target){const sp=document.createElement('span');sp.textContent='🧠';sp.style.left=(Math.random()*94).toFixed(1)+'%';sp.style.fontSize=(13+Math.random()*13).toFixed(0)+'px';sp.style.opacity=(0.22+Math.random()*0.33).toFixed(2);sp.style.animationDuration=(2.6+Math.random()*2.8).toFixed(2)+'s';sp.style.animationDelay=(-Math.random()*4).toFixed(2)+'s';rainEl.appendChild(sp);}while(rainEl.childElementCount>target)rainEl.firstElementChild.remove();};
 rainTick();setInterval(rainTick,700);
-const render=()=>{roll();renderHistory();const cf=curForm();markReached();trackFinal();checkTitles();$('bcChapu').textContent=fmt(s.chapu);const psNow=perSec();const psTxt=psNow<10000?psNow.toFixed(1):fmt(psNow);$('bcPerSec').textContent=psTxt+'/秒';const cbEl=$('bcChapuBig');if(cbEl)cbEl.textContent=fmt(s.chapu);const pbEl=$('bcPerSecBig');if(pbEl)pbEl.textContent=psTxt;$('bcClickPower').textContent=fmt(clickPower()*(1+skillLv('click')));const opEl=$('bcOffPerSec');if(opEl)opEl.textContent=(offRateDisp()<10?(Math.round(offRateDisp()*10)/10).toString():fmt(offRateDisp()))+'/秒';
+const render=()=>{roll();renderHistory();const cf=curForm();markReached();trackFinal();checkTitles();$('bcChapu').textContent=fmt(s.chapu);const psNow=perSec();const psTxt=fmt1(psNow);$('bcPerSec').textContent=psTxt+'/秒';const cbEl=$('bcChapuBig');if(cbEl)cbEl.textContent=fmt(s.chapu);const pbEl=$('bcPerSecBig');if(pbEl)pbEl.textContent=psTxt;$('bcClickPower').textContent=fmt(clickPower()*(1+skillLv('click')));const opEl=$('bcOffPerSec');if(opEl)opEl.textContent=fmt1(offRateDisp())+'/秒';
 const size=formSize(cf);const ak=cf.key+'|'+size;if(ak!==bcArtKey){bcArtKey=ak;const art=$('bcArt');art.style.width=size+'px';art.style.height=size+'px';art.innerHTML=artHTML(cf.form,size);art.style.animation=cf.prog>=10?'bcPulse 2.6s ease-in-out infinite':'none';}
 const hue=cf.route==='trunk'?340:ROUTES[cf.route].hue;const dk=cf.key;if(dk!==bcDecoKey){bcDecoKey=dk;const dc=$('bcDeco');dc.innerHTML=decoFor(cf);dc.style.setProperty('--bch',hue);}
 $('bcStageName').textContent='第'+cf.no+'形態：'+cf.form.n;
@@ -725,15 +729,15 @@ $('bcFacilities').innerHTML=FACILITIES.map(f=>buyRow('fac',s.facilities,f,'毎�
 const gEl=$('bcGoods');if(gEl)gEl.innerHTML=GOODS.map(g=>buyRow('goods',s.goods,g,'動画ボーナス +'+pctFmt(g[3])+'%/個')).join('');
 const tEl=$('bcTools');if(tEl)tEl.innerHTML=TOOLS.map(t=>buyRow('tools',s.tools,t,'クリック力 +'+pctFmt(t[3])+'%/個')).join('');
 const mdEl=$('bcMeds');if(mdEl)mdEl.innerHTML=MEDS.map(m=>buyRow('med',s.meds,m,'放置生産 +'+m[3]+' ちゃぷ/秒')).join('');
-const fsEl=$('bcFacSummary');if(fsEl)fsEl.textContent='設備の生産 合計 +'+(perSecBase()<10?(Math.round(perSecBase()*10)/10).toString():fmt(perSecBase()))+' ちゃぷ/秒（スキル・ブーストでさらに増加）';
+const fsEl=$('bcFacSummary');if(fsEl)fsEl.textContent='設備の生産 合計 +'+fmt1(perSecBase())+' ちゃぷ/秒（スキル・ブーストでさらに増加）';
 const gsEl=$('bcGoodsSummary');if(gsEl)gsEl.textContent='グッズ合計 '+goodsTotal()+' 個 → 動画ボーナス +'+pctFmt(goodsBonus())+'%';
 const tsEl=$('bcToolsSummary');if(tsEl)tsEl.textContent='道具合計 '+toolsTotal()+' 個 → クリック力 +'+pctFmt(toolsBonus())+'%';
-const msEl=$('bcMedSummary');if(msEl)msEl.textContent='瞑想レート合計 '+(medRateBase()<10?(Math.round(medRateBase()*10)/10).toString():fmt(medRateBase()))+' ちゃぷ/秒（大陸の加護・放置の美学でさらに増加）';
+const msEl=$('bcMedSummary');if(msEl)msEl.textContent='瞑想レート合計 '+fmt1(medRateBase())+' ちゃぷ/秒（大陸の加護・放置の美学でさらに増加）';
 $('bcClickLv').textContent='Lv.'+s.clickLevel;$('bcClickBuy').textContent='強化 '+fmt(clickCost())+' ちゃぷ';$('bcClickBuy').disabled=s.chapu<clickCost();const cbm=$('bcClickBuyMax');if(cbm){const mc=maxClick();cbm.textContent=mc.n?('最大 +Lv.'+mc.n):'最大';cbm.disabled=mc.n===0;}
 const mrow=(m,prog,claimed,scope)=>{const done=prog>=m[3];return '<div class="bc-row"><div class="bc-grow"><b>'+m[1]+'</b><div class="bc-muted">'+fmt(Math.min(prog,m[3]))+' / '+fmt(m[3])+' ・ 報酬：ガチャコイン '+m[4]+'</div></div>'+(claimed?'<span class="bc-muted">受取済み</span>':'<button class="bc-claim" data-bc-claim="'+scope+':'+m[0]+'" '+(done?'':'disabled')+'>受け取る</button>')+'</div>';};
 $('bcMissionsD').innerHTML=MD.map(m=>mrow(m,s.daily[m[2]],s.daily.claims.includes(m[0]),'d')).join('');
 $('bcMissionsW').innerHTML=MW.map(m=>mrow(m,s.weekly[m[2]],s.weekly.claims.includes(m[0]),'w')).join('');
-$('bcTitles').innerHTML=TITLES.map(t=>{const has=s.titles.includes(t[0]);return '<div class="bc-title'+(has?'':' locked')+'"><b>'+(has?'🏆 ':'🔒 ')+t[1]+'</b>'+t[2]+'<div class="bc-muted">報酬：ガチャコイン '+t[5]+'</div></div>';}).join('');
+$('bcTitles').innerHTML=TITLES.map(t=>{const has=s.titles.includes(t[0]);const claimed=has&&(s.titleClaimed||[]).includes(t[0]);if(!has)return '<div class="bc-title locked"><b>🔒 '+t[1]+'</b>'+t[2]+'<div class="bc-muted">報酬：ガチャコイン '+t[5]+'</div></div>';if(claimed)return '<div class="bc-title got claimed"><b>🏆 '+t[1]+'</b>'+t[2]+'<div class="bc-muted">報酬：ガチャコイン '+t[5]+'（受取済み ✓）</div></div>';return '<div class="bc-title got" data-bc-title="'+t[0]+'" role="button" tabindex="0"><b>🏆 '+t[1]+'<span class="bc-title-badge">受取可能</span></b>'+t[2]+'<div class="bc-claim-hint">タップで報酬を受け取る：ガチャコイン '+t[5]+'</div></div>';}).join('');
 renderPrestige(cf);const pool=videoPool();const oid=osusumeId();let vv=null;if(s.drawnId&&s.drawnId!==oid)vv=pool.find(v=>v.id===s.drawnId)||null;if(!vv)vv=pool.find(v=>v.id===oid)||null;const vk=vv?vv.id+'|'+(s.watched.includes(vv.id)?1:0)+'|'+(vv.id===oid?1:0):'';if(vk!==bcOsusumeKey){bcOsusumeKey=vk;$('bcOsusume').innerHTML=vv?vcard(vv,'▶ 観てボーナスGET'):'';}
 
 $('bcMuteBtn').textContent=s.muted?'🔇':'🔊';renderShop();
@@ -764,7 +768,7 @@ let zTab='all',zSel=curForm().key;
 const b64dec=t=>{try{return new TextDecoder('utf-8').decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));}catch(_){return decodeURIComponent(escape(atob(t)));}};
 const ftext=f=>{try{return JSON.parse(b64dec(f.t));}catch(_){return{};}};
 const escT=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const silHTML=size=>'<span style="font-size:'+Math.round(size*.94)+'px;left:3%;top:3%;filter:brightness(0);opacity:.38">🧠</span><span style="font-size:'+Math.round(size*.42)+'px;left:31%;top:29%;color:#33545e;font-weight:900">？</span>';
+const silHTML=size=>emoImg('🧠',Math.round(size*.94),'left:3%;top:3%;filter:brightness(0);opacity:.38')+'<span style="font-size:'+Math.round(size*.42)+'px;left:31%;top:29%;color:#33545e;font-weight:900">？</span>';
 const zukanCond=e=>{if(e.route==='trunk')return '共通の幹の形態。累計ちゃぷ '+fmt(TRUNK_T[e.idx])+' に到達すると、この姿に進化する。';return ROUTES[e.route].icon+' '+ROUTES[e.route].name+'ルートの形態。累計ちゃぷ '+fmt(STAGE_T[e.idx+2])+' に到達して第'+e.no+'形態に進化するとき、その時点の育ち方がこのルートに合っていると、この姿になる。脳は成長のたびに、その時の育ち方に合ったルートの姿へ移り変わる。';};
 const openZukanDetail=key=>{const e=ALL_FORMS.find(v=>v.key===key);if(!e)return;const f=e.form;const reached=s.reachedForms.includes(e.key);const cur=e.key===curForm().key;const routeLabel=e.route==='trunk'?'🌱 共通の幹':ROUTES[e.route].icon+' '+ROUTES[e.route].name+'ルート';const chips='<div class="bc-zm-chips"><span class="bc-zm-chip">第'+e.no+'形態</span><span class="bc-zm-chip">'+routeLabel+'</span>'+(cur?'<span class="bc-zm-chip cur">現在の形態</span>':reached?'<span class="bc-zm-chip ok">✓ 到達済み</span>':'<span class="bc-zm-chip">未到達</span>')+'</div>';let h='';if(reached){const t=ftext(f);h='<div class="bc-art" style="width:132px;height:132px">'+artHTML(f,132)+'</div><h4 class="bc-zm-name">'+f.n+'</h4>'+chips;const infos=[['大きさ',t.s],['生息地',t.h],['食べ物',t.fd]].filter(v=>v[1]);if(infos.length)h+='<dl class="bc-zm-info">'+infos.map(v=>'<div><dt>'+v[0]+'</dt><dd>'+escT(v[1])+'</dd></div>').join('')+'</dl>';const sec=(lab,val)=>{if(val)h+='<section class="bc-zm-sec"><h5>'+lab+'</h5><p>'+escT(val)+'</p></section>';};sec('紹介',t.a);sec('特徴（見分け方）',t.b);sec('生態',t.c);if(t.d){const rels=Array.isArray(t.d)?t.d:[t.d];h+='<section class="bc-zm-sec"><h5>関係性</h5>'+rels.map(r=>'<p>'+escT(r)+'</p>').join('')+'</section>';}sec('来歴',t.e);}else{h='<div class="bc-art" style="width:132px;height:132px">'+silHTML(132)+'</div><h4 class="bc-zm-name">？？？</h4>'+chips+'<p class="bc-zm-locked">この形態とは、まだ出会えていない。姿も生態も、図鑑にはまだ何も記録されていない。</p><section class="bc-zm-sec"><h5>出会う条件</h5><p>'+zukanCond(e)+'</p></section>';}$('bcZukanModalBody').innerHTML=h;$('bcZukanModal').classList.add('show');};
 const closeZukanModal=()=>{$('bcZukanModal')?.classList.remove('show');};
@@ -806,9 +810,10 @@ $('bcModal')?.addEventListener('gesturestart',e=>e.preventDefault());
 $('bcClickBuy')?.addEventListener('click',()=>{const c=clickCost();if(s.chapu<c)return;s.chapu-=c;s.clickLevel++;seBuy();render();save();});
 $('bcClickBuyMax')?.addEventListener('click',()=>{const mc=maxClick();if(mc.n===0)return;s.chapu-=mc.total;s.clickLevel+=mc.n;seBuy();toast('🗣️ ツッコミを最大まで強化！ Lv.'+s.clickLevel+'（-'+fmt(mc.total)+' ちゃぷ）');render();save();});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bc-buymax]');if(!b)return;const pr=b.dataset.bcBuymax.split(':');const conf={fac:[FACILITIES,s.facilities],goods:[GOODS,s.goods],tools:[TOOLS,s.tools],med:[MEDS,s.meds]}[pr[0]];if(!conf)return;const it=conf[0].find(x=>x[0]===pr[1]);if(!it)return;const store=conf[1];const r=maxBuy(store,it);if(r.n===0)return;s.chapu-=r.total;store[it[0]]=(store[it[0]]||0)+r.n;s.weekly.buys+=r.n;seBuy();toast('🛒 '+it[1]+' を '+r.n+' 個まとめて買った！');checkTitles();render();save();});
-document.addEventListener('click',e=>{const tg=e.target;if(!tg||!tg.closest)return;if(tg.closest('.bc-tab')){seTab();return;}if(tg.closest('[data-bc-buy],[data-bc-buymax],[data-bc-claim],[data-bc-boost],[data-bc-aura],[data-bc-prestige],[data-bc-pbuy],[data-bc-watch],[data-bc-ptab]'))return;if(tg.closest('[data-bc-zcell]')){seUi();return;}const btn=tg.closest('button');if(!btn||btn.disabled)return;if(btn.id==='bcBrain'||btn.id==='bcDrawBtn'||btn.id==='bcMuteBtn'||btn.id==='bcClickBuy'||btn.id==='bcClickBuyMax')return;if(btn.classList.contains('bc-close')){seUiDown();return;}seUi();});
+document.addEventListener('click',e=>{const tg=e.target;if(!tg||!tg.closest)return;if(tg.closest('.bc-tab')){seTab();return;}if(tg.closest('[data-bc-buy],[data-bc-buymax],[data-bc-claim],[data-bc-boost],[data-bc-aura],[data-bc-prestige],[data-bc-pbuy],[data-bc-watch],[data-bc-ptab],[data-bc-title]'))return;if(tg.closest('[data-bc-zcell]')){seUi();return;}const btn=tg.closest('button');if(!btn||btn.disabled)return;if(btn.id==='bcBrain'||btn.id==='bcDrawBtn'||btn.id==='bcMuteBtn'||btn.id==='bcClickBuy'||btn.id==='bcClickBuyMax')return;if(btn.classList.contains('bc-close')){seUiDown();return;}seUi();});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bc-buy]');if(!b)return;const pr=b.dataset.bcBuy.split(':');const conf={fac:[FACILITIES,s.facilities],goods:[GOODS,s.goods],tools:[TOOLS,s.tools],med:[MEDS,s.meds]}[pr[0]];if(!conf)return;const it=conf[0].find(x=>x[0]===pr[1]);if(!it)return;const store=conf[1];const c=buyCost(store,it);if(s.chapu<c)return;s.chapu-=c;store[it[0]]=(store[it[0]]||0)+1;s.weekly.buys++;seBuy();checkTitles();render();save();});
 const claim=(scope,id)=>{const list=scope==='d'?MD:MW;const m=list.find(x=>x[0]===id);if(!m)return;const st=scope==='d'?s.daily:s.weekly;if(st.claims.includes(id)||st[m[2]]<m[3])return;st.claims.push(id);s.totalCoins=(s.totalCoins||0)+m[4];awardCoins(m[4],'脳クリッカー：ミッション達成');seClaim();toast('🪙 ガチャコイン +'+m[4]+' GET！');checkTitles();render();save();};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-bc-title]');if(!el)return;const t=TITLES.find(x=>x[0]===el.dataset.bcTitle);if(!t||!s.titles.includes(t[0]))return;if(!Array.isArray(s.titleClaimed))s.titleClaimed=[];if(s.titleClaimed.includes(t[0]))return;s.titleClaimed.push(t[0]);s.totalCoins=(s.totalCoins||0)+t[5];awardCoins(t[5],'脳クリッカー称号「'+t[1]+'」');seClaim();toast('🏆 称号「'+t[1]+'」の報酬 ガチャコイン +'+t[5]+' GET！');render();save();});
 document.addEventListener('click',e=>{const c=e.target.closest('[data-bc-claim]');if(c){const [scope,id]=c.dataset.bcClaim.split(':');claim(scope,id);}const w=e.target.closest('[data-bc-watch]');if(w){const pool=videoPool();const v=pool.find(x=>x.id===w.dataset.bcWatch);if(v){const b=bonusFor(v);earn(b.amount);if(!s.watched.includes(v.id))s.watched.push(v.id);s.videosWatched++;s.runVideos=(s.runVideos||0)+1;s.daily.videoBonus++;s.weekly.videoBonus++;seBonus();toast('🎬 動画ボーナス +'+fmt(b.amount)+' ちゃぷ！ '+b.tags);render();save();}}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bc-boost]');if(!b||b.disabled)return;const parts=b.dataset.bcBoost.split(':');const min=Number(parts[0]),price=Number(parts[1]);if(!(window.biwachapSpendCoins&&window.biwachapSpendCoins(price,'ちゃぷブースト'))){toast('ガチャコインが足りないよ');return;}const now=Date.now();s.boostUntil=Math.max(now,s.boostUntil||0)+Math.round(min*60*1000*(1+0.5*skillLv('boost')));seBuy();toast('⚡ ちゃぷブースト！ 生産2倍（+'+(min>=60?(min/60)+'時間':min+'分')+'）');render();save();});
 $('bcAuras')?.addEventListener('click',e=>{const b=e.target.closest('[data-bc-aura]');if(!b)return;if(b.dataset.bcAura===''){s.aura='';applyAura();render();save();return;}const a=AURAS.find(x=>x[0]===b.dataset.bcAura);if(!a)return;if(s.ownedAuras.includes(a[0])){s.aura=a[0];}else{if(!(window.biwachapSpendCoins&&window.biwachapSpendCoins(a[2],a[1]))){toast('ガチャコインが足りないよ');return;}s.ownedAuras.push(a[0]);s.aura=a[0];seBuy();toast('✨ '+a[1]+' を解放！');}applyAura();render();save();});
