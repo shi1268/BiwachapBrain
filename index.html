@@ -40,7 +40,7 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .bc-stat{background:#fff;border-radius:12px;padding:5px 11px;font-weight:700;box-shadow:0 2px 0 rgba(23,50,58,.12);font-size:.92rem}
 .bc-stat small{display:block;font-weight:400;font-size:.68rem;color:#5a7680}
-.bc-brain-area{position:relative;text-align:center;padding:5px 0 0;display:flex;flex-direction:column;align-items:center}
+.bc-brain-area{position:relative;text-align:center;padding:5px 0 0;margin-top:34px;display:flex;flex-direction:column;align-items:center}
 #bcBrain{border:none;background:none;border-radius:0;cursor:pointer;line-height:1;padding:10px;transition:transform .08s ease;box-shadow:none;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center}
 .bc-buy,.bc-claim,.bc-close,.bc-ztab,.bc-zcell,.bc-watch,#bcOpenBtn{touch-action:manipulation}
 #bcBrain:active{transform:scale(.93)}
@@ -82,7 +82,7 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#17323a;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:all .25s ease;z-index:9999;max-width:92vw;text-align:center}
 .bc-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #bcOpenBtn{position:relative}
-.bc-dot{position:absolute;top:-6px;right:-6px;background:#e32636;color:#fff;border-radius:999px;font-size:.62rem;min-width:17px;height:17px;line-height:17px;text-align:center;font-weight:800;padding:0 3px}
+.bc-dot{position:absolute;top:-6px;right:2px;background:#e32636;color:#fff;border-radius:999px;font-size:.62rem;min-width:17px;height:17px;line-height:17px;text-align:center;font-weight:800;padding:0 3px}
 .bc-offline{background:#fff7d6;border:1px solid #f0d060;border-radius:10px;padding:8px 10px;font-size:.85rem;margin-top:10px;display:none}
 .bc-deco{position:absolute;inset:0;pointer-events:none;z-index:2}
 .bc-deco span{position:absolute;font-size:1.05rem;animation:bcTwinkle 1.8s ease-in-out infinite alternate}
@@ -187,8 +187,8 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 .bc-room-out{border-radius:10px;padding:7px 9px;margin-bottom:7px;background:linear-gradient(180deg,#8ec9ec 0 68%,#93cc8d 68% 100%);box-shadow:inset 0 0 0 2px rgba(23,50,58,.10)}
 .bc-room-out .bc-room-cap{color:#33505c}
 .bc-room-goods{background:repeating-linear-gradient(0deg,#fff8fb 0 24px,#fdeef5 24px 48px)}.bc-room-goods .bc-room-stage{background:linear-gradient(180deg,#ffeef6 0 74%,#e9bfd2 74% 100%)}
-.bc-room-tools{background:repeating-linear-gradient(0deg,#f7f8ff 0 24px,#edf0fd 24px 48px)}.bc-room-tools .bc-room-stage{background:linear-gradient(180deg,#ecefff 0 74%,#bfc7ea 74% 100%)}
-.bc-room-med{background:repeating-linear-gradient(0deg,#f5fbf6 0 24px,#ebf5ec 24px 48px)}.bc-room-med .bc-room-stage{background:linear-gradient(180deg,#e7f6ec 0 74%,#b7d8bf 74% 100%)}
+.bc-room-tools{background:repeating-linear-gradient(0deg,#f7fbdf 0 24px,#ecf6c9 24px 48px)}.bc-room-tools .bc-room-stage{background:linear-gradient(180deg,#f0fad9 0 74%,#b9dd74 74% 100%)}
+.bc-room-med{background:repeating-linear-gradient(0deg,#2b3459 0 24px,#242c4e 24px 48px)}.bc-room-med .bc-room-stage{background:linear-gradient(180deg,#323d6b 0 74%,#1b2342 74% 100%)}
 /* PCレイアウト（1024px以上）: 横幅を活かす2カラム構成。スマホ表示は従来どおり */
 @media (min-width:1024px){
 .bc-panel{max-width:1120px;padding:20px 22px 24px}
@@ -198,7 +198,7 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans
 #bcModal .bc-left{grid-column:1;grid-row:span 30;position:sticky;top:14px;align-self:start}
 #bcModal .bc-stats{margin:0 0 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 #bcModal .bc-sec{grid-column:2;margin-top:0}
-#bcBrain{padding:8px}
+#bcBrain{padding:6px}
 .bc-zgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .bc-zsec{padding:16px 20px}
 .bc-zm-window{max-width:640px}
@@ -309,7 +309,7 @@ body.bc-con #bcModal .bc-right{grid-column:3}
 
 /* 全タブ共通：ページ全体はスクロールさせず、各パネル内だけがスクロールする（図鑑・歴史もクリッカーと同じ扱い） */
 body.bc-con #bcPanelZukan.on,body.bc-con #bcPanelHistory.on{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-body.bc-con #bcPanelZukan #bcZukan{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+body.bc-con #bcPanelZukan #bcZukan{flex:1 1 auto;min-height:0;display:flex !important;flex-direction:column}
 body.bc-con #bcPanelZukan .bc-panel,body.bc-con #bcPanelHistory .bc-panel{flex:1 1 auto;min-height:0;width:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 </style>
 </head>
